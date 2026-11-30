@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>DigiNexAI | Website Development Resources — Interactive 3D Prompt Library</title>
-    <meta name="description" content="Explore 1,156 categorized UI, landing page, animation, scroll effect, and design system prompts with realistic 3D tiles, interactive mouse tracking background, and live output sandbox.">
+    <meta name="description" content="Explore 1,156 categorized UI, landing page, animation, scroll effect, and design system prompts with realistic 3D tiles, interactive neural constellation background, and live output sandbox.">
 
     <!-- Google Fonts: Iceland (Display), Commissioner (Body/UI), JetBrains Mono (Specs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +64,7 @@
             letter-spacing: 0.03em;
         }
 
-        /* 3D Tubes & Mouse Movement Interactive Background */
+        /* Interactive 3D Tubes & Neural Constellation Background Container */
         #canvas-container {
             position: fixed;
             inset: 0;
@@ -79,22 +79,22 @@
             width: 100%;
             height: 100%;
             display: block;
-            opacity: 0.75;
         }
 
+        /* Readability Shield: Soft vignette so text & cards remain 100% legible */
         .hero-readability-gradient {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 35%, rgba(10, 20, 40, 0.78) 0%, rgba(10, 20, 40, 0.88) 55%, rgba(5, 10, 20, 0.95) 100%);
+            background: radial-gradient(circle at 50% 40%, rgba(10, 20, 40, 0.65) 0%, rgba(10, 20, 40, 0.82) 60%, rgba(5, 10, 20, 0.94) 100%);
             pointer-events: none;
         }
 
         /* Glassmorphism Classes */
         .glass-card {
-            background: rgba(13, 27, 54, 0.72);
+            background: rgba(13, 27, 54, 0.76);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(0, 217, 255, 0.18);
+            border: 1px solid rgba(0, 217, 255, 0.20);
             box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
         }
 
@@ -118,14 +118,14 @@
             will-change: transform;
             overflow: hidden;
             border-radius: 24px;
-            background: linear-gradient(145deg, rgba(13, 27, 54, 0.85) 0%, rgba(5, 10, 20, 0.92) 100%);
+            background: linear-gradient(145deg, rgba(13, 27, 54, 0.88) 0%, rgba(5, 10, 20, 0.94) 100%);
             border: 1px solid rgba(0, 217, 255, 0.22);
             box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 217, 255, 0.08);
         }
 
         .realistic-3d-card:hover {
             border-color: rgba(0, 217, 255, 0.85);
-            box-shadow: 0 28px 65px -12px rgba(0, 217, 255, 0.32), 0 0 35px rgba(0, 217, 255, 0.22);
+            box-shadow: 0 28px 65px -12px rgba(0, 217, 255, 0.35), 0 0 35px rgba(0, 217, 255, 0.25);
         }
 
         /* Multi-layer 3D Depth Offsets */
@@ -170,7 +170,7 @@
             opacity: 1;
         }
 
-        /* Glowing Output Box Effect Requested By User */
+        /* Glowing Output Box Effect */
         .glowing-output-box {
             position: relative;
             background: #050A14;
@@ -194,7 +194,7 @@
             text-shadow: 0 0 16px rgba(0, 217, 255, 0.7);
         }
 
-        /* Custom Scrollbar for viewport & lists */
+        /* Custom Scrollbars */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -218,7 +218,6 @@
             scrollbar-width: none;
         }
 
-        /* Scrollable Realistic Output Viewport */
         .realistic-sample-viewport {
             width: 100%;
             height: 520px;
@@ -235,30 +234,23 @@
 </head>
 <body class="bg-[#0A1428] text-slate-50 antialiased selection:bg-[#00D9FF] selection:text-[#050A14]">
 
-    <!-- Interactive 3D Tubes Mouse Movement Background (Requested) -->
+    <!-- Interactive 3D Tubes & Neural Constellation Background (Exact Container Requested) -->
     <div id="canvas-container" aria-hidden="true">
-        <canvas id="tubes-canvas"></canvas>
-        <div class="hero-readability-gradient"></div>
+        <canvas id="tubes-canvas" class="w-full h-full opacity-65"></canvas>
+        <div class="absolute inset-0 hero-readability-gradient"></div>
     </div>
 
     <!-- Application Shell (Full Responsive) -->
     <div class="relative z-10 min-h-screen flex flex-col justify-between">
 
-        <!-- Fixed Glass Navigation Header with DigiNexAI Branding & Breadcrumb Navigation -->
+        <!-- Fixed Glass Navigation Header with Futuristic Metallic Logo (No separate text as requested) -->
         <header class="sticky top-0 z-50 glass-dark">
-            <div class="max-w-screen-2xl mx-auto px-4 sm:px-8 md:px-14 py-3.5 flex items-center justify-between gap-4">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-8 md:px-14 py-3 flex items-center justify-between gap-4">
                 
-                <!-- Brand Emblem & Breadcrumb -->
+                <!-- Brand Logo (Image includes brand name, no separate text) & Breadcrumb -->
                 <div class="flex items-center gap-4 sm:gap-6 min-w-0">
-                    <a href="#" onclick="showLevel(1); return false;" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 border-2 border-[#00D9FF] rounded-lg flex items-center justify-center relative overflow-hidden bg-[#050A14]">
-                            <div class="absolute inset-0 bg-[#00D9FF]/15 group-hover:bg-[#00D9FF]/30 transition-colors"></div>
-                            <span class="text-[#00D9FF] font-display font-bold text-xl sm:text-2xl relative z-10 neon-text-glow">N</span>
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="font-display font-bold text-xl sm:text-2xl tracking-wider leading-none text-white">DIGINEX<span class="text-[#00D9FF]">AI</span></span>
-                            <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.22em] text-slate-400 mt-0.5">Resources Studio</span>
-                        </div>
+                    <a href="#" onclick="showLevel(1); return false;" class="flex items-center group shrink-0" title="DigiNexAI Prompt Architecture Library">
+                        <img src="logo.png" alt="DigiNexAI" class="h-9 sm:h-11 md:h-12 w-auto object-contain hover:brightness-110 transition-all drop-shadow-[0_0_15px_rgba(0,217,255,0.45)]">
                     </a>
 
                     <!-- Breadcrumbs -->
@@ -363,7 +355,7 @@
                     </div>
                 </div>
 
-                <!-- Responsive Grid: Sidebar (Collapsible on Mobile) + Main Glowing Output Stage -->
+                <!-- Responsive Grid: Sidebar + Main Glowing Output Stage -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                     
                     <!-- Left Column: Scrollable List of Prompts in Subfolder -->
@@ -418,7 +410,7 @@
                             </div>
                         </div>
 
-                        <!-- THE GLOWING EDGED REALISTIC OUTPUT BOX (REQUESTED BY USER) -->
+                        <!-- THE GLOWING EDGED REALISTIC OUTPUT BOX -->
                         <div class="glowing-output-box">
                             
                             <!-- Browser Chrome Navigation Bar -->
@@ -524,10 +516,13 @@
             </section>
         </main>
 
-        <!-- Footer -->
+        <!-- Footer with Futuristic Logo -->
         <footer class="border-t border-white/10 bg-[#050A14]/90 py-6 px-4 sm:px-8 md:px-14 text-xs font-mono text-slate-500">
             <div class="max-w-screen-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p>© 2026 DigiNexAI. All 1,156 design system and UI prompts categorized &amp; formatted.</p>
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="DigiNexAI" class="h-7 w-auto object-contain opacity-85">
+                    <p>© 2026. All 1,156 design system and UI prompts categorized &amp; formatted.</p>
+                </div>
                 <div class="flex gap-4 text-slate-400">
                     <span class="hover:text-[#00D9FF] cursor-pointer" onclick="showLevel(1)">Categories</span>
                     <span>·</span>
@@ -551,41 +546,15 @@
     <!-- Load Prompts Data Script Generated from Workspace -->
     <script src="prompts_data.js"></script>
 
-    <!-- 1. Interactive 3D Tubes Mouse Movement Background Engine -->
+    <!-- 1. CONTINUOUS ANIMATED NEURAL CONSTELLATION & 3D TUBES MOUSE INTERACTIVE ENGINE -->
     <script>
-        (function initInteractive3DBackground() {
+        (function initConstellationAndTubesBackground() {
             const canvas = document.getElementById('tubes-canvas');
             if (!canvas) return;
 
-            const mouse = {
-                x: window.innerWidth * 0.5,
-                y: window.innerHeight * 0.4,
-                targetX: window.innerWidth * 0.5,
-                targetY: window.innerHeight * 0.4,
-                radius: 280,
-                speed: 0
-            };
-
-            let lastX = mouse.x, lastY = mouse.y;
-
-            window.addEventListener('mousemove', function (e) {
-                mouse.targetX = e.clientX;
-                mouse.targetY = e.clientY;
-                const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-                mouse.speed = Math.min(dist * 0.8, 30);
-                lastX = e.clientX;
-                lastY = e.clientY;
-            });
-
-            window.addEventListener('touchmove', function (e) {
-                if (e.touches.length > 0) {
-                    mouse.targetX = e.touches[0].clientX;
-                    mouse.targetY = e.touches[0].clientY;
-                }
-            }, { passive: true });
-
             const ctx = canvas.getContext('2d');
 
+            // Responsive sizing
             function resize() {
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
@@ -593,37 +562,93 @@
             window.addEventListener('resize', resize);
             resize();
 
+            // Mouse tracking physics state
+            const mouse = {
+                x: window.innerWidth * 0.5,
+                y: window.innerHeight * 0.4,
+                targetX: window.innerWidth * 0.5,
+                targetY: window.innerHeight * 0.4,
+                radius: 260,
+                isMoving: false,
+                lastMoveTime: 0
+            };
+
+            window.addEventListener('mousemove', function (e) {
+                mouse.targetX = e.clientX;
+                mouse.targetY = e.clientY;
+                mouse.isMoving = true;
+                mouse.lastMoveTime = Date.now();
+            });
+
+            window.addEventListener('touchmove', function (e) {
+                if (e.touches.length > 0) {
+                    mouse.targetX = e.touches[0].clientX;
+                    mouse.targetY = e.touches[0].clientY;
+                    mouse.isMoving = true;
+                    mouse.lastMoveTime = Date.now();
+                }
+            }, { passive: true });
+
+            // NEURAL CONSTELLATION NODES (MATCHING ATTACHED IMAGE SPEC)
+            // Glowing cyan spheres, glass rings, and warm amber gold stars
+            const nodeCount = Math.min(85, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+            const nodes = [];
+
+            for (let i = 0; i < nodeCount; i++) {
+                const isHero = i < 7; // Large hero glass orbs
+                const isAmber = Math.random() < 0.22; // Warm gold stars matching reference photo
+
+                nodes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    z: Math.random() * 0.8 + 0.2, // 3D depth layer
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    radius: isHero ? (Math.random() * 7 + 8) : (isAmber ? (Math.random() * 2.5 + 2) : (Math.random() * 3.5 + 2)),
+                    isHero: isHero,
+                    isAmber: isAmber,
+                    color: isAmber ? '#FFC75F' : (isHero ? '#00D9FF' : '#00B4D8'),
+                    glowColor: isAmber ? 'rgba(255, 199, 95, 0.75)' : 'rgba(0, 217, 255, 0.65)',
+                    pulsePhase: Math.random() * Math.PI * 2,
+                    pulseSpeed: Math.random() * 0.025 + 0.015
+                });
+            }
+
+            // 3D TUBES WAVE DEFINITION (CYAN & DEEP NAVY LIGHTS)
             const tubes = [
-                { color: '#00D9FF', width: 4.5, speed: 0.0016, amp: 85, freq: 0.0028, yOffset: 0.38, glow: 'rgba(0, 217, 255, 0.55)' },
-                { color: '#00B4D8', width: 3.5, speed: 0.0022, amp: 70, freq: 0.0035, yOffset: 0.48, glow: 'rgba(0, 180, 216, 0.45)' },
-                { color: '#005F73', width: 6.0, speed: 0.0012, amp: 110, freq: 0.0020, yOffset: 0.58, glow: 'rgba(0, 95, 115, 0.4)' },
-                { color: '#52A8FF', width: 2.5, speed: 0.0026, amp: 60, freq: 0.0042, yOffset: 0.42, glow: 'rgba(82, 168, 255, 0.6)' }
+                { color: '#00D9FF', width: 3.5, speed: 0.0016, amp: 75, freq: 0.0024, yOffset: 0.38, glow: 'rgba(0, 217, 255, 0.45)' },
+                { color: '#00B4D8', width: 2.5, speed: 0.0022, amp: 60, freq: 0.0032, yOffset: 0.48, glow: 'rgba(0, 180, 216, 0.35)' },
+                { color: '#005F73', width: 4.5, speed: 0.0012, amp: 95, freq: 0.0018, yOffset: 0.58, glow: 'rgba(0, 95, 115, 0.3)' }
             ];
 
-            function renderTubes(time) {
+            // Render loop: Continuous animation + mouse interactive distortion
+            function animateScene(time) {
+                // Smooth spring lerp toward mouse target
                 mouse.x += (mouse.targetX - mouse.x) * 0.08;
                 mouse.y += (mouse.targetY - mouse.y) * 0.08;
 
                 ctx.fillStyle = '#0A1428';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                const radGlow = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 450);
-                radGlow.addColorStop(0, 'rgba(0, 217, 255, 0.16)');
-                radGlow.addColorStop(0.5, 'rgba(0, 95, 115, 0.08)');
+                // 1. Draw Ambient Cursor Backlight
+                const radGlow = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 400);
+                radGlow.addColorStop(0, 'rgba(0, 217, 255, 0.14)');
+                radGlow.addColorStop(0.5, 'rgba(0, 95, 115, 0.06)');
                 radGlow.addColorStop(1, 'transparent');
                 ctx.fillStyle = radGlow;
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+                // 2. Draw 3D Tubes Wave (Fluid Ribbons)
                 tubes.forEach(tube => {
                     ctx.save();
                     ctx.beginPath();
                     ctx.strokeStyle = tube.color;
                     ctx.lineWidth = tube.width;
                     ctx.shadowColor = tube.glow;
-                    ctx.shadowBlur = 18;
+                    ctx.shadowBlur = 16;
 
                     const baseY = canvas.height * tube.yOffset;
-                    const step = 20;
+                    const step = 24;
 
                     for (let x = 0; x <= canvas.width + step; x += step) {
                         const wave = Math.sin(x * tube.freq + time * tube.speed) * tube.amp;
@@ -631,25 +656,131 @@
                         let mouseInfluence = 0;
                         if (distToMouse < mouse.radius) {
                             const factor = 1 - (distToMouse / mouse.radius);
-                            mouseInfluence = (mouse.y - baseY) * factor * 0.55;
+                            mouseInfluence = (mouse.y - baseY) * factor * 0.45;
                         }
 
                         const y = baseY + wave + mouseInfluence;
 
-                        if (x === 0) {
-                            ctx.moveTo(x, y);
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
                     }
                     ctx.stroke();
                     ctx.restore();
                 });
 
-                requestAnimationFrame(renderTubes);
+                // 3. Update & Draw Neural Network Constellation Mesh (Attached Image Style)
+                // Connect lattice lines between adjacent nodes
+                const maxConnectDist = 135;
+                for (let i = 0; i < nodes.length; i++) {
+                    const n1 = nodes[i];
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const n2 = nodes[j];
+                        const dx = n1.x - n2.x;
+                        const dy = n1.y - n2.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist < maxConnectDist) {
+                            const alpha = (1 - dist / maxConnectDist) * 0.32 * Math.min(n1.z, n2.z);
+                            ctx.beginPath();
+                            if (n1.isAmber || n2.isAmber) {
+                                ctx.strokeStyle = `rgba(255, 199, 95, ${alpha * 0.85})`;
+                            } else {
+                                ctx.strokeStyle = `rgba(0, 217, 255, ${alpha})`;
+                            }
+                            ctx.lineWidth = n1.isHero || n2.isHero ? 1.4 : 0.85;
+                            ctx.moveTo(n1.x, n1.y);
+                            ctx.lineTo(n2.x, n2.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Mouse connection lines
+                    const dMouse = Math.hypot(n1.x - mouse.x, n1.y - mouse.y);
+                    if (dMouse < 180) {
+                        const mAlpha = (1 - dMouse / 180) * 0.45;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 217, 255, ${mAlpha})`;
+                        ctx.lineWidth = 1.2;
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+
+                        // Slight magnetic pull towards cursor
+                        const pullFactor = (1 - dMouse / 180) * 0.015;
+                        n1.x += (mouse.x - n1.x) * pullFactor;
+                        n1.y += (mouse.y - n1.y) * pullFactor;
+                    }
+
+                    // Continuous autonomous 3D drift
+                    n1.x += n1.vx * n1.z;
+                    n1.y += n1.vy * n1.z;
+                    n1.pulsePhase += n1.pulseSpeed;
+
+                    // Screen wrap
+                    if (n1.x < -20) n1.x = canvas.width + 20;
+                    if (n1.x > canvas.width + 20) n1.x = -20;
+                    if (n1.y < -20) n1.y = canvas.height + 20;
+                    if (n1.y > canvas.height + 20) n1.y = -20;
+
+                    // Draw the node with concentric glass rings & core flare
+                    ctx.save();
+                    const pulse = Math.sin(n1.pulsePhase) * 0.25 + 1;
+
+                    if (n1.isHero) {
+                        // Hero multi-ring glass orb from attached photo
+                        const currentR = n1.radius * pulse;
+
+                        // Outer translucent aura
+                        const grad = ctx.createRadialGradient(n1.x, n1.y, 1, n1.x, n1.y, currentR * 2.2);
+                        grad.addColorStop(0, 'rgba(0, 217, 255, 0.8)');
+                        grad.addColorStop(0.35, 'rgba(0, 180, 216, 0.4)');
+                        grad.addColorStop(0.7, 'rgba(0, 95, 115, 0.15)');
+                        grad.addColorStop(1, 'transparent');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(n1.x, n1.y, currentR * 2.2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Inner glassy rim
+                        ctx.beginPath();
+                        ctx.arc(n1.x, n1.y, currentR, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(0, 217, 255, 0.7)';
+                        ctx.lineWidth = 1.6;
+                        ctx.shadowColor = '#00D9FF';
+                        ctx.shadowBlur = 15;
+                        ctx.stroke();
+
+                        // Center white hot spark
+                        ctx.beginPath();
+                        ctx.arc(n1.x - currentR * 0.25, n1.y - currentR * 0.25, currentR * 0.28, 0, Math.PI * 2);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+                    } else {
+                        // Regular node / amber spark
+                        const r = n1.radius * (n1.isAmber ? pulse : 1);
+                        ctx.beginPath();
+                        ctx.arc(n1.x, n1.y, r, 0, Math.PI * 2);
+                        ctx.fillStyle = n1.color;
+                        ctx.shadowColor = n1.glowColor;
+                        ctx.shadowBlur = n1.isAmber ? 12 : 8;
+                        ctx.fill();
+
+                        // Tiny highlight star
+                        if (n1.isAmber) {
+                            ctx.beginPath();
+                            ctx.arc(n1.x, n1.y, r * 0.4, 0, Math.PI * 2);
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fill();
+                        }
+                    }
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animateScene);
             }
 
-            requestAnimationFrame(renderTubes);
+            requestAnimationFrame(animateScene);
         })();
     </script>
 
@@ -719,7 +850,7 @@
         let selectedSubcategory = null;
         let selectedPrompt = null;
         let currentFilteredList = [];
-        let previewMode = 'realistic'; // Realistic output is active by default!
+        let previewMode = 'realistic';
 
         window.addEventListener('DOMContentLoaded', function () {
             if (!window.PROMPTS_DATA || !window.PROMPTS_DATA.length) {
@@ -973,7 +1104,6 @@
             const paletteContainer = document.getElementById('palette-chips-container');
             const fontsContainer = document.getElementById('font-badges-container');
 
-            // Find hex colors
             const hexMatches = promptText.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || ['#0A1428', '#00D9FF', '#FFFFFF', '#71717A'];
             const uniqueHexes = [...new Set(hexMatches)].slice(0, 6);
 
@@ -984,7 +1114,6 @@
                 </div>
             `).join('');
 
-            // Find font mentions
             const fontMatches = promptText.match(/'([A-Z][a-zA-Z\s]+)'|"([A-Z][a-zA-Z\s]+)"/g) || ["'Inter'", "'Geist Mono'"];
             const cleanFonts = [...new Set(fontMatches.map(f => f.replace(/['"]/g, '')))].filter(f => f.length > 2 && f.length < 24 && !f.includes('Dark')).slice(0, 3);
 
@@ -1009,7 +1138,6 @@
             const isVideo = p.thumbnail && p.thumbnail.toLowerCase().includes('.mp4');
 
             if (isVideo) {
-                // Real Live MP4 Video Demo of the component!
                 container.innerHTML = `
                     <div class="relative w-full h-full flex flex-col items-center justify-center p-3">
                         <video class="w-full max-h-[460px] object-contain rounded-xl shadow-2xl border border-white/10" autoplay loop muted playsinline controls>
@@ -1023,7 +1151,6 @@
                     </div>
                 `;
             } else if (p.thumbnail) {
-                // Real Full-Scale High-Res Screenshot that users can SCROLL DOWN!
                 container.innerHTML = `
                     <div class="w-full overflow-y-auto p-3 flex flex-col items-center">
                         <div class="text-center mb-2 text-[10px] font-mono text-[#00D9FF] flex items-center justify-center gap-1.5">
@@ -1034,7 +1161,6 @@
                     </div>
                 `;
             } else {
-                // Fallback direct preview launcher
                 container.innerHTML = `
                     <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center space-y-4">
                         <div class="w-14 h-14 rounded-2xl bg-[#00D9FF]/10 border border-[#00D9FF]/40 flex items-center justify-center text-3xl text-[#00D9FF] neon-glow">
@@ -1051,7 +1177,6 @@
                 `;
             }
 
-            // Also prepare Interactive Component simulator in Tab 3
             renderInteractiveSimulator(p);
         }
 
