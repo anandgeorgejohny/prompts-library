@@ -1,0 +1,1828 @@
+# Summary
+
+DentaVoice is a medical-grade interface characterized by high information density, monochromatic clarity, and semantic functional highlighting. It balances complex data entry (dental charting) with live-feedback voice controls.
+
+# Style
+
+Prompt to one shot:
+
+## Spec
+
+# One-shot prompt: build the DentaVoice dental charting prototype EXACTLY
+
+Build **DentaVoice**, an AI voice-dictation dental charting prototype: a single-page web app (plain HTML + CSS + vanilla JavaScript, no frameworks, no build step). A dentist dictates during an exam ("26 MOD caries, plan composite") and the AI performs structured charting — odontogram + chart-entries table on the left, dictation panel (mic, settings, transcript & AI-logged actions) on the right.
+
+**Create exactly three code files. Write out the provided source VERBATIM — character for character, no reformatting, no renaming, no "improvements", no added comments. The code is the specification.**
+
+1. `index.html` — the exact contents of Source File 1
+2. `styles.css` — the exact contents of Source File 2
+3. `app.js` — the exact contents of Source File 3
+
+The logo is generic and drawn entirely in code (a 26px black rounded square with a white waveform glyph plus the "DentaVoice" wordmark as text) — no logo image is needed. The only image asset is `avatar.png` (the patient photo, a square image shown as a 32px circle): use the attached file if provided, otherwise substitute any placeholder square image with that filename so the page still renders.
+
+When done, verify: open `index.html` — the page must open **mid-exam, complete and active**: the mic is live (black button with animated equalizer bars and a spinning multi-color gradient ring, blue pulsing "Listening" pill, caption "Listening — speak naturally"), the odontogram shows the full charted exam (blue fills on teeth 16/17/18/46, red MOD caries on 26, blue crown ring on 36, amber watch fill on 44, tooth 25 faded with a grey ✕ for missing, red extraction ✕ on 38), the table reads "11 entries" with count pills 6 existing / 3 planned / 1 missing, and the transcript shows every utterance with its action cards. Press **Play demo exam** — the chart resets to the 3-entry seeded start ("18 buccal composite, 17 palatal composite, 17 buccal amalgam") and the exam dictates itself back in, line by line; `index.html?demo` triggers the same on load. If a DESIGN.md accompanies this prompt, it explains design intent (tokens, typography, components) — but where prose and code disagree, THE CODE WINS.
+
+---
+
+## Source File 1 — `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DentaVoice — Dental Charting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="wordmark">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="14" height="14">
+          <rect x="1.5" y="7" width="2.6" height="6" rx="1.3" fill="currentColor"/>
+          <rect x="6.2" y="4" width="2.6" height="12" rx="1.3" fill="currentColor"/>
+          <rect x="10.9" y="1.5" width="2.6" height="17" rx="1.3" fill="currentColor"/>
+          <rect x="15.6" y="6" width="2.6" height="8" rx="1.3" fill="currentColor"/>
+        </svg>
+      </div>
+      <span class="wordmark-text">DentaVoice</span>
+    </div>
+    <div class="topbar-divider"></div>
+    <button class="back-btn" id="btn-back" aria-label="Back to patient list" title="Back to patient list">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+    </button>
+    <div class="patient">
+      <img class="patient-avatar" src="avatar.png" alt="Sarah Mitchell" />
+      <div class="patient-meta">
+        <div class="patient-name">Sarah Mitchell</div>
+        <div class="patient-sub">34 · Chart #4821 · Comprehensive exam</div>
+      </div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="exam-date mono" id="exam-date"></span>
+    <button class="btn btn-ghost" id="btn-export">Export note</button>
+    <button class="btn btn-dark" id="btn-end">End exam</button>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ============ LEFT: CHART ============ -->
+  <main class="chart-pane">
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h1 class="card-title">Base charting</h1>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch swatch-existing"></span>Existing</span>
+          <span class="legend-item"><span class="swatch swatch-planned"></span>Caries / planned</span>
+          <span class="legend-item"><span class="swatch swatch-watch"></span>Watch</span>
+          <span class="legend-item"><span class="swatch swatch-missing">✕</span>Missing</span>
+          <span class="legend-item"><span class="swatch swatch-crown"></span>Crown</span>
+        </div>
+      </div>
+
+      <div class="arch-label mono">Maxillary · Upper</div>
+      <div class="tooth-grid" id="upper-arch"></div>
+      <div class="arch-divider"></div>
+      <div class="tooth-grid" id="lower-arch"></div>
+      <div class="arch-label mono arch-label-bottom">Mandibular · Lower</div>
+    </section>
+
+    <section class="card findings-card">
+      <div class="card-head">
+        <div class="findings-head-left">
+          <h2 class="card-title-sm" id="findings-count">0 entries</h2>
+        </div>
+        <div class="findings-head-right">
+          <div class="tooth-filter" id="tooth-filter" hidden>
+            <span id="tooth-filter-label"></span>
+            <button id="tooth-filter-clear" title="Clear filter">✕</button>
+          </div>
+          <div class="stat-chips" id="stat-chips"></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="findings-table">
+          <thead>
+            <tr>
+              <th class="col-tooth">Tooth</th>
+              <th class="col-area">Area</th>
+              <th>Finding</th>
+              <th class="col-status">Status</th>
+              <th class="col-time">Logged</th>
+              <th class="col-undo"></th>
+            </tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+        <div class="empty-findings" id="empty-findings" hidden>
+          <p>No entries yet. Start dictating — or press <strong>Play demo exam</strong> in the panel on the right.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ RIGHT: VOICE PANEL ============ -->
+  <aside class="voice-pane">
+
+    <div class="voice-head">
+      <div>
+        <div class="voice-title">Dictation</div>
+      </div>
+      <div class="listen-status" id="listen-status">
+        <span class="status-dot"></span><span id="listen-status-text">Idle</span>
+      </div>
+    </div>
+
+    <div class="mic-block">
+      <button class="mic-btn" id="mic-btn" aria-label="Toggle dictation">
+        <span class="mic-ring"></span>
+        <svg class="mic-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+        <span class="mic-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+      <div class="mic-caption">
+        <div class="mic-caption-main" id="mic-caption">Tap to start dictating</div>
+        <div class="mic-caption-sub">Provider · <strong>Dr. Erika</strong></div>
+      </div>
+      <button class="btn btn-ghost btn-demo" id="btn-demo">▶ Play demo exam</button>
+    </div>
+
+    <details class="settings">
+      <summary>
+        <span class="eyebrow">Settings</span>
+        <svg class="chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
+      </summary>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label>Microphone</label>
+          <select id="set-mic">
+            <option>MacBook Pro Microphone</option>
+            <option>Operatory Headset (BT)</option>
+            <option>Ceiling Array — Op 3</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Tooth notation</label>
+          <div class="segmented" id="set-notation">
+            <button class="seg-on" data-notation="FDI">FDI</button>
+            <button data-notation="UNIVERSAL">Universal</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Language</label>
+          <select id="set-lang">
+            <option>English (US)</option>
+            <option>English (UK)</option>
+            <option>Español</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Auto-chart actions</label>
+          <button class="toggle toggle-on" id="set-autochart" role="switch" aria-checked="true"><span></span></button>
+        </div>
+        <div class="setting-row">
+          <label>Voice confirmations</label>
+          <button class="toggle" id="set-voiceconfirm" role="switch" aria-checked="false"><span></span></button>
+        </div>
+      </div>
+    </details>
+
+    <div class="feed-head">
+      <span class="eyebrow">Transcript &amp; actions</span>
+      <button class="feed-clear" id="feed-clear">Clear</button>
+    </div>
+    <div class="feed" id="feed"></div>
+
+    <div class="dictate-bar">
+      <input id="dictate-input" type="text" autocomplete="off"
+        placeholder='Simulate dictation — try "26 MOD caries, plan composite"' />
+      <button id="dictate-send" aria-label="Send">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </button>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Export note modal -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">Clinical note</div>
+        <div class="modal-title">Exam summary — Sarah Mitchell</div>
+      </div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <pre class="note-body mono" id="note-body"></pre>
+    <div class="modal-foot">
+      <span class="modal-hint" id="copy-hint"></span>
+      <button class="btn btn-ghost" id="btn-copy">Copy to clipboard</button>
+      <button class="btn btn-dark" id="modal-done">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+```
+
+## Source File 2 — `styles.css`
+
+```css
+/* ================= DentaVoice — Geist-system tokens ================= */
+:root {
+  --ink: #171717;
+  --body: #4d4d4d;
+  --mute: #8f8f8f;
+  --faint: #a1a1a1;
+  --hairline: #ebebeb;
+  --hairline-soft: #f2f2f2;
+  --canvas: #fafafa;
+  --elevated: #ffffff;
+  --blue: #0070f3;
+  --blue-deep: #0761d1;
+  --blue-soft: #d3e5ff;
+  --red: #ee0000;
+  --red-soft: #ffe5e5;
+  --amber: #f5a623;
+  --amber-soft: #ffefcf;
+  --amber-deep: #ab570a;
+  --tooth-line: #c3c9d6;
+
+  --sans: "Geist", Inter, Arial, sans-serif;
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  --shadow-1: 0px 1px 1px rgba(0,0,0,0.04);
+  --shadow-2: 0px 2px 2px rgba(0,0,0,0.04), 0px 8px 16px -4px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mono { font-family: var(--sans); }
+
+/* Scroll containers scroll without visible scrollbars */
+.feed, .chart-pane, .note-body {
+  scrollbar-width: none;
+}
+.feed::-webkit-scrollbar,
+.chart-pane::-webkit-scrollbar,
+.note-body::-webkit-scrollbar {
+  display: none;
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+/* ================= Top bar ================= */
+.topbar {
+  height: 56px;
+  flex: none;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  gap: 16px;
+}
+
+.topbar-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+
+.wordmark { display: flex; align-items: center; gap: 8px; }
+.logo-mark {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.wordmark-text {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.topbar-divider { width: 1px; height: 24px; background: var(--hairline); }
+
+.back-btn {
+  width: 30px; height: 30px;
+  flex: none;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--body);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.back-btn:hover { border-color: #d4d4d4; background: var(--canvas); }
+
+.patient { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.patient-avatar {
+  width: 32px; height: 32px;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  object-fit: cover;
+  display: block;
+}
+.patient-name { font-size: 14px; font-weight: 500; letter-spacing: -0.28px; }
+.patient-sub { font-size: 12px; line-height: 16px; color: var(--mute); }
+
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.exam-date { font-size: 12px; color: var(--mute); margin-right: 8px; }
+
+/* Buttons — app chrome: 6px squares per Geist */
+.btn {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: #383838; }
+.btn-ghost {
+  background: var(--elevated);
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+.btn-ghost:hover { border-color: #d4d4d4; background: var(--canvas); }
+
+/* ================= App layout ================= */
+.app {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.chart-pane {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  margin-top: 2px;
+}
+.card-title-sm {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  margin-top: 2px;
+}
+
+/* ================= Legend ================= */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 6px;
+  justify-content: flex-end;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--body);
+  white-space: nowrap;
+}
+.swatch {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 9px;
+  line-height: 1;
+}
+.swatch-existing { background: var(--blue); }
+.swatch-planned { background: var(--red); opacity: 0.92; }
+.swatch-watch { background: var(--amber); }
+.swatch-missing { background: transparent; border: 1px solid var(--faint); color: var(--faint); border-radius: 3px; }
+.swatch-crown { background: #fff; border: 2.5px solid var(--blue); border-radius: 4px; }
+
+/* ================= Odontogram ================= */
+.chart-card { padding-bottom: 20px; }
+
+.arch-label {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--faint);
+  padding: 10px 24px 6px;
+}
+.arch-label-bottom { padding-top: 8px; padding-bottom: 0; }
+
+.tooth-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) 18px repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 24px;
+  position: relative;
+}
+.midline {
+  justify-self: center;
+  align-self: stretch;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.arch-divider {
+  height: 1px;
+  background: var(--hairline);
+  margin: 16px 24px;
+}
+
+.tooth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 2px;
+  transition: background 0.12s ease;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+.tooth:hover { background: var(--hairline-soft); }
+.tooth.selected { background: var(--blue-soft); }
+
+.tooth-num {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.tooth.selected .tooth-num { color: var(--blue-deep); }
+
+.tooth svg { width: 100%; max-width: 52px; height: auto; display: block; }
+
+.tooth.flash svg { animation: toothflash 0.9s ease; }
+@keyframes toothflash {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.watch-dot {
+  width: 5px; height: 5px;
+  border-radius: 9999px;
+  background: var(--amber);
+  margin-top: -1px;
+}
+.watch-dot-placeholder { width: 5px; height: 5px; margin-top: -1px; }
+
+/* ================= Findings table ================= */
+.findings-card { flex: none; }
+
+.findings-head-left { display: flex; flex-direction: column; }
+.findings-head-right { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+
+.stat-chips { display: flex; gap: 6px; }
+
+.tooth-filter[hidden] { display: none; }
+.tooth-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  background: #f0f6ff;
+  border: 1px solid var(--blue-soft);
+  border-radius: 9999px;
+  padding: 3px 6px 3px 10px;
+}
+.tooth-filter button {
+  border: none;
+  background: transparent;
+  color: var(--blue-deep);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 9999px;
+}
+.tooth-filter button:hover { background: var(--blue-soft); }
+
+.table-wrap { padding: 4px 8px 12px; }
+
+.findings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.findings-table th {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--mute);
+  text-align: left;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+.findings-table td {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--hairline-soft);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.findings-table tr:last-child td { border-bottom: none; }
+.findings-table tbody tr { transition: background 0.1s ease; }
+.findings-table tbody tr:hover { background: var(--canvas); }
+
+.col-tooth { width: 72px; }
+.col-area { width: 90px; }
+.col-status { width: 110px; }
+.col-time { width: 90px; }
+.col-undo { width: 60px; }
+
+.td-tooth { font-family: var(--sans); font-weight: 500; }
+.td-area { font-family: var(--sans); color: var(--body); }
+.td-time { font-family: var(--sans); font-size: 12px; color: var(--mute); white-space: nowrap; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+.badge-existing { color: var(--blue-deep); background: #f0f6ff; border: 1px solid var(--blue-soft); }
+.badge-planned { color: #c50000; background: #fff5f5; border: 1px solid #ffd6d6; }
+.badge-watch { color: var(--amber-deep); background: var(--amber-soft); border: 1px solid #ffe2ad; }
+.badge-info { color: var(--body); background: var(--hairline-soft); border: 1px solid var(--hairline); }
+
+.undo-btn {
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+.findings-table tbody tr:hover .undo-btn { opacity: 1; }
+.undo-btn:hover { color: var(--red); background: #fff5f5; }
+
+.empty-findings {
+  padding: 32px 16px 28px;
+  text-align: center;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+/* ================= Voice pane ================= */
+.voice-pane {
+  width: 400px;
+  flex: none;
+  background: var(--elevated);
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.voice-head {
+  padding: 20px 20px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.voice-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 28px;
+  margin-top: 2px;
+}
+
+.listen-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  padding: 4px 11px;
+  margin-top: 4px;
+}
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 9999px;
+  background: var(--faint);
+}
+.listen-status.live { color: var(--blue-deep); border-color: var(--blue-soft); background: #f0f6ff; }
+.listen-status.live .status-dot {
+  background: var(--blue);
+  animation: pulse 1.4s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,112,243,0.35); }
+  50% { box-shadow: 0 0 0 5px rgba(0,112,243,0); }
+}
+
+/* Mic */
+.mic-block {
+  padding: 18px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mic-btn {
+  position: relative;
+  width: 56px; height: 56px;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.mic-btn:hover { border-color: #d4d4d4; }
+
+.mic-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  padding: 2px;
+  background: conic-gradient(from 180deg, #007cf0, #00dfd8, #7928ca, #ff0080, #ff4d4d, #f9cb28, #007cf0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mic-btn.live { background: var(--ink); border-color: var(--ink); color: #fff; }
+.mic-btn.live .mic-ring { opacity: 1; animation: spin 3.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.mic-btn .mic-bars { display: none; align-items: flex-end; gap: 2.5px; height: 18px; }
+.mic-btn .mic-bars i {
+  width: 2.5px;
+  border-radius: 2px;
+  background: #fff;
+  animation: eq 1s ease-in-out infinite;
+}
+.mic-btn .mic-bars i:nth-child(1) { height: 7px; animation-delay: 0s; }
+.mic-btn .mic-bars i:nth-child(2) { height: 13px; animation-delay: 0.15s; }
+.mic-btn .mic-bars i:nth-child(3) { height: 17px; animation-delay: 0.3s; }
+.mic-btn .mic-bars i:nth-child(4) { height: 11px; animation-delay: 0.45s; }
+.mic-btn .mic-bars i:nth-child(5) { height: 6px; animation-delay: 0.6s; }
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+.mic-btn.live .mic-icon { display: none; }
+.mic-btn.live .mic-bars { display: flex; }
+
+.mic-caption { flex: 1; min-width: 0; }
+.mic-caption-main { font-size: 14px; font-weight: 500; letter-spacing: -0.28px; }
+.mic-caption-sub { font-size: 12px; line-height: 18px; color: var(--mute); }
+.mic-caption-sub strong { font-weight: 500; color: var(--body); }
+
+.btn-demo { font-size: 13px; white-space: nowrap; flex: none; }
+
+/* Settings */
+.settings { border-bottom: 1px solid var(--hairline); }
+.settings summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.settings summary::-webkit-details-marker { display: none; }
+.settings .chev { color: var(--mute); transition: transform 0.15s ease; }
+.settings[open] .chev { transform: rotate(180deg); }
+
+.settings-body { padding: 2px 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.setting-row label { font-size: 13px; color: var(--body); flex: none; }
+
+.setting-row select {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  padding: 5px 8px;
+  max-width: 200px;
+  cursor: pointer;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  padding: 2px;
+  background: var(--canvas);
+  gap: 2px;
+}
+.segmented button {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  padding: 3px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.segmented button.seg-on {
+  background: var(--elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--hairline);
+  padding: 2px 9px;
+}
+
+.toggle {
+  width: 36px; height: 21px;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  background: var(--hairline-soft);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.toggle span {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 15px; height: 15px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.15s ease;
+}
+.toggle.toggle-on { background: var(--ink); border-color: var(--ink); }
+.toggle.toggle-on span { transform: translateX(15px); }
+
+/* Feed */
+.feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 8px;
+}
+.feed-clear {
+  border: none;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.feed-clear:hover { color: var(--ink); background: var(--hairline-soft); }
+
+.feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feed-empty {
+  color: var(--mute);
+  font-size: 13px;
+  text-align: center;
+  padding: 28px 12px;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--r-md);
+}
+
+.feed-speaker {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.utterance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+.feed-speaker + .utterance { margin-top: 2px; }
+.utt-time { font-size: 11px; color: var(--faint); flex: none; }
+.utt-text {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--ink);
+}
+
+.action-card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slidein 0.25s ease;
+}
+@keyframes slidein {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.action-body { flex: 1; min-width: 0; }
+.action-top { margin-bottom: 4px; }
+.action-desc { font-size: 13px; font-weight: 400; line-height: 19px; color: var(--ink); }
+
+.action-undo {
+  border: none;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  cursor: pointer;
+  padding: 3px 7px;
+  border-radius: var(--r-sm);
+  flex: none;
+}
+.action-undo:hover { color: var(--red); background: #fff5f5; }
+.action-undo[disabled] { opacity: 0.4; cursor: default; pointer-events: none; }
+
+/* Dictate bar */
+.dictate-bar {
+  flex: none;
+  border-top: 1px solid var(--hairline);
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  background: var(--elevated);
+}
+.dictate-bar input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  padding: 8px 11px;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.dictate-bar input::placeholder { color: var(--faint); }
+.dictate-bar input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,112,243,0.12); }
+
+.dictate-bar button {
+  flex: none;
+  width: 36px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.dictate-bar button:hover { background: #383838; }
+
+/* ================= Modal ================= */
+.modal-backdrop[hidden] { display: none; }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23,23,23,0.32);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 24px;
+}
+.modal {
+  width: min(640px, 100%);
+  max-height: 80vh;
+  background: var(--elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+.modal-title { font-size: 16px; font-weight: 600; letter-spacing: -0.32px; margin-top: 2px; }
+.modal-close {
+  border: none;
+  background: transparent;
+  color: var(--mute);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+}
+.modal-close:hover { background: var(--hairline-soft); color: var(--ink); }
+
+.note-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--body);
+  white-space: pre-wrap;
+  background: var(--canvas);
+}
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--hairline);
+}
+.modal-hint { font-size: 12px; color: var(--blue-deep); margin-right: auto; }
+
+/* ================= Narrow screens ================= */
+@media (max-width: 1120px) {
+  body { overflow: auto; }
+  .app { flex-direction: column; }
+  .voice-pane {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .feed { max-height: 380px; }
+}
+```
+
+## Source File 3 — `app.js`
+
+```javascript
+/* ================================================================
+   DentaVoice — voice-driven dental base charting (interactive prototype)
+   ================================================================ */
+
+/* ---------------- Tooth reference data ---------------- */
+
+const UPPER = [18,17,16,15,14,13,12,11, 21,22,23,24,25,26,27,28];
+const LOWER = [48,47,46,45,44,43,42,41, 31,32,33,34,35,36,37,38];
+const ALL_TEETH = [...UPPER, ...LOWER];
+
+const POSITION_NAMES = {
+  1: "central incisor", 2: "lateral incisor", 3: "canine",
+  4: "first premolar", 5: "second premolar",
+  6: "first molar", 7: "second molar", 8: "third molar",
+};
+const QUAD_NAMES = { 1: "Upper right", 2: "Upper left", 3: "Lower left", 4: "Lower right" };
+
+function toothName(fdi) {
+  const q = Math.floor(fdi / 10), p = fdi % 10;
+  return `${QUAD_NAMES[q]} ${POSITION_NAMES[p]}`;
+}
+function isUpper(fdi) { const q = Math.floor(fdi / 10); return q === 1 || q === 2; }
+function isAnterior(fdi) { return fdi % 10 <= 3; }
+
+/* FDI <-> Universal (1–32) */
+const FDI_TO_UNI = {};
+const UNI_TO_FDI = {};
+[...UPPER, ...[38,37,36,35,34,33,32,31, 41,42,43,44,45,46,47,48]].forEach((fdi, i) => {
+  FDI_TO_UNI[fdi] = i + 1;
+  UNI_TO_FDI[i + 1] = fdi;
+});
+
+function toothDisplay(fdi) {
+  return state.notation === "UNIVERSAL" ? String(FDI_TO_UNI[fdi]) : String(fdi);
+}
+
+/* Surface display: canonical keys M D B L O */
+function surfaceLetter(key, fdi) {
+  if (key === "L" && isUpper(fdi)) return "P";       // palatal on uppers
+  if (key === "O" && isAnterior(fdi)) return "I";    // incisal on anteriors
+  return key;
+}
+const SURFACE_WORDS = {
+  M: "mesial", D: "distal", B: "buccal", L: "lingual", O: "occlusal",
+};
+function surfaceWord(key, fdi) {
+  if (key === "L" && isUpper(fdi)) return "palatal";
+  if (key === "O" && isAnterior(fdi)) return "incisal";
+  return SURFACE_WORDS[key];
+}
+
+/* ---------------- State ---------------- */
+
+const state = {
+  actions: [],        // charting actions (source of truth; teeth derived by replay)
+  feed: [],           // transcript + action + error entries
+  listening: false,
+  notation: "FDI",
+  autoChart: true,
+  selectedTooth: null,
+  demoRunning: false,
+  counter: 0,
+};
+
+const uid = () => "a" + (++state.counter);
+const now = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+/* ---------------- Parser ---------------- */
+
+const MATERIALS = [
+  ["glass ionomer", "Glass ionomer"],
+  ["composite", "Composite"],
+  ["amalgam", "Amalgam"],
+  ["sealant", "Sealant"],
+  ["gold inlay", "Gold inlay"],
+  ["gold onlay", "Gold onlay"],
+  ["inlay", "Inlay"],
+  ["onlay", "Onlay"],
+  ["veneer", "Veneer"],
+  ["filling", "Filling"],
+];
+const CROWN_MATERIALS = [
+  ["pfm", "PFM"], ["porcelain fused to metal", "PFM"], ["zirconia", "Zirconia"],
+  ["emax", "e.max"], ["e.max", "e.max"], ["all ceramic", "Ceramic"],
+  ["ceramic", "Ceramic"], ["porcelain", "Porcelain"], ["gold", "Gold"],
+  ["stainless steel", "Stainless steel"],
+];
+
+const SURFACE_LOOKUP = {
+  mesial: "M", distal: "D", buccal: "B", facial: "B", vestibular: "B",
+  lingual: "L", palatal: "L", occlusal: "O", incisal: "O",
+};
+
+function parseSurfaces(clause) {
+  const found = [];
+  const push = (s) => { if (s && !found.includes(s)) found.push(s); };
+  // full words
+  for (const [word, key] of Object.entries(SURFACE_LOOKUP)) {
+    if (new RegExp(`\\b${word}\\b`, "i").test(clause)) push(key);
+  }
+  // letter runs like "MOD", "MO", "DO", "OB" (2+ letters, all surface codes)
+  const runs = clause.match(/\b[MODBLPIF]{2,5}\b/g) || [];
+  for (const run of runs) {
+    if (/^(DO|MOD|MO|OB|OL|OP|MB|DB|ML|DL|MI|DI|BL|MODB|MODL|MODBL)$/i.test(run.toUpperCase()) ||
+        [...run.toUpperCase()].every((c) => "MODBLPIF".includes(c))) {
+      for (const c of run.toUpperCase()) {
+        push({ M:"M", O:"O", D:"D", B:"B", L:"L", P:"L", I:"O", F:"B" }[c]);
+      }
+    }
+  }
+  return found;
+}
+
+function parseToothNumber(clause) {
+  const nums = clause.match(/\b\d{1,2}\b/g) || [];
+  for (const n of nums) {
+    const v = parseInt(n, 10);
+    if (state.notation === "UNIVERSAL") {
+      if (UNI_TO_FDI[v]) return UNI_TO_FDI[v];
+    } else if (ALL_TEETH.includes(v)) {
+      return v;
+    }
+  }
+  return null;
+}
+
+/* Parse one utterance into a list of actions (or per-clause errors). */
+function parseUtterance(text) {
+  const results = [];
+  const clauses = text.split(/,|;|\band then\b|\bthen\b|\balso\b/i).map(s => s.trim()).filter(Boolean);
+  let lastTooth = null;
+  let lastSurfaces = [];
+
+  for (const clause of clauses) {
+    const lower = clause.toLowerCase();
+
+    // voice corrections
+    if (/^(undo|scratch that|delete that|remove that|cancel that)/i.test(lower)) {
+      results.push({ kind: "undo-last" });
+      continue;
+    }
+
+    const toothInClause = parseToothNumber(clause);
+    const tooth = toothInClause || lastTooth;
+    if (!tooth) {
+      results.push({ error: clause });
+      continue;
+    }
+    lastTooth = tooth;
+
+    let surfaces = parseSurfaces(clause);
+    const planned = /\b(plan|planned|planning|needs?|recommend|schedule|to be|tx)\b/i.test(lower);
+
+    let action = null;
+
+    if (/\bmissing\b|\babsent\b|\bedentulous\b/.test(lower)) {
+      action = { kind: "missing", tooth };
+    } else if (/\bextract/.test(lower)) {
+      action = { kind: "extraction", tooth, status: "planned" };
+    } else if (/\bimplant\b/.test(lower)) {
+      action = { kind: "implant", tooth, status: planned ? "planned" : "existing" };
+    } else if (/\broot canal\b|\brct\b|\bendo\b/.test(lower)) {
+      action = { kind: "rct", tooth, status: planned ? "planned" : "existing" };
+    } else if (/\bcrown\b/.test(lower)) {
+      let mat = null;
+      for (const [w, label] of CROWN_MATERIALS) {
+        if (lower.includes(w)) { mat = label; break; }
+      }
+      action = { kind: "crown", tooth, material: mat, status: planned ? "planned" : "existing" };
+    } else if (/\bwatch\b|\bmonitor\b/.test(lower)) {
+      action = surfaces.length
+        ? { kind: "watch", tooth, surfaces }
+        : { kind: "watch-tooth", tooth };
+    } else if (/\bcaries\b|\bdecay\b|\bcavity\b|\bcarious\b/.test(lower)) {
+      if (!surfaces.length) surfaces = ["O"];
+      action = { kind: "caries", tooth, surfaces };
+    } else {
+      let mat = null;
+      for (const [w, label] of MATERIALS) {
+        if (lower.includes(w)) { mat = label; break; }
+      }
+      if (mat) {
+        if (!surfaces.length) {
+          // "plan composite" after "26 MOD caries" inherits the surfaces
+          surfaces = (tooth === lastTooth && lastSurfaces.length) ? [...lastSurfaces] : ["O"];
+        }
+        action = { kind: "restoration", tooth, surfaces, material: mat, status: planned ? "planned" : "existing" };
+      }
+    }
+
+    if (action) {
+      if (action.surfaces) lastSurfaces = [...action.surfaces];
+      results.push(action);
+    } else if (toothInClause && surfaces.length) {
+      results.push({ error: clause });
+    } else {
+      results.push({ error: clause });
+    }
+  }
+  return results;
+}
+
+/* ---------------- Derived chart model (replay) ---------------- */
+
+function deriveTeeth() {
+  const teeth = {};
+  const t = (fdi) => (teeth[fdi] ||= { surfaces: {}, watch: false, missing: false,
+    extraction: false, crown: null, rct: null, implant: null });
+
+  for (const a of state.actions) {
+    switch (a.kind) {
+      case "restoration":
+        for (const s of a.surfaces) t(a.tooth).surfaces[s] = { fill: a.status === "planned" ? "red" : "blue" };
+        break;
+      case "caries":
+        for (const s of a.surfaces) t(a.tooth).surfaces[s] = { fill: "red" };
+        break;
+      case "watch":
+        for (const s of a.surfaces) t(a.tooth).surfaces[s] = { fill: "amber" };
+        break;
+      case "watch-tooth": t(a.tooth).watch = true; break;
+      case "missing": t(a.tooth).missing = true; break;
+      case "extraction": t(a.tooth).extraction = true; break;
+      case "crown": t(a.tooth).crown = { status: a.status }; break;
+      case "rct": t(a.tooth).rct = { status: a.status }; break;
+      case "implant": t(a.tooth).implant = { status: a.status }; break;
+    }
+  }
+  return teeth;
+}
+
+/* ---------------- Odontogram rendering ---------------- */
+
+const FILL_COLORS = { blue: "#0070f3", red: "#f0453d", amber: "#f5a623" };
+
+/* Which surface each glyph region maps to, per tooth position on screen. */
+function regionSurfaces(fdi) {
+  const q = Math.floor(fdi / 10);
+  const upper = isUpper(fdi);
+  const mesialRight = q === 1 || q === 4;   // left half of the screen: midline is to the right
+  return {
+    top:    upper ? "B" : "L",
+    bottom: upper ? "L" : "B",
+    left:   mesialRight ? "D" : "M",
+    right:  mesialRight ? "M" : "D",
+    center: "O",
+  };
+}
+
+function toothSVG(fdi, data) {
+  const map = regionSurfaces(fdi);
+  const line = "#c3c9d6";
+  const clipId = `clip${fdi}`;
+
+  const regionShapes = {
+    top:    `<polygon points="2,2 62,2 43,21 21,21"/>`,
+    bottom: `<polygon points="2,62 62,62 43,43 21,43"/>`,
+    left:   `<polygon points="2,2 21,21 21,43 2,62"/>`,
+    right:  `<polygon points="62,2 43,21 43,43 62,62"/>`,
+    center: `<rect x="21" y="21" width="22" height="22" rx="2"/>`,
+  };
+
+  let fills = "";
+  for (const [region, shape] of Object.entries(regionShapes)) {
+    const surf = map[region];
+    const entry = data && data.surfaces[surf];
+    if (entry) {
+      const color = FILL_COLORS[entry.fill];
+      fills += shape.replace("/>", ` fill="${color}"/>`);
+    }
+  }
+
+  const crown = data && data.crown;
+  const crownColor = crown ? (crown.status === "planned" ? FILL_COLORS.red : FILL_COLORS.blue) : null;
+  const outerStroke = crownColor || line;
+  const outerWidth = crown ? 3.4 : 1.6;
+
+  const missing = data && data.missing;
+  const extraction = data && data.extraction;
+  const implant = data && data.implant;
+
+  let overlay = "";
+  if (missing) {
+    overlay = `<g stroke="#b6bbc7" stroke-width="2.4" stroke-linecap="round">
+      <line x1="12" y1="12" x2="52" y2="52"/><line x1="52" y1="12" x2="12" y2="52"/></g>`;
+  } else if (extraction) {
+    overlay = `<g stroke="${FILL_COLORS.red}" stroke-width="2.6" stroke-linecap="round">
+      <line x1="12" y1="12" x2="52" y2="52"/><line x1="52" y1="12" x2="12" y2="52"/></g>`;
+  }
+
+  if (data && data.rct) {
+    const c = data.rct.status === "planned" ? FILL_COLORS.red : FILL_COLORS.blue;
+    const y1 = isUpper(fdi) ? 2 : 43, y2 = isUpper(fdi) ? 21 : 62;
+    overlay += `<line x1="32" y1="${y1}" x2="32" y2="${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  if (implant) {
+    const c = implant.status === "planned" ? FILL_COLORS.red : FILL_COLORS.blue;
+    overlay += `<g stroke="${c}" stroke-width="2" stroke-linecap="round">
+      <line x1="26" y1="26" x2="38" y2="26"/><line x1="27" y1="32" x2="37" y2="32"/><line x1="28" y1="38" x2="36" y2="38"/></g>`;
+  }
+
+  return `<svg viewBox="0 0 64 64" ${missing ? 'style="opacity:0.32"' : ""}>
+    <defs><clipPath id="${clipId}"><rect x="2" y="2" width="60" height="60" rx="14"/></clipPath></defs>
+    <g clip-path="url(#${clipId})">${fills}</g>
+    <g fill="none" stroke="${line}" stroke-width="1.6">
+      <line x1="7" y1="7" x2="21" y2="21"/><line x1="57" y1="7" x2="43" y2="21"/>
+      <line x1="7" y1="57" x2="21" y2="43"/><line x1="57" y1="57" x2="43" y2="43"/>
+      <rect x="21" y="21" width="22" height="22" rx="3"/>
+    </g>
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="${outerStroke}" stroke-width="${outerWidth}"/>
+    ${overlay}
+  </svg>`;
+}
+
+function renderArch(el, teethList, teethData, numbersOnTop) {
+  el.innerHTML = "";
+  teethList.forEach((fdi, i) => {
+    if (i === 8) {
+      const mid = document.createElement("div");
+      mid.className = "midline";
+      el.appendChild(mid);
+    }
+    const data = teethData[fdi];
+    const btn = document.createElement("button");
+    btn.className = "tooth" + (state.selectedTooth === fdi ? " selected" : "");
+    btn.dataset.tooth = fdi;
+    btn.title = `${toothDisplay(fdi)} — ${toothName(fdi)}`;
+
+    const num = `<span class="tooth-num">${toothDisplay(fdi)}</span>`;
+    const svg = toothSVG(fdi, data);
+    const watch = data && data.watch
+      ? `<span class="watch-dot" title="Watch"></span>`
+      : `<span class="watch-dot-placeholder"></span>`;
+
+    btn.innerHTML = numbersOnTop ? num + svg + watch : watch + svg + num;
+    btn.addEventListener("click", () => {
+      state.selectedTooth = state.selectedTooth === fdi ? null : fdi;
+      renderAll();
+    });
+    el.appendChild(btn);
+  });
+}
+
+function flashTeeth(fdis) {
+  for (const fdi of fdis) {
+    const el = document.querySelector(`.tooth[data-tooth="${fdi}"]`);
+    if (el) {
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+    }
+  }
+}
+
+/* ---------------- Findings table ---------------- */
+
+function actionArea(a) {
+  if (a.surfaces) return a.surfaces.map((s) => surfaceLetter(s, a.tooth)).join("");
+  return "Full";
+}
+
+function actionFinding(a) {
+  switch (a.kind) {
+    case "restoration": return a.material;
+    case "caries": return "Caries";
+    case "watch": case "watch-tooth": return "Watch";
+    case "missing": return "Missing";
+    case "extraction": return "Extraction";
+    case "crown": return a.material ? `Crown — ${a.material}` : "Crown";
+    case "rct": return "Root canal";
+    case "implant": return "Implant";
+    default: return a.kind;
+  }
+}
+
+function actionStatus(a) {
+  if (a.kind === "caries") return "planned";
+  if (a.kind === "watch" || a.kind === "watch-tooth") return "watch";
+  if (a.kind === "missing") return "info";
+  if (a.kind === "extraction") return "planned";
+  return a.status || "existing";
+}
+
+const STATUS_LABELS = { existing: "Existing", planned: "Planned", watch: "Watch", info: "Noted" };
+
+function renderFindings() {
+  const body = document.getElementById("findings-body");
+  const empty = document.getElementById("empty-findings");
+  const filter = state.selectedTooth;
+
+  const rows = state.actions.filter((a) => !filter || a.tooth === filter);
+
+  body.innerHTML = "";
+  empty.hidden = rows.length > 0;
+
+  for (const a of [...rows].reverse()) {
+    const status = actionStatus(a);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="td-tooth">${toothDisplay(a.tooth)}</td>
+      <td class="td-area">${actionArea(a)}</td>
+      <td>${actionFinding(a)}<span style="color:var(--mute)"> · ${toothName(a.tooth)}</span></td>
+      <td><span class="badge badge-${status}">${STATUS_LABELS[status]}</span></td>
+      <td class="td-time">${a.time}</td>
+      <td><button class="undo-btn" data-id="${a.id}">Remove</button></td>`;
+    tr.querySelector(".undo-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      undoAction(a.id, true);
+    });
+    body.appendChild(tr);
+  }
+
+  // header counts
+  const total = state.actions.length;
+  document.getElementById("findings-count").textContent =
+    `${total} ${total === 1 ? "entry" : "entries"}`;
+
+  const existing = state.actions.filter((a) => actionStatus(a) === "existing").length;
+  const planned = state.actions.filter((a) => actionStatus(a) === "planned").length;
+  const missing = state.actions.filter((a) => a.kind === "missing").length;
+  const chips = document.getElementById("stat-chips");
+  chips.innerHTML = `
+    <span class="badge badge-existing">${existing} existing</span>
+    <span class="badge badge-planned">${planned} planned</span>
+    <span class="badge badge-info">${missing} missing</span>`;
+
+  const fEl = document.getElementById("tooth-filter");
+  fEl.hidden = !filter;
+  if (filter) {
+    document.getElementById("tooth-filter-label").textContent =
+      `Tooth ${toothDisplay(filter)} — ${toothName(filter)}`;
+  }
+}
+
+/* ---------------- Feed ---------------- */
+
+function actionDescription(a) {
+  const t = toothDisplay(a.tooth);
+  const surf = a.surfaces ? a.surfaces.map((s) => surfaceWord(s, a.tooth)).join(" + ") : null;
+  switch (a.kind) {
+    case "restoration": return `${a.material} — tooth ${t}, ${surf}`;
+    case "caries": return `Caries — tooth ${t}, ${surf}`;
+    case "watch": return `Watch — tooth ${t}, ${surf}`;
+    case "watch-tooth": return `Watch — tooth ${t}`;
+    case "missing": return `Tooth ${t} charted missing`;
+    case "extraction": return `Extraction — tooth ${t}`;
+    case "crown": return `${a.material ? a.material + " crown" : "Crown"} — tooth ${t}`;
+    case "rct": return `Root canal — tooth ${t}`;
+    case "implant": return `Implant — tooth ${t}`;
+    default: return a.kind;
+  }
+}
+
+function renderFeed() {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  if (!state.feed.length) {
+    feed.innerHTML = `<div class="feed-empty">Transcript and charted actions will appear here as you speak.</div>`;
+    return;
+  }
+
+  const firstTranscript = state.feed.find((e) => e.type === "transcript");
+  if (firstTranscript) {
+    const header = document.createElement("div");
+    header.className = "feed-speaker";
+    header.textContent = firstTranscript.speaker;
+    feed.appendChild(header);
+  }
+
+  for (const entry of state.feed) {
+    if (entry.type === "transcript") {
+      const div = document.createElement("div");
+      div.className = "utterance";
+      div.innerHTML = `
+        <span class="utt-text">${entry.text}</span>
+        <span class="utt-time">${entry.time}</span>`;
+      feed.appendChild(div);
+    } else if (entry.type === "action") {
+      const a = state.actions.find((x) => x.id === entry.actionId);
+      const badge = a
+        ? `<span class="badge badge-${entry.status || "existing"}">${STATUS_LABELS[entry.status] || "Charted"}</span>`
+        : `<span class="badge badge-info">Removed</span>`;
+      const div = document.createElement("div");
+      div.className = "action-card";
+      div.innerHTML = `
+        <div class="action-body">
+          <div class="action-top">${badge}</div>
+          <div class="action-desc" ${a ? "" : 'style="color:var(--mute);text-decoration:line-through"'}>${entry.desc}</div>
+        </div>
+        <button class="action-undo" data-id="${entry.actionId}" ${a ? "" : "disabled"}>Undo</button>`;
+      if (a) {
+        div.querySelector(".action-undo").addEventListener("click", () => undoAction(entry.actionId, false));
+      }
+      feed.appendChild(div);
+    } else if (entry.type === "error") {
+      const div = document.createElement("div");
+      div.className = "action-card";
+      div.innerHTML = `
+        <div class="action-body">
+          <div class="action-top"><span class="badge badge-watch">Needs review</span></div>
+          <div class="action-desc">Couldn't chart “${entry.text}” — try tooth + surface + finding.</div>
+        </div>`;
+      feed.appendChild(div);
+    }
+  }
+  feed.scrollTop = feed.scrollHeight;
+}
+
+/* ---------------- Actions ---------------- */
+
+function applyParsed(parsed, { flash = true } = {}) {
+  const touched = [];
+  for (const p of parsed) {
+    if (p.error) {
+      state.feed.push({ type: "error", text: p.error });
+      continue;
+    }
+    if (p.kind === "undo-last") {
+      const last = state.actions[state.actions.length - 1];
+      if (last) undoAction(last.id, false, { silentRender: true });
+      continue;
+    }
+    const action = { ...p, id: uid(), time: now() };
+    state.actions.push(action);
+    state.feed.push({ type: "action", actionId: action.id,
+      desc: actionDescription(action), status: actionStatus(action) });
+    touched.push(action.tooth);
+  }
+  renderAll();
+  if (flash && touched.length) flashTeeth(touched);
+}
+
+function undoAction(id, fromTable, { silentRender = false } = {}) {
+  const idx = state.actions.findIndex((a) => a.id === id);
+  if (idx === -1) return;
+  state.actions.splice(idx, 1);
+  if (fromTable) {
+    // drop the matching feed card entirely
+    const fIdx = state.feed.findIndex((e) => e.type === "action" && e.actionId === id);
+    if (fIdx !== -1) state.feed.splice(fIdx, 1);
+  }
+  if (!silentRender) renderAll();
+}
+
+function speak(text, { speaker = "Dr. Erika", flash = true } = {}) {
+  state.feed.push({ type: "transcript", speaker, text, time: now() });
+  const parsed = parseUtterance(text);
+  if (state.autoChart) {
+    applyParsed(parsed, { flash });
+  } else {
+    renderAll();
+  }
+}
+
+/* ---------------- Rendering root ---------------- */
+
+function renderAll() {
+  const teeth = deriveTeeth();
+  renderArch(document.getElementById("upper-arch"), UPPER, teeth, true);
+  renderArch(document.getElementById("lower-arch"), LOWER, teeth, false);
+  renderFindings();
+  renderFeed();
+}
+
+/* ---------------- Clinical note export ---------------- */
+
+function buildNote() {
+  const lines = [];
+  const date = new Date().toLocaleDateString([], { year: "numeric", month: "long", day: "numeric" });
+  lines.push(`Comprehensive exam — Base charting`);
+  lines.push(`Patient: Sarah Mitchell (Chart #4821)`);
+  lines.push(`Provider: Dr. Erika · Charted by voice with DentaVoice`);
+  lines.push(`Date: ${date}`);
+  lines.push("");
+
+  const group = (label, filterFn) => {
+    const items = state.actions.filter(filterFn);
+    if (!items.length) return;
+    lines.push(label);
+    for (const a of items) {
+      const surf = a.surfaces ? ` (${a.surfaces.map((s) => surfaceWord(s, a.tooth)).join(", ")})` : "";
+      lines.push(`  · Tooth ${toothDisplay(a.tooth)} — ${actionFinding(a)}${surf}`);
+    }
+    lines.push("");
+  };
+
+  group("Existing restorations", (a) => actionStatus(a) === "existing");
+  group("Findings & treatment plan", (a) => actionStatus(a) === "planned");
+  group("Watch list", (a) => actionStatus(a) === "watch");
+  group("Missing teeth", (a) => a.kind === "missing");
+
+  if (state.actions.length === 0) lines.push("No findings charted.");
+  return lines.join("\n");
+}
+
+/* ---------------- Demo exam ---------------- */
+
+const SEED_UTTERANCE = "18 buccal composite, 17 palatal composite, 17 buccal amalgam";
+
+const DEMO_SCRIPT = [
+  "16 occlusal amalgam",
+  "25 is missing",
+  "26 MOD caries, plan composite",
+  "36 existing PFM crown",
+  "watch 44 buccal",
+  "38 needs extraction",
+  "46 occlusal composite",
+];
+
+function resetExam() {
+  state.actions = [];
+  state.feed = [];
+  state.selectedTooth = null;
+  speak(SEED_UTTERANCE, { flash: false });
+}
+
+function runDemo() {
+  if (state.demoRunning) return;
+  state.demoRunning = true;
+  resetExam();
+  setListening(true);
+  const btn = document.getElementById("btn-demo");
+  btn.disabled = true;
+  btn.textContent = "Dictating…";
+
+  let i = 0;
+  const step = () => {
+    if (i >= DEMO_SCRIPT.length) {
+      state.demoRunning = false;
+      btn.disabled = false;
+      btn.textContent = "▶ Play demo exam";
+      setListening(false);
+      return;
+    }
+    speak(DEMO_SCRIPT[i]);
+    i++;
+    setTimeout(step, 1900);
+  };
+  setTimeout(step, 600);
+}
+
+/* ---------------- Mic / settings wiring ---------------- */
+
+function setListening(on) {
+  state.listening = on;
+  const micBtn = document.getElementById("mic-btn");
+  const status = document.getElementById("listen-status");
+  micBtn.classList.toggle("live", on);
+  status.classList.toggle("live", on);
+  document.getElementById("listen-status-text").textContent = on ? "Listening" : "Idle";
+  document.getElementById("mic-caption").textContent = on
+    ? "Listening — speak naturally"
+    : "Tap to start dictating";
+}
+
+function init() {
+  document.getElementById("exam-date").textContent =
+    new Date().toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+
+  document.getElementById("btn-back").addEventListener("click", () => history.back());
+  document.getElementById("mic-btn").addEventListener("click", () => setListening(!state.listening));
+  document.getElementById("btn-demo").addEventListener("click", runDemo);
+
+  // simulate-dictation input
+  const input = document.getElementById("dictate-input");
+  const send = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    speak(text);
+  };
+  document.getElementById("dictate-send").addEventListener("click", send);
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+
+  // settings
+  document.getElementById("set-notation").addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    state.notation = btn.dataset.notation;
+    document.querySelectorAll("#set-notation button").forEach((b) =>
+      b.classList.toggle("seg-on", b === btn));
+    renderAll();
+  });
+
+  const wireToggle = (id, cb) => {
+    const el = document.getElementById(id);
+    el.addEventListener("click", () => {
+      const on = !el.classList.contains("toggle-on");
+      el.classList.toggle("toggle-on", on);
+      el.setAttribute("aria-checked", String(on));
+      if (cb) cb(on);
+    });
+  };
+  wireToggle("set-autochart", (on) => { state.autoChart = on; });
+  wireToggle("set-voiceconfirm");
+
+  document.getElementById("feed-clear").addEventListener("click", () => {
+    state.feed = [];
+    renderFeed();
+  });
+
+  document.getElementById("tooth-filter-clear").addEventListener("click", () => {
+    state.selectedTooth = null;
+    renderAll();
+  });
+
+  // export note modal
+  const modal = document.getElementById("modal");
+  document.getElementById("btn-export").addEventListener("click", () => {
+    document.getElementById("note-body").textContent = buildNote();
+    document.getElementById("copy-hint").textContent = "";
+    modal.hidden = false;
+  });
+  const closeModal = () => { modal.hidden = true; };
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal-done").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.getElementById("btn-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("note-body").textContent);
+      document.getElementById("copy-hint").textContent = "Copied ✓";
+    } catch {
+      document.getElementById("copy-hint").textContent = "Select the text to copy";
+    }
+  });
+
+  document.getElementById("btn-end").addEventListener("click", () => {
+    document.getElementById("note-body").textContent = buildNote();
+    document.getElementById("copy-hint").textContent = "";
+    modal.hidden = false;
+  });
+
+  // Open mid-exam: the seeded transcript plus the full demo exam already
+  // charted, mic live — the first frame reads complete and active.
+  // "Play demo exam" resets to the empty seeded exam and dictates it back in.
+  resetExam();
+  for (const line of DEMO_SCRIPT) speak(line, { flash: false });
+  setListening(true);
+
+  renderAll();
+
+  if (new URLSearchParams(location.search).has("demo")) runDemo();
+}
+
+init();
+```
+
+---
+
+End of prompt. Reminder: output the three files verbatim as given above — the reproduction must be indistinguishable from the original.
+
+# Layout & Structure
+
+##

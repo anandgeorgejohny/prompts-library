@@ -1,0 +1,62 @@
+# Summary
+
+A comprehensive design system providing 6 visual identities for a delivery application. The system leverages a primary orange color (#F4511E) as a connective thread across various styles including minimalist light modes, high-luxury dark modes, and futuristic neon aesthetics. It emphasizes modular mobile layouts with specific focus on search UX, category navigation, and high-quality product cards.
+
+# Style
+
+The system features a primary brand color #F4511E across all variations but swaps secondary palettes and typography based on the desired emotional impact. Typography choices include Plus Jakarta Sans (Modern), Inter (Functional), Outfit (Luxury), and Space Grotesk (Tech). The visual theme varies from flat design with subtle shadows to glassmorphism, high-contrast neon glows, and sophisticated dark-mode layering.
+
+## Spec
+
+Create a high-fidelity mobile UI using one of six specific visual profiles. Common tokens: Primary Orange #F4511E. 
+
+1. **Premium Orange Style**: White background (#FFFFFF), rounded corners (radius: 16px-24px), Plus Jakarta Sans font (Bold 700 for headings), subtle 1px gray-100 borders.
+2. **Minimal White Style**: Soft gray background (#F8F8F8), Inter font, circular category icons with soft shadows (0 4px 6px -1px rgba(0,0,0,0.1)), emphasis on whitespace and thin 400-weight typography.
+3. **Bold Dark Style**: Charcoal background (#121212), Outfit font, card surfaces #1A1A1A with 1px white/10 opacity borders, golden accents (#FFB84D), and glows using drop-shadow(0 0 15px #F4511E66).
+4. **Modern Gradient Style**: Warm base (#FFF9F5), gradient backgrounds (Linear #F4511E to #FFB84D), Plus Jakarta Sans, ultra-rounded buttons (radius: 32px), and energetic floating elements with shadow-orange-200.
+5. **Premium Commerce Style**: Structured light gray (#F5F5F5), Navy secondary (#2C3E50), Space Grotesk font, rigid grid layouts, and professional uppercase labels.
+6. **Next-Gen Style**: Deep black (#0A0D10), Space Grotesk font, neon accents (#FF6B35 and Cyan #00D9FF), radial gradients, and glassmorphism headers (blur: 20px, background: white/5).
+
+# Layout & Structure
+
+A modular mobile-first layout comprising a fixed header with location/profile, a scrollable body with hero banners and category grids, and a persistent bottom navigation bar.
+
+## Comparison Hub Container
+
+A desktop-view container featuring a 3-column grid of mobile viewports (375x812px). Background color #0F172A. Each viewport has a label with a title in White uppercase text and a subtitle in Slate-400.
+
+## App Header Section
+
+Mobile-first header (pt: 56px, px: 20px). Elements: A location selector with a map-pin icon and chevron-down; a circular profile icon or brand logo. Below this, a full-width search bar with radius 12px-16px, search icon, and placeholder text 'Search food, grocery...'.
+
+## Hero & Categories
+
+Horizontal scrollable hero section (h: 144px-176px) containing cards with promotional text and CTA buttons. Below, a category section using either a 3-column grid (square cards) or a horizontal scroll list (circular icons). Each category tile includes an icon and a bold label.
+
+## Product/Restaurant Grid
+
+Vertical list or 2-column grid of cards. Each card features a high-resolution image with aspect-ratio 16:9 or 1:1, a restaurant/product name, sub-details (tags, rating, time), and a price or status badge (e.g., 'HOT' or '4.8').
+
+## Bottom Navigation
+
+Fixed bottom bar (h: 80px, pb: 34px for iOS home indicator). Icons: Home, Search/Discover, Cart/Orders, Profile. For the Modern Gradient style, the center icon is elevated in a floating circular button with a heavy shadow.
+
+# Special Components
+
+## Next-Gen Neon Search
+
+A high-tech search input with a glowing perimeter effect.
+
+Implement a search input inside a container with an absolute-positioned blur layer: '-inset-1 bg-gradient-to-r from-[#FF6B35] to-[#00D9FF] blur opacity-20'. The input box itself is #11161D with a 1px white/10 border and Cyan #00D9FF icons.
+
+## Elevated Action Button
+
+A central floating navigation button with gradient and shadow.
+
+A circular button (w: 48px, h: 48px) positioned centrally on the navigation bar, elevated by -40px. Background: linear-gradient to bottom-right #F4511E to #FFB84D. Border: 4px solid white. Shadow: 0 10px 15px -3px rgba(244, 81, 30, 0.4).
+
+## Glassmorphism Live Tracker
+
+A floating status badge for live updates.
+
+A pill-shaped badge with 'background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1)'. Includes a pulsating 8px dot (color: #00D9FF) and tracking text in all-caps tracking-widest.

@@ -1,0 +1,66 @@
+# Summary
+
+A redesign of a file-upload interface that prioritizes a professional, security-first aesthetic over visual drama. It uses a neutral monochromatic palette, technical line-work, and subtle animations to convey stability and authenticity.
+
+# Style
+
+The style is 'Technical Minimalist'. It uses a dark foundation (#0d0d0d) with a very subtle radial vignette and a 48px white grid pattern (2.5% opacity). Typography is layered: Cabinet Grotesk (Bold, 700) for headers to provide a structural feel, and General Sans (400, 500) for all functional UI elements. The color palette is strictly limited to blacks, grays, and whites, using opacity (ranging from 0.05 to 0.88) to create hierarchy rather than different hues. Border styles are thin (1px to 1.5px) and often dashed or used as corner accents.
+
+## Spec
+
+### Visual Foundation
+- **Background**: Solid `#0d0d0d` with a repeating 48px x 48px grid using `rgba(255,255,255,0.025)` 1px lines. Apply a central radial gradient vignette that darkens to `#000000` at 100% edges.
+- **Colors**: Primary text `rgba(255,255,255,0.88)`, secondary UI text `rgba(255,255,255,0.4)`, and disabled/meta text `rgba(255,255,255,0.2)`.
+- **Typography**: 
+  - Headings: 'Cabinet Grotesk', weight 700, letter-spacing -0.03em.
+  - UI/Body: 'General Sans', weights 400 (Regular), 500 (Medium), 600 (Semibold).
+- **Borders/Lines**: Standard borders `1px solid rgba(255,255,255,0.1)`. Interactive element borders `rgba(255,255,255,0.15)`.
+- **Animations**: 
+  - Entry: `fadeUp` (opacity 0 -> 1, transform translateY(16px) -> 0) with staggered delays (0.1s increments).
+  - Hover: Subtle lifts (translateY -3px) and background transitions (0.2s ease).
+- **Effects**: No drop shadows. Use border-based containers and semi-transparent backgrounds (`rgba(255,255,255,0.05)`).
+
+# Layout & Structure
+
+A vertical three-tier layout: a slim fixed-height top navigation, an expansive flexible-height main content area housing the interactive drop zone, and a compact utility footer for status and security information.
+
+## Navigation Bar
+
+Height: ~70px. Border-bottom: `1px solid rgba(255,255,255,0.05)`. Left side: Logo mark (28x28px dark square with 1px border and shield icon) + 'Cabinet Grotesk' text. Right side: Horizontal list of links (13.5px, color `rgba(255,255,255,0.4)`) ending in a 'Sign in' button with a `1px solid rgba(255,255,255,0.12)` border.
+
+## Main Drop Zone
+
+Centered in the main viewport with 32px padding. The drop zone is a full-width container with a 1.5px dashed border `rgba(255,255,255,0.15)`. Inside, place 4 'corner brackets': 18x18px L-shaped lines positioned 14px from each corner. Vertical stack in center: 
+1. Icon box (64x64px, 14px radius, `rgba(255,255,255,0.04)` background).
+2. Heading (28px) and subtitle (14px).
+3. Horizontal divider with 'OR' text (11px, 200px width).
+4. Secondary 'Browse' button (padding 9px 22px, background `rgba(255,255,255,0.05)`).
+5. Format pill row.
+
+## Footer Utility Strip
+
+Height: ~50px. Border-top: `1px solid rgba(255,255,255,0.05)`. Spaced-between layout: Left - Three 5px dots (one active at 0.55 opacity, others 0.15). Center - 'Step X of Y' text (11.5px, uppercase, 0.18 opacity). Right - Lock icon and 'End-to-end encrypted' security label.
+
+# Special Components
+
+## Technical Format Pills
+
+Small metadata tags for file formats.
+
+Display: inline-flex; Padding: 4px 12px; Border-radius: 6px; Border: 1px solid `rgba(255,255,255,0.08)`; Background: `rgba(255,255,255,0.03)`; Font: 11.5px 'General Sans' Medium; Color: `rgba(255,255,255,0.3)`. Include a small 10px file icon before the text.
+
+## Minimalist Success Toast
+
+A non-intrusive status notification.
+
+Fixed bottom-center position. Background: `#1a1a1a`; Border: `1px solid rgba(255,255,255,0.1)`; Border-radius: 8px; Padding: 10px 18px; Typography: 13px 'General Sans'; Animation: Opacity 0 to 1 and translateY 16px to 0. Use a Check-Circle icon at 0.6 opacity.
+
+## Corner Brackets
+
+Decorative UI elements defining a framing area.
+
+Position: Absolute; Dimensions: 18x18px; Border-weight: 1px; Color: `rgba(255,255,255,0.12)`. For top-left: `border-top` and `border-left` only. Repeat for all four corners with 14px offset from parent container edges.
+
+# Special Notes
+
+MUST: Maintain a strictly neutral color palette (avoid any blue, green, or red unless for critical errors). MUST: Use high-quality SVG icons with thin strokes (1px or 1.5px). MUST NOT: Use heavy shadows or vibrant gradients. MUST: Ensure all interactive components have a 0.2s transition on hover/focus.

@@ -1,0 +1,42 @@
+>>> [YOUR INSTRUCTION: Describe what you want to do with these elements] <<<
+
+Project ID: 8a568784-32a5-4339-bc1a-d510e220cb99
+
+[Selected Element 1]
+- Draft ID: f738f2c5-b299-4623-b4ee-dfdbbf24998a
+- Name: input "••••••••••••"
+- Role: input
+- Context: form
+- Selector: `body > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > form:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)`
+
+[Selected Element 2]
+- Draft ID: 8127eaf0-89a1-4059-b74a-ee29fa6db158
+- Name: container
+- Role: container
+- Text: "Aurora Nexus • Beta AccessAmbiente PrivadoBem-vindo ao portal institucional. Por..."
+- Selector: `body > div:nth-of-type(1)`
+
+[Selected Element 3]
+- Draft ID: f78aec2c-60bb-4c42-a6bd-13c9fbbac9f6
+- Name: native ingestion
+- Role: container section
+- Text: "Documentos da empresa Conferindo dados e processamento da sua empresa… Exportaçã..."
+- Context: main > article
+- Selector: `body > div:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)`
+
+[Selected Element 4]
+- Draft ID: fec6666e-5339-4344-ac54-e37100a02ae8
+- Name: input "name@nexus.gov"
+- Role: input
+- Context: main > form
+- Selector: `body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > form:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)`
+
+---
+
+Use the Superdesign skill to fetch full design context:
+  superdesign get-design --draft-id f738f2c5-b299-4623-b4ee-dfdbbf24998a --json
+  superdesign get-design --draft-id 8127eaf0-89a1-4059-b74a-ee29fa6db158 --json
+  superdesign get-design --draft-id f78aec2c-60bb-4c42-a6bd-13c9fbbac9f6 --json
+  superdesign get-design --draft-id fec6666e-5339-4344-ac54-e37100a02ae8 --json
+
+(if no skill added yet, read from https://raw.githubusercontent.com/superdesigndev/superdesign-skill/refs/heads/main/skills/superdesign/SKILL.md)

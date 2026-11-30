@@ -1,0 +1,81 @@
+# Summary
+
+A sophisticated neumorphic administrative dashboard with a focus on tactile interactivity and dynamic, playful animations. It features a responsive layout with a persistent sidebar, a glass-like header, and a grid of interactive stat cards followed by detailed activity and status modules.
+
+# Style
+
+The style is 'Neumorphism 2.0' — using light and shadow to create depth. It uses Satoshi for body text and General Sans for headings. Colors are centered around a soft grey base (#e0e5ec) for light mode and a deep navy (#1e2030) for dark mode. Animations are pervasive, using cubic-bezier(0.34, 1.56, 0.64, 1) for a bouncy, premium feel.
+
+## Spec
+
+Create a Neumorphic design system with the following specifications:
+
+### Colors
+- **Light Mode Base:** #e0e5ec (Background & Surface)
+- **Light Mode Shadows:** Light #ffffff, Shadow #a3b1c6
+- **Dark Mode Base:** #1e2030 (Background)
+- **Dark Mode Shadows:** Light #2a2d42, Shadow #14152a
+- **Accents:** Indigo (#6366f1), Emerald (#10b981), Rose (#f43f5e), Violet (#8b5cf6)
+
+### Neumorphic Effects
+- **Flat Surface:** box-shadow: 6px 6px 12px [shadow_var], -6px -6px 12px [light_var].
+- **Inset Surface:** box-shadow: inset 4px 4px 8px [shadow_var], inset -4px -4px 8px [light_var].
+- **Interactive Buttons:** Same as Flat but transitions to Inset on click. Hover: translateY(-2px) scale(1.04).
+
+### Typography
+- **Headings:** 'General Sans', semi-bold (600), tight tracking (-0.02em).
+- **Body:** 'Satoshi', medium (500), font-size: 14px.
+- **Mono:** 'JetBrains Mono' or similar for status logs, font-size: 11px.
+
+### Animations
+- **Timing:** Use cubic-bezier(0.34, 1.56, 0.64, 1) for all transitions.
+- **Stat Counters:** Numbers count up from 0 to target over 1.8s with a final scale pulse.
+- **Floating:** Icons should bob vertically (±5px) over 3s ease-in-out.
+- **Progress Bars:** Include an animated shimmer gradient (waveShimmer) and a constant glow (filter: drop-shadow).
+
+# Layout & Structure
+
+The layout uses a 72w sidebar on desktop, a fixed-height sticky header (72px), and a multi-column responsive grid for main content.
+
+## Sidebar
+
+Design a 288px (w-72) sidebar. Includes a top-aligned logo in a nm-flat card. Navigation links use a 'sidebar-link' style: transparent background by default, transitioning to nm-inset with indigo text (#6366f1) when active. On hover, links should slide 4px right with a subtle background gradient expansion.
+
+## Header
+
+Sticky header with 72px height and nm-flat styling. Contains breadcrumbs on the left, a rounded nm-inset search bar (288px wide) in the center-right, and a circular theme toggle and notification button. All buttons must be nm-button type (40px x 40px rounded-full).
+
+## Stat Cards Grid
+
+A grid of 4 cards. Each card is nm-flat with nm-flat-hover effect. Features: Top-left floating icon in an nm-inset square; top-right status pill (inset); large bold counter (3xl); trending indicator (+X%) at the bottom. Staggered entrance animation with 100ms delay per card.
+
+## Main Content Grid
+
+Two-column grid for 'Recent Activity' and 'Hardware Pulse'. Activity items are separated by a gradient border (transparent-to-slate-300-to-transparent) and slide in from the left with a bounce. Hardware Pulse uses nm-track progress bars with animated gradient fills.
+
+## Terminal Component
+
+An nm-inset console at the bottom of the status column. Features colored window controls (rose, amber, emerald), monospaced text, and a cursor blink animation. Text lines should reveal sequentially with a 300ms stagger.
+
+# Special Components
+
+## Animated Progress Fills
+
+Progress bars with moving gradient stripes and pulsing glow.
+
+Implement a 'progress-track' using nm-inset. The 'progress-fill' should be a linear-gradient (e.g., #6366f1 to #a78bfa) with an overlay ::after element running a 'waveShimmer' animation (background-position shift). The fill should have a drop-shadow matching its primary color to simulate a glow.
+
+## Ripple-Effect Button
+
+A button that generates an expanding radial wave on click.
+
+On click, inject a span with .ripple-effect class. Use a radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%). Animate scale from 0 to 4 and opacity from 0.5 to 0 over 700ms using cubic-bezier(0.4, 0, 0.2, 1).
+
+## Floating Stat Icons
+
+Continuous vertical bobbing for stat card visuals.
+
+Apply a 'float-icon' class to card icons. Animation: translateY(0) to translateY(-5px) over 3s using cubic-bezier(0.45, 0.05, 0.55, 0.95) with infinite iteration and alternate direction.
+
+## New Component
+

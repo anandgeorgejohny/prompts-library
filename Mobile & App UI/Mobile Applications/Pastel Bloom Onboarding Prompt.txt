@@ -1,0 +1,55 @@
+# Summary
+
+A bright, playful PASTEL mobile onboarding / welcome screen: a soft cream ground with peach and lilac pastel blocks, a rounded mint illustration card, a 'STEP x OF 3' eyebrow, a friendly bold headline + subhead, animated pill-style progress dots, a single confident coral 'Continue' CTA, and a quiet 'Log in' footer. Warm, approachable, light — the opposite of a dark or corporate intro.
+
+# Style
+
+Playful pastel, light: cream ground + peach/mint/lilac blocks, one confident coral accent, soft rounded shapes.
+
+## Spec
+
+Light playful pastel. Ground cream #fffaf4 with peach #ffe2d1, mint #d6f3e4, and lilac #e6deff pastel blocks. ONE confident accent: coral #d23f1c (CTA fill + logo tile; white-on-coral clears 4.5:1), with #ad3809 for small inline links. Ink text #3a2f4a, plum secondary #6d5d8c. Generous rounded corners, soft friendly shapes, a flat pastel illustration (no photo). Fonts: Quicksand (display) + Nunito (body). NOT dark, NOT warm-ember, NOT indigo/violet/blue.
+
+# Layout & Structure
+
+Single mobile onboarding screen, vertical: top bar, illustration card, step eyebrow, headline + subhead, progress dots, primary CTA, footer link.
+
+## Top bar
+
+A small brand logo tile + wordmark on the left, a 'Skip ›' chip on the right.
+
+## Illustration card
+
+A large rounded card in a soft mint tint holding a flat, friendly pastel illustration (e.g. a figure in a calm scene).
+
+## Step eyebrow
+
+A small pill 'STEP 1 OF 3' (icon + tracked uppercase), centered, in a mint tint with dark-green text.
+
+## Headline + subhead
+
+A bold, warm two-line headline + a 2-line muted subhead, centered.
+
+## Progress dots
+
+Pill-style pagination dots; the active dot is an elongated coral pill, the rest faint.
+
+## Primary CTA
+
+A full-width rounded coral 'Continue →' button (white label); morphs to 'Get started' on the last slide.
+
+## Footer
+
+A small centered 'Already have an account? Log in' line, the link in the accent.
+
+# Special Components
+
+## Pill progress dots
+
+Animated pagination.
+
+Pagination indicator where the active step is a stretched accent pill and inactive steps are small faint dots.
+
+# Special Notes
+
+Keep it light + friendly; one coral accent only. Real mobile proportions (~390px). Reflow cleanly at 360 and 768.

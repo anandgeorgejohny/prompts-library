@@ -1,0 +1,94 @@
+# Summary
+
+A clean, high-contrast mobile OTP verification screen utilizing a wireframe aesthetic. The design prioritizes focus and ease of use with large input fields, a strong typographic hierarchy, and a clear call-to-action.
+
+# Style
+
+The style is minimalist wireframe-chic. It uses a monochromatic palette ranging from pure white to slate-900. Typography relies on 'General Sans' for a professional, slightly geometric look. Transitions are subtle (hover and active states) to maintain a fast, performant feel without excessive fluff.
+
+## Spec
+
+### Visual Identity & Style
+- **Palette**: 
+  - Background: `#FFFFFF` (White)
+  - Primary Text: `#0F172A` (Slate 900)
+  - Secondary Text: `#64748B` (Slate 500)
+  - Disabled/Tertiary Text: `#94A3B8` (Slate 400)
+  - Borders: `#CBD5E1` (Slate 300) for inactive, `#0F172A` (Slate 900) for active/focused.
+- **Typography**: 
+  - Font Family: 'General Sans' (Primary), Sans-serif (Fallback).
+  - Title: 32px size, `leading-tight`, `font-bold`, `-0.02em` tracking-tight.
+  - Body: 16px size, `leading-relaxed`, `font-regular`.
+  - OTP Text: 24px size, `font-semibold`.
+  - Timer: Use `tabular-nums` for consistent width during countdown.
+- **Animations**: 
+  - Input Focus: Smooth transition (150ms) from Slate 300 to Slate 900 border with a 1px inner box-shadow.
+  - Button Press: `active:scale-[0.98]` interaction to provide tactile feedback.
+- **Shadows**: 
+  - Small shadow-sm on primary buttons for subtle elevation.
+
+# Layout & Structure
+
+A vertical stack optimized for mobile viewports (375px max width), divided into a top header, central content area, and a fixed bottom CTA section.
+
+## Header
+
+### Navigation Header
+- **Padding**: Top: 56px (pt-14), Horizontal: 24px (px-6).
+- **Elements**: A 40x40px circular back button with a 24px 'arrow-left' icon. 
+- **Interaction**: Active state should show a subtle `#F3F4F6` (gray-100) background circle.
+
+## Hero & Content
+
+### Main Content Area
+- **Padding**: Horizontal: 32px (px-8), Vertical Margin: 40px (mb-10) after title.
+- **Title Section**: Large h1 heading with 'Verify your account' (forced line break for mobile visual balance). Followed by a description paragraph using Slate 500 text, highlighting the target email in Slate 900 font-medium.
+
+## OTP Input Grid
+
+### OTP Input Interaction
+- **Layout**: Flex container with `justify-between` and 8px gap (gap-2).
+- **Input Boxes**: 6 identical fields, each 44px wide and 56px tall. 
+- **Styling**: 8px rounded corners (rounded-lg), 1px border. Text centered horizontally and vertically. 
+- **States**: Focused input gets a Slate 900 border and subtle inner shadow.
+
+## Timer & Feedback
+
+### Resend Feedback
+- **Layout**: Centered flex column below inputs with 8px spacing (space-y-2).
+- **Timer**: 'Resend code in 00:45' text. Labels in Slate 400, digits in Slate 900 bold.
+- **Resend Action**: A text button with font-semibold and underline on hover. Default state is 50% opacity when disabled.
+
+## Footer CTA
+
+### Primary Action Footer
+- **Padding**: Bottom safe area: 34px, Horizontal: 24px.
+- **Button**: Full-width (w-full) 56px height (h-14) button in Slate 900.
+- **Radius**: 12px (rounded-xl).
+- **Elements**: White text 'Verify Account' with a trailing 20px 'arrow-right' icon (70% opacity).
+
+# Special Components
+
+## Individual OTP Field
+
+A specialized 1-digit input field designed for code entry.
+
+### OTP Field Spec
+- **Dimensions**: 44px x 56px.
+- **Border**: Slate 300 inactive, Slate 900 active.
+- **Typography**: 24px font-semibold, centered.
+- **Functionality**: `maxlength='1'`, `autofocus` on first field. The container should support `transition-all` for smooth border color shifts.
+
+## Haptic Button
+
+Primary action button with physical interaction feedback.
+
+### Haptic Button Spec
+- **Background**: `#0F172A` (Slate 900).
+- **Text**: White, 18px size, `font-semibold`.
+- **Feedback**: Scale down to 98% on click/tap (`active:scale-[0.98]`).
+- **Icon**: Right-aligned 'arrow-right' icon with `opacity-70` to soften its visual weight compared to the text.
+
+# Special Notes
+
+MUST: Maintain strict monochrome levels; any addition of color (blue/red) will break the wireframe aesthetic. MUST: Use 'tabular-nums' for the countdown to prevent horizontal text jitter. DO NOT: Increase border thickness beyond 1px as it loses the minimalist feel. MUST: Ensure inputs are exactly 56px tall to match the height of the CTA button for visual harmony.

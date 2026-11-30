@@ -1,0 +1,67 @@
+# Summary
+
+A modernized newspaper-style dashboard featuring a dark-themed UI wrapper that generates and displays vintage-inspired editorial content. It uses sharp typography, high-contrast states, and subtle depth through borders and shadows.
+
+# Style
+
+The style is a hybrid of 'SaaS dark mode' and 'traditional broadsheet.' The UI uses 'Inter' for functional elements and 'Playfair Display' / 'Crimson Text' for content. Colors revolve around #0d1117 for the canvas, #00c8b4 for primary actions, and #faf7f0 for the document preview areas. Micro-interactions are snappy with ease-in-out transitions and bounce animations for vertical flow indicators.
+
+## Spec
+
+### Core Aesthetic
+- **Primary Background**: #0d1117 (Dark Blue-Gray)
+- **Secondary Surface**: #161b22 (Lighter card background)
+- **Accent Color**: #00c8b4 (Teal) for buttons and active states; #00d4be for hover.
+- **Paper Background**: #faf7f0 (Off-white cream)
+- **Newspaper Text**: #1c1c1c (Rich black)
+
+### Typography Specs
+- **Functional UI**: 'Inter', sans-serif. Sizes: 13px (labels), 15px (inputs), 16px (body).
+- **Editorial Headlines**: 'Playfair Display', serif. 52px (Masthead), 24px (Article headers), 900 weight.
+- **Editorial Body**: 'Crimson Text', serif. 14px size, 1.6 line-height, justified alignment.
+- **Decorative Labels**: 'Playfair Display SC', serif (Small Caps). 12px, 0.18em letter-spacing.
+
+### Effects & Transitions
+- **Borders**: 1px solid rgba(255,255,255,0.08) for dark cards; 3px double #8b7355 for paper borders.
+- **Shadows**: Multi-layered shadow for paper components: `0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.12), 0 20px 60px rgba(0,0,0,.18)`.
+- **Animations**: `bounce` 2s infinite for scroll indicators; 0.2s ease-in-out for hover transitions.
+
+# Layout & Structure
+
+A structured layout beginning with a minimalist fixed navigation, followed by a hero-focused preview, and concluding with a split-screen functional dashboard.
+
+## Navbar
+
+Fixed height of 64px. Transparent background with a bottom border `1px solid rgba(255,255,255,0.07)`. Maximum width of 1280px. Contains a logo/brand link on the left and a theme toggle or utility icon on the right.
+
+## Hero Section
+
+Height: 80vh. Flex column layout, center-aligned. Headline width max 720px. Features a large H1 (48px) with teal accents. Includes a high-fidelity newspaper preview card (`max-width: 860px`, `max-height: 540px`) with scrollable content. Ends with a large CTA button and a bouncing scroll indicator.
+
+## Controls Grid
+
+Two-column grid layout for the main application area. Column 1: 420px fixed width for settings and action cards. Column 2: Flexible width for real-time status or output monitoring. Gap: 48px. Uses #161b22 cards with 16px border-radius and 32px padding.
+
+## Timeline / Feed
+
+A vertical stack of cards (`#161b22`) representing a process flow. Inactive cards have `opacity: 0.3`. Active cards have `opacity: 1` and a `0 0 0 1px rgba(0,200,180,.3)` teal glow. Completed cards show a green checkmark (`#3fb950`).
+
+# Special Components
+
+## Newspaper Article Viewer
+
+A scrollable paper-like container with traditional typesetting.
+
+Background #faf7f0. Header: Double-line border #8b7355. Body: `column-count: 2`, `column-gap: 24px`, `column-rule: 1px solid #c4b998`. Text alignment is `justify`. Masthead uses Playfair Display 900 weight with -0.02em letter-spacing.
+
+## Edition Selection Pills
+
+Vertical selection list for mode switching.
+
+Radio-button styled labels. Default state: #0d1117 background, 1px solid #ffffff12 border. Active state: background `rgba(0,200,180,0.1)`, border #00c8b4. 10px 14px padding. Uses `accent-color: #00c8b4` for the internal radio dot.
+
+## Pipeline Progress Tracker
+
+A micro-stepper for visualizing multi-stage AI processes.
+
+Horizontal row of dots. Each dot is 10px circle. States: 'Active' (#00c8b4 with glow), 'Completed' (#3fb950), 'Pending' (#8b949e at 0.4 opacity). Labels are 9px uppercase text positioned below each dot.

@@ -1,0 +1,7 @@
+PAGE LABEL (TOP)
+
+Above the headline in hero image:
+- Garet ALL CAPS
+- 16px
+- #7F776F
+- Left aligned

@@ -1,0 +1,80 @@
+# Summary
+
+The 'Cinematic Momentum' system uses extreme typographic scale and depth layering to create a premium, editorial feel. It balances airy light backgrounds with sharp secondary colors and glass-like card components to convey 'momentum' and high-velocity business operations.
+
+# Style
+
+Premium editorial aesthetic using Plus Jakarta Sans for weight and Sometype Mono for technical precision. The color strategy relies on #FFFFFF/ #F7F5FB for space, #592B9B (Purple) for borders/accents, and #F16221 (Orange) for critical CTAs. Animations are swift (200-300ms) with a focus on 'staggered reveals' and scale-up hovers.
+
+## Spec
+
+### Design Essence
+- **Color Palette**: 
+  - Primary Background: `#FFFFFF` (White)
+  - Secondary Banding: `#F7F5FB` (Alt-lavender)
+  - Main Text/Ink: `#1A1523` (Deep Ink)
+  - Primary Accent: `#F16221` (Vibrant Orange)
+  - Secondary Accent/Structural: `#592B9B` (Purple)
+  - Borders/Dividers: `#ECE8F2` or `rgba(89, 43, 155, 0.1)` (Semi-transparent purple)
+
+- **Typography**:
+  - **Headers**: 'Plus Jakarta Sans', weights 700-800, tracking -0.04em. Massive sizing (clamp 3rem to 12vw).
+  - **Body**: 'Inter', 16px, color `#55505F`, line-height 1.6.
+  - **Kickers/Labels**: 'Sometype Mono', uppercase, weight 700, tracking 0.1em, color `#592B9B`.
+
+- **Effects & Depth**:
+  - **Glassmorphism**: `background: rgba(89, 43, 155, 0.03)`, `backdrop-filter: blur(4px)`, `border: 1px solid rgba(89, 43, 155, 0.1)`.
+  - **Shadows**: Soft elevation `box-shadow: 0 2px 8px rgba(0,0,0,0.04)` for static cards; `0 10px 25px rgba(0,0,0,0.06)` on hover.
+  - **Interactions**: 0.2s-0.3s `ease` transitions. Buttons scale 1.02 on hover. Nav links shift color to `#F16221`.
+
+# Layout & Structure
+
+The layout follows a centered 1248px max-width container with generous vertical spacing (sections padded 128px-160px). It utilizes alternating background bands and modular grid systems (Bento/Card grids).
+
+## Sticky Navigation
+
+Fixed top bar, `#FFFFFF` with 90% opacity and `backdrop-filter: blur(12px)`. Horizontal padding: 2rem. Left side: Logo + Pulsing Red Dot (`#ef4444`). Center: Nav links in 14px bold sans-serif. Right: pill-shaped CTA in `#F16221` with white uppercase text.
+
+## Hero Section
+
+Min-height 100vh, centered flex column. Top kicker in 'Sometype Mono'. Headline in massive `10-12vw` weight 800 Plus Jakarta Sans, utilizing narrow line-height (0.9). Primary CTA button: Large orange pill with a 45-degree arrow icon. Secondary CTA: Ghost button with `#ECE8F2` border.
+
+## Client Marquee
+
+Full-width `#F7F5FB` band with 1px border top/bottom. Endless horizontal scroll of uppercase brand names/logos with `opacity: 0.2`. Spacing between items: 80px.
+
+## Proof Grid (Stats)
+
+Titled section on `#FFFFFF`. Grid: 5 columns. Each card is a 'glass-card' with `32px` rounded corners. Large stats (4xl) in `#592B9B`. Sub-label in 10px bold Mono font. 3D Card Depth: Cards use subtle perspective transforms on hover.
+
+## Bento Story Grid
+
+White background. Featured card: full-width aspect-video, includes top-left 'macOS traffic lights' (Red, Yellow, Green dots). Sub-cards: 2-column grid, aspect-4/3. Images must use `filter: grayscale(100%)` by default, transitioning to `grayscale(0%)` and `scale(1.05)` on hover. Overlay metadata appears on hover with semi-transparent `#1A1523` background.
+
+## Pricing Table
+
+Three-tier card system. Center card (Premium) must have a different border (e.g., `#592B9B` accent) and a small 'Most Relevant' badge. Side cards are 60% opacity. Include a 'Sample Brief' box below the cards using a `#F7F5FB` rounded container for contextual value.
+
+## Contact Band
+
+Full-width section with background `#1A102B`. Text is white. Massive headline `8vw`. Subtext opacity 60%. Key email address rendered at `4xl-6xl` size in `#F16221`. Background contains a subtle blurred radial glow (`#592B9B` at 20% opacity) in the bottom corner.
+
+# Special Components
+
+## Momentum Pulse Dot
+
+Small status indicator next to logo.
+
+A circular div, 8px diameter, background `#ef4444`. Apply infinite pulsing keyframe: `0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); }`.
+
+## Cinematic Glass Card
+
+Standard card for stats and service features.
+
+Border-radius: 24px-32px; Background: `rgba(89, 43, 155, 0.03)`; Border: `1px solid rgba(89, 43, 155, 0.1)`; Backdrop-filter: `blur(4px)`; Hover state: `transform: translateY(-2px)`, `box-shadow: 0 10px 25px rgba(0,0,0,0.06)`.
+
+## Bento Traffic Controls
+
+Visual indicator for featured video/image cards.
+
+A flex row with 6px gap. Three circular divs, 12px diameter each: 1st color `#ff5f56`, 2nd color `#ffbd2e`, 3rd color `#27c93f`. Position in top-left corner with 32px padding.

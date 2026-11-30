@@ -1,0 +1,1 @@
+Make the keyword subtly glow by animating a text-shadow from 'none' to a soft [Color] bloom, pulsing gently like a breathing rhythm.

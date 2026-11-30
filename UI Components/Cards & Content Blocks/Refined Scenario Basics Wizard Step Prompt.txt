@@ -1,0 +1,74 @@
+# Summary
+
+A sophisticated multi-step wizard interface designed for high-precision data entry. It balances information density with visual clarity through subtle border-grouped input fields and a clear vertical progress sidebar.
+
+# Style
+
+High-contrast dark mode aesthetic using a hierarchy of blacks and grays (#0a0a0a, #212121) punctuated by a vibrant orange (#e37400) accent. Typography is handled by 'Inter', utilizing weights from 200 to 800 for clear information hierarchy. Components feature subtle 8px rounding (rounded-lg) and thin borders (#424242 or gray-800).
+
+## Spec
+
+### Visual Theme
+- **Base Background:** `#0a0a0a` (App background) with `#212121` (Main container).
+- **Accent Color:** Primary orange `#e37400` used for progress bars, active states, and primary buttons.
+- **Borders:** Subtle `1px` borders using `#424242` or `rgba(31, 41, 55, 0.6)` (gray-800/60).
+- **Typography:** Font family 'Inter'. 
+  - Headers: `text-base` (16px), `font-semibold`, Color: `#f3f4f6`.
+  - Labels: `text-xs` (12px), `font-medium`, Color: `#6b7280`.
+  - Small UI text: `text-[11px]`, `font-bold` for buttons/indicators.
+
+### Interaction States
+- **Primary Button:** Background `#e37400`, hover `#c96600`, transition speed `200ms`.
+- **Secondary Button:** Bordered, text `#9ca3af`, hover background `rgba(31, 41, 55, 0.5)`.
+- **Inputs:** Focused state uses border color `#e37400` with no outline.
+
+# Layout & Structure
+
+A centralized 840x720px dialog divided into a 240px sidebar and a flexible main content area, topped by a global progress indicator.
+
+## Wizard Container & Progress Bar
+
+- **Dimensions:** `840px` wide, `720px` high, `rounded-lg`.
+- **Progress Bar:** A `3px` tall line at the very top. Inactive: `#1f2937`; Active fill: `#e37400` with `300ms` transition.
+
+## Sidebar Navigation
+
+- **Width:** `240px` (w-60).
+- **Style:** Background `rgba(17, 24, 39, 0.6)` with a `1px` right border.
+- **Step Item:** `px-3 py-2.5`, `rounded-lg`. 
+- **Active Step:** Background `rgba(55, 65, 81, 0.5)`, text `#f3f4f6`.
+- **Indicator Circle:** `24px x 24px` rounded-full. Active: BG `#e37400`, Text white. Inactive: BG `#424242`, Text `#bdbdbd`. Font size: `11px`.
+
+## Main Content Area
+
+- **Padding:** `p-6` (24px) for the whole container.
+- **Section Header:** Title at `text-base` (16px), Subtitle at `text-sm` (14px) Color `#9ca3af`.
+- **Form Spacing:** Use `space-y-4` (16px) between field groups.
+
+## Footer Actions
+
+- **Structure:** Sticky footer with `1px` top border.
+- **Layout:** Flexbox with `justify-between` and `items-center`.
+- **Buttons:** `font-bold`, `text-[11px]`, `px-3` or `px-5` for primary. Fixed heights around `32px`.
+
+# Special Components
+
+## Bordered Field Group
+
+A container that groups labels and inputs with uniform padding and subtle background elevation.
+
+### Implementation Details
+- **Container:** `border border-gray-800/60`, `rounded-lg`, `p-4`, background `rgba(17, 24, 39, 0.2)`.
+- **Label:** `text-xs`, `font-medium`, `text-gray-500`, `mb-2` block.
+- **Input/Textarea:** Transparent background, `border border-gray-800`, `rounded`, `px-3 py-2`, `text-sm`. Placeholder color: `#4b5563`.
+
+## High-Contrast Range Slider
+
+A custom-styled slider with a thick track and numeric milestones.
+
+### Implementation Details
+- **Track:** `height: 8px`, `border-radius: 4px`, background `#424242`. 
+- **Progress Fill:** `linear-gradient(#e37400, #e37400)` applied via `background-size` based on value.
+- **Thumb:** `14px` diameter, solid `#e37400`, `rounded-full`. 
+- **Hover State:** Add a `box-shadow: 0 0 0 8px rgba(227, 116, 0, 0.15)` on the thumb.
+- **Tick Marks:** Absolute positioned labels below the track at `text-[10px]`, using a mix of `#4b5563` (inactive) and `#9ca3af` (active/nearby milestones).

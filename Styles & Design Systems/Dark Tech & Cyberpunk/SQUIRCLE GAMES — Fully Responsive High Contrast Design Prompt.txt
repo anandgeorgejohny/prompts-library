@@ -1,0 +1,91 @@
+# Summary
+
+SQUIRCLE GAMES is a sophisticated, heritage-driven design system characterized by its warm earthy tones (#F5EEE0, #C85A17), high-contrast serif typography (Cormorant Garamond), and tactile textures. It balances traditional craftsmanship vibes with modern responsive layouts, using 'squircles' as a primary geometric motif.
+
+# Style
+
+Editorial heritage style using a layered approach: organic textures (grain, diagonal lines), fluid typography (clamp scales), and a deep earthy palette. It relies on smooth cubic-bezier transitions and sophisticated serif pairings (Cormorant Garamond & DM Serif Text) against clean geometric sans-serif UI elements (Jost).
+
+## Spec
+
+### Visual Language & Style Guide
+
+**1. Color Palette:**
+- **Primary Background:** `#F5EEE0` (Warm Cream)
+- **Surface/Secondary Background:** `#E6DED0` (Muted Sand)
+- **Primary Text/Deep Charcoal:** `#2B2620` (Off-black)
+- **Accent 1 (Burnt Orange):** `#C85A17` (Used for CTAs, highlights)
+- **Accent 2 (Olive Green):** `#556B2F` (Used for secondary buttons, labels)
+- **Accent 3 (Copper):** `#B87333` (Used for metadata/mono text)
+- **Body Text:** `#3E3832` (Deep Brown)
+
+**2. Typography:**
+- **Display Serif (Headings/Hero):** 'Cormorant Garamond', serif. Use italics for a literary, high-end feel. Size: `clamp(32px, 6vw, 130px)`.
+- **Primary Serif (Sub-headings/Body):** 'DM Serif Text', serif. Robust and readable. Size: `clamp(16px, 2.5vw, 18px)`.
+- **UI/Action Sans:** 'Jost', sans-serif. Light weight (300). Always uppercase with high letter-spacing (0.15em to 0.3em). Size: `clamp(9px, 1.5vw, 12px)`.
+- **Meta/Data Mono:** 'Courier Prime', monospace. Used for counts or price points.
+
+**3. Textures & Effects:**
+- **Grain Overlay:** 4% opacity fractal noise overlay fixed across the viewport.
+- **Vignette:** Radial gradient (`circle, transparent 20%, #1A1713 100%`) at 65% opacity for hero sections.
+- **Diagonal Texture:** Repeating linear gradient at 45deg (`rgba(43,38,32,0.03)` 1px gaps).
+- **Corner Radius:** Use 'Squircle' geometry (30% border-radius) for icons and specific containers.
+
+**4. Animations:**
+- **Timing Function:** `cubic-bezier(0.16, 1, 0.3, 1)`
+- **Keyframes:** 
+  - `marquee`: Continuous horizontal scroll for news tickers.
+  - `reveal-up`: `opacity: 0` to 1 and `translateY(32px)` to 0.
+  - `rotate-slow`: 40s linear infinite rotation for decorative squircle shapes.
+
+# Layout & Structure
+
+Modular, responsive layout structure moving from high-impact immersive hero sections to functional asymmetric grids and horizontal-scroll product shelves.
+
+## Header & Ticker
+
+Sticky header with two layers. Top layer: A slim marquee ticker (#556B2F background) with scrolling uppercase Jost text (#F5EEE0 color). Bottom layer: Navigation bar with a center-aligned or split logo. Logo should be a 'Squircle' icon (#C85A17) with a smaller squircle inside. Links use Jost uppercase 10px with 0.15em tracking. On scroll, transition background to #F5EEE0 with a subtle bottom border.
+
+## Hero Section
+
+Full-height (100vh) immersive section. Background: Full-bleed image with a dark charcoal mix-blend overlay and a vignette. Content: Left-aligned (desktop) or centered (mobile). Headline: Cormorant Garamond Italic, leading 0.95. Subtitle: Uppercase Jost tracking 0.2em. Include a decorative 400px 'Squircle' shape floating at 15% opacity with slow rotation. Bottom-center: A pulsing vertical line scroll indicator (#C85A17).
+
+## Asymmetric Collection Grid
+
+Responsive bento-style grid. Layout: 1 column (mobile), 2 columns (tablet), asymmetric 7:5 ratio (desktop). Primary card: Height 700px, diagonal texture background, bottom-left aligned text with Cormorant Garamond 5xl headlines. Hover effect: Image opacity increases from 40% to 60%, text moves up 8px. Secondary cards: Stacked vertically or in a smaller grid, using color-coded backgrounds (#556B2F, #B87333).
+
+## Product Shelf
+
+Horizontal scrolling container for product cards. Each card: #F5EEE0 background, aspect-square image container with 1.1x scale-on-hover. Elements: Top-left badges (e.g., 'NEW', 'BESTSELLER'), serif title, mono-font price, and a full-width high-contrast CTA button (#C85A17 background) with uppercase Jost text.
+
+## Spotlight/Narrative Section
+
+Split-screen layout (lg:flex-row). Left: High-quality vertical image with a 10% Burnt Orange color wash. Right: Narrative content with 24px-96px responsive padding. Include a decorative blockquote using 5xl Cormorant Garamond Italic and a vertical 2px accent line (#C85A17).
+
+## Footer
+
+Three-column responsive grid with a top border (#2B2620/10). Column 1: Brand logo and 'Play Deliberately' serif tagline. Column 2: 'Destinations' list in 14px serif body text. Column 3: Contact info and social icons. Include a small 'Crafted in...' meta tag in 9px Jost at the bottom-right.
+
+# Special Components
+
+## Interactive Ghost Button
+
+A sophisticated CTA with a sliding background fill on hover.
+
+Create an inline-flex button with an #F5EEE0 text color and a thin #C85A17 border. Font: Jost, 10px, uppercase. Implementation: Use a hidden absolute background div (#C85A17) that sits at `translateY(101%)` and slides to `translateY(0%)` on hover, while the text color remains constant or subtly brightens. Padding: 12px 32px.
+
+## Numbered Feature Card
+
+Minimalist card with a large background numeral.
+
+A container with relative positioning. A large background numeral (e.g., '01') in Cormorant Garamond Italic, size 96px, color #556B2F at 10% opacity, positioned at the top-left. Overlay actual content (Title in 2xl Serif, Body in 14px Serif) on top with a higher z-index.
+
+## Squircle Logo Icon
+
+The signature brand mark of the system.
+
+A 30x30px container with `border-radius: 30%` (Squircle) and background-color `#C85A17`. Inside, a smaller 8x8px Squircle with background-color `#F5EEE0` perfectly centered. This should be used as the primary branding anchor.
+
+# Special Notes
+
+MUST: Maintain the grain texture for the artisan feel. MUST: Use Cormorant Garamond for all emotive/storytelling text and Jost for all utility/UI text. MUST: Use the specific bezier curve (0.16, 1, 0.3, 1) for all interactive elements. DO NOT: Use standard sharp corners; always prefer the 'Squircle' (30% radius) for branding elements. DO NOT: Use pure black; always use #2B2620 for text and shadows.

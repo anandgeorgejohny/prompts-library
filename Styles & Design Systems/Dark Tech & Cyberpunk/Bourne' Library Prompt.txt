@@ -1,0 +1,5754 @@
+{\
+"colorVariables": [\
+{\
+"id": "VariableID:5001:400",\
+"name": "DaybreakBlue拂晓蓝/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:401",\
+"name": "DaybreakBlue拂晓蓝/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:402",\
+"name": "DaybreakBlue拂晓蓝/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:403",\
+"name": "DaybreakBlue拂晓蓝/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:404",\
+"name": "DaybreakBlue拂晓蓝/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:405",\
+"name": "DaybreakBlue拂晓蓝/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:406",\
+"name": "DaybreakBlue拂晓蓝/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:407",\
+"name": "DaybreakBlue拂晓蓝/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:408",\
+"name": "DaybreakBlue拂晓蓝/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:409",\
+"name": "DaybreakBlue拂晓蓝/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5038:5440",\
+"name": "DaybreakBlue拂晓蓝/6-opacity",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5039:7047",\
+"name": "DaybreakBlue拂晓蓝/6-opacity-dark",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DaybreakBlue拂晓蓝"\
+},\
+{\
+"id": "VariableID:5001:410",\
+"name": "PolarGreen极光绿/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:411",\
+"name": "PolarGreen极光绿/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:412",\
+"name": "PolarGreen极光绿/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:413",\
+"name": "PolarGreen极光绿/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:414",\
+"name": "PolarGreen极光绿/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:415",\
+"name": "PolarGreen极光绿/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:416",\
+"name": "PolarGreen极光绿/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:417",\
+"name": "PolarGreen极光绿/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:418",\
+"name": "PolarGreen极光绿/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:419",\
+"name": "PolarGreen极光绿/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "PolarGreen极光绿"\
+},\
+{\
+"id": "VariableID:5001:420",\
+"name": "DustRed薄暮/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:421",\
+"name": "DustRed薄暮/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:422",\
+"name": "DustRed薄暮/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:423",\
+"name": "DustRed薄暮/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:424",\
+"name": "DustRed薄暮/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:425",\
+"name": "DustRed薄暮/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:426",\
+"name": "DustRed薄暮/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:427",\
+"name": "DustRed薄暮/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:428",\
+"name": "DustRed薄暮/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:429",\
+"name": "DustRed薄暮/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5044:498",\
+"name": "DustRed薄暮/11",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5044:499",\
+"name": "DustRed薄暮/12",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "DustRed薄暮"\
+},\
+{\
+"id": "VariableID:5001:430",\
+"name": "Volcano火山/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:431",\
+"name": "Volcano火山/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:432",\
+"name": "Volcano火山/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:433",\
+"name": "Volcano火山/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:434",\
+"name": "Volcano火山/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:435",\
+"name": "Volcano火山/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:436",\
+"name": "Volcano火山/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:437",\
+"name": "Volcano火山/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:438",\
+"name": "Volcano火山/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:439",\
+"name": "Volcano火山/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Volcano火山"\
+},\
+{\
+"id": "VariableID:5001:440",\
+"name": "SunsetOrange日暮/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:441",\
+"name": "SunsetOrange日暮/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:442",\
+"name": "SunsetOrange日暮/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:443",\
+"name": "SunsetOrange日暮/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:444",\
+"name": "SunsetOrange日暮/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:445",\
+"name": "SunsetOrange日暮/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:446",\
+"name": "SunsetOrange日暮/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:447",\
+"name": "SunsetOrange日暮/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:448",\
+"name": "SunsetOrange日暮/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:449",\
+"name": "SunsetOrange日暮/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5057:3057",\
+"name": "SunsetOrange日暮/11",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunsetOrange日暮"\
+},\
+{\
+"id": "VariableID:5001:450",\
+"name": "CalendulaGold金盏花/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:451",\
+"name": "CalendulaGold金盏花/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:452",\
+"name": "CalendulaGold金盏花/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:453",\
+"name": "CalendulaGold金盏花/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:454",\
+"name": "CalendulaGold金盏花/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:455",\
+"name": "CalendulaGold金盏花/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:456",\
+"name": "CalendulaGold金盏花/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:457",\
+"name": "CalendulaGold金盏花/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:458",\
+"name": "CalendulaGold金盏花/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:459",\
+"name": "CalendulaGold金盏花/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "CalendulaGold金盏花"\
+},\
+{\
+"id": "VariableID:5001:460",\
+"name": "SunriseYellow日出/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:461",\
+"name": "SunriseYellow日出/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:462",\
+"name": "SunriseYellow日出/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:463",\
+"name": "SunriseYellow日出/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:464",\
+"name": "SunriseYellow日出/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:465",\
+"name": "SunriseYellow日出/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:466",\
+"name": "SunriseYellow日出/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:467",\
+"name": "SunriseYellow日出/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:468",\
+"name": "SunriseYellow日出/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:469",\
+"name": "SunriseYellow日出/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "SunriseYellow日出"\
+},\
+{\
+"id": "VariableID:5001:470",\
+"name": "Lime青柠/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:471",\
+"name": "Lime青柠/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:472",\
+"name": "Lime青柠/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:473",\
+"name": "Lime青柠/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:474",\
+"name": "Lime青柠/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:475",\
+"name": "Lime青柠/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:476",\
+"name": "Lime青柠/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:477",\
+"name": "Lime青柠/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:478",\
+"name": "Lime青柠/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:479",\
+"name": "Lime青柠/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Lime青柠"\
+},\
+{\
+"id": "VariableID:5001:480",\
+"name": "Cyan明青/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:481",\
+"name": "Cyan明青/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:482",\
+"name": "Cyan明青/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:483",\
+"name": "Cyan明青/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:484",\
+"name": "Cyan明青/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:485",\
+"name": "Cyan明青/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:486",\
+"name": "Cyan明青/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:487",\
+"name": "Cyan明青/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:488",\
+"name": "Cyan明青/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:489",\
+"name": "Cyan明青/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Cyan明青"\
+},\
+{\
+"id": "VariableID:5001:490",\
+"name": "GeekBlue极客蓝/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:491",\
+"name": "GeekBlue极客蓝/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:492",\
+"name": "GeekBlue极客蓝/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:493",\
+"name": "GeekBlue极客蓝/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:494",\
+"name": "GeekBlue极客蓝/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:495",\
+"name": "GeekBlue极客蓝/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:496",\
+"name": "GeekBlue极客蓝/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:497",\
+"name": "GeekBlue极客蓝/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:498",\
+"name": "GeekBlue极客蓝/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:499",\
+"name": "GeekBlue极客蓝/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GeekBlue极客蓝"\
+},\
+{\
+"id": "VariableID:5001:500",\
+"name": "GoldenPurple酱紫/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:501",\
+"name": "GoldenPurple酱紫/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:502",\
+"name": "GoldenPurple酱紫/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:503",\
+"name": "GoldenPurple酱紫/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:504",\
+"name": "GoldenPurple酱紫/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:505",\
+"name": "GoldenPurple酱紫/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:506",\
+"name": "GoldenPurple酱紫/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:507",\
+"name": "GoldenPurple酱紫/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:508",\
+"name": "GoldenPurple酱紫/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:509",\
+"name": "GoldenPurple酱紫/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GoldenPurple酱紫"\
+},\
+{\
+"id": "VariableID:5001:510",\
+"name": "Magenta法式洋红/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:511",\
+"name": "Magenta法式洋红/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:512",\
+"name": "Magenta法式洋红/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:513",\
+"name": "Magenta法式洋红/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:514",\
+"name": "Magenta法式洋红/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:515",\
+"name": "Magenta法式洋红/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:516",\
+"name": "Magenta法式洋红/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:517",\
+"name": "Magenta法式洋红/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:518",\
+"name": "Magenta法式洋红/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:519",\
+"name": "Magenta法式洋红/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "Magenta法式洋红"\
+},\
+{\
+"id": "VariableID:5001:520",\
+"name": "Black中性色/2%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:521",\
+"name": "Black中性色/4%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:522",\
+"name": "Black中性色/6%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:523",\
+"name": "Black中性色/9%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:524",\
+"name": "Black中性色/15%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:525",\
+"name": "Black中性色/25%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:526",\
+"name": "Black中性色/45%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:527",\
+"name": "Black中性色/65%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:528",\
+"name": "Black中性色/85%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:529",\
+"name": "Black中性色/100%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5004:4097",\
+"name": "Black中性色/0%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "Black中性色"\
+},\
+{\
+"id": "VariableID:5001:9065",\
+"name": "GrayBlue灰蓝/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9066",\
+"name": "GrayBlue灰蓝/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9067",\
+"name": "GrayBlue灰蓝/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9068",\
+"name": "GrayBlue灰蓝/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9069",\
+"name": "GrayBlue灰蓝/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9070",\
+"name": "GrayBlue灰蓝/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9071",\
+"name": "GrayBlue灰蓝/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9072",\
+"name": "GrayBlue灰蓝/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9073",\
+"name": "GrayBlue灰蓝/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9074",\
+"name": "GrayBlue灰蓝/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GrayBlue灰蓝"\
+},\
+{\
+"id": "VariableID:5001:9086",\
+"name": "GreenBlue蓝绿/1",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9087",\
+"name": "GreenBlue蓝绿/2",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9088",\
+"name": "GreenBlue蓝绿/3",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9089",\
+"name": "GreenBlue蓝绿/4",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9090",\
+"name": "GreenBlue蓝绿/5",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9091",\
+"name": "GreenBlue蓝绿/6",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9092",\
+"name": "GreenBlue蓝绿/7",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9093",\
+"name": "GreenBlue蓝绿/8",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9094",\
+"name": "GreenBlue蓝绿/9",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5001:9095",\
+"name": "GreenBlue蓝绿/10",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5066:51087",\
+"name": "GreenBlue蓝绿/11",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5066:51088",\
+"name": "GreenBlue蓝绿/12",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL",\
+"STROKE_COLOR",\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "GreenBlue蓝绿"\
+},\
+{\
+"id": "VariableID:5004:4016",\
+"name": "描边/浅",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5004:4017",\
+"name": "描边/常规",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5038:5397",\
+"name": "描边/文字标注",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5038:5398",\
+"name": "描边/交互动作",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5038:5419",\
+"name": "描边/选中",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5038:5420",\
+"name": "描边/悬停",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5038:5423",\
+"name": "描边/点击",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5039:6873",\
+"name": "描边/成功",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5039:6874",\
+"name": "描边/警告",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5039:6875",\
+"name": "描边/错误",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5044:2718",\
+"name": "描边/深",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"STROKE_COLOR"\
+],\
+"page": "全局",\
+"collection": "描边"\
+},\
+{\
+"id": "VariableID:5004:4019",\
+"name": "填充色/Neutral/100",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4020",\
+"name": "填充色/Neutral/2%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4021",\
+"name": "填充色/Neutral/4%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4022",\
+"name": "填充色/Neutral/6%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4023",\
+"name": "填充色/Neutral/9%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4024",\
+"name": "填充色/Primary/辅助色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4025",\
+"name": "填充色/Primary/主色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4027",\
+"name": "填充色/Neutral/85%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5038:5390",\
+"name": "填充色/Status/成功",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5038:5391",\
+"name": "填充色/Status/警告",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5038:5392",\
+"name": "填充色/Status/失败",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5038:5393",\
+"name": "填充色/Primary/顶部栏背景",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5038:5394",\
+"name": "填充色/Primary/画布背景",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:5813",\
+"name": "填充色/Primary/文档背景",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:6876",\
+"name": "填充色/Neutral/25%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:6877",\
+"name": "填充色/Neutral/45%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:6878",\
+"name": "填充色/Primary/主色-悬停",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:6879",\
+"name": "填充色/Primary/主色-点击",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:6880",\
+"name": "填充色/Neutral/同色背景色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:7393",\
+"name": "填充色/Primary/主色-禁用",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5039:7862",\
+"name": "填充色/Neutral/主色背景上的填充色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5043:4246",\
+"name": "填充色/Neutral/15%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5043:4287",\
+"name": "填充色/Neutral/65%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5044:355",\
+"name": "填充色/Status/失败-背景色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5044:377",\
+"name": "填充色/Neutral/0%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5055:871",\
+"name": "填充色/Status/成功-背景色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5055:881",\
+"name": "填充色/Status/警告-背景色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5065:4348",\
+"name": "填充色/文档标注/描述文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5065:4349",\
+"name": "填充色/文档标注/交互动作",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5065:4351",\
+"name": "填充色/文档标注/热区示意",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "填充色"\
+},\
+{\
+"id": "VariableID:5004:4029",\
+"name": "文字色/主要文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5004:4030",\
+"name": "文字色/次要文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5004:4031",\
+"name": "文字色/提示文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5004:4032",\
+"name": "文字色/禁用文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5004:4033",\
+"name": "文字色/强调文字-100%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5004:4034",\
+"name": "文字色/主色",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5038:5396",\
+"name": "文字色/标注文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5038:5399",\
+"name": "文字色/交互动作",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5039:6888",\
+"name": "文字色/反色文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5039:7389",\
+"name": "文字色/主色-悬停",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5039:7390",\
+"name": "文字色/主色-点击",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5039:7861",\
+"name": "文字色/主色背景文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5055:891",\
+"name": "文字色/警告文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5055:892",\
+"name": "文字色/成功文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5055:893",\
+"name": "文字色/错误文字",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"TEXT_FILL"\
+],\
+"page": "全局",\
+"collection": "文字色"\
+},\
+{\
+"id": "VariableID:5004:4096",\
+"name": "阴影色/4%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5004:4098",\
+"name": "阴影色/9%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5038:5386",\
+"name": "阴影色/6%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5038:5387",\
+"name": "阴影色/15%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5038:5388",\
+"name": "阴影色/25%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5038:5389",\
+"name": "阴影色/45%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5038:5444",\
+"name": "阴影色/主色-opacity",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"EFFECT_COLOR"\
+],\
+"page": "全局",\
+"collection": "阴影色"\
+},\
+{\
+"id": "VariableID:5009:4491",\
+"name": "White中性色/0%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4505",\
+"name": "White中性色/45%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4506",\
+"name": "White中性色/25%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4507",\
+"name": "White中性色/15%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4508",\
+"name": "White中性色/6%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4509",\
+"name": "White中性色/65%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4510",\
+"name": "White中性色/100%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4511",\
+"name": "White中性色/9%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4512",\
+"name": "White中性色/4%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4513",\
+"name": "White中性色/85%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+},\
+{\
+"id": "VariableID:5009:4516",\
+"name": "White中性色/2%",\
+"description": "",\
+"resolvedType": "COLOR",\
+"scopes": [\
+"FRAME_FILL",\
+"SHAPE_FILL"\
+],\
+"page": "全局",\
+"collection": "White中性色"\
+}\
+],\
+"textStyles": [\
+{\
+"id": "S:7a6ffc1bd4f9d6328f9113ec49f6d019ffc8c7b8,",\
+"name": "Text/12/正常",\
+"fontSize": 12,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:6c47ca2315036ebe08d04ff5fe9a00bc96d68409,",\
+"name": "Text/12/加粗",\
+"fontSize": 12,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:79d722ab0c3daa210f3fa6a7492ef3083062a40b,",\
+"name": "Text/14/正常",\
+"fontSize": 14,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 22\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:f37b9a25a65a2957c00cbca7b6ea876940c087f1,",\
+"name": "Text/14/加粗",\
+"fontSize": 14,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 22\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:37695e275537c800ad3e79ea256cfaad55c58727,",\
+"name": "Text/16/正常",\
+"fontSize": 16,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 24\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:3fbe03b76b257237966b7c540264fd1f0343dcd7,",\
+"name": "Text/16/加粗",\
+"fontSize": 16,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 24\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:7218d64a386a23b29866573b09c7afe4f7556a48,",\
+"name": "Text/20/正常",\
+"fontSize": 20,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 28\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:fc034fdbf94a55569713e8999eaa06d30b616b20,",\
+"name": "Text/20/加粗",\
+"fontSize": 20,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 28\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:cd3d2f8566a2e9b69b193d0a53ba499521181145,",\
+"name": "Text/24/正常",\
+"fontSize": 24,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 32\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:21a271076790546344cefb9e1d17d7b92fb98ce3,",\
+"name": "Text/24/加粗",\
+"fontSize": 24,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 32\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:f1af4c3f3eae81e2c83a56e79b1d999896e6808c,",\
+"name": "Text/32/正常",\
+"fontSize": 32,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 40\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:4818e3e10ab219276b975cdc509095307fa69239,",\
+"name": "Text/32/加粗",\
+"fontSize": 32,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 40\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:f26b946a53f39f673bbfdbf2ae284b674774a8e1,",\
+"name": "Text/40/正常",\
+"fontSize": 40,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 48\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:769ef7e550058929917d44b25c5e584026dec30b,",\
+"name": "Text/40/加粗",\
+"fontSize": 40,\
+"fontName": {\
+"family": "PingFang SC",\
+"style": "Medium"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 48\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "TITLE",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "Text"\
+},\
+{\
+"id": "S:10078c3da730fbae4b136f367883ee2b586f9fc3,",\
+"name": "概览数字/12",\
+"fontSize": 12,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:3df490131261e5790bfd93e910daf980fab3ea5e,",\
+"name": "概览数字/14",\
+"fontSize": 14,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:7d98665d4529e46f81db53a7f3f7705d619940bc,",\
+"name": "概览数字/16",\
+"fontSize": 16,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:94f5f9d5558d143fb6d473f6aae993e2208829ab,",\
+"name": "概览数字/20",\
+"fontSize": 20,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 28\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:e4cac0af839677db52f028233398be050dd84dbb,",\
+"name": "概览数字/24",\
+"fontSize": 24,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 32\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:fa94a2cfabd1cbf7f680d66fe037753f8872d0cd,",\
+"name": "概览数字/32",\
+"fontSize": 32,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 40\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:bd2e5aa08ce16e44030695cac60b543277e10f94,",\
+"name": "概览数字/40",\
+"fontSize": 40,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 48\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:f0650c67c976a84c3e733f52afe7f62e1d7c281d,",\
+"name": "概览数字/16",\
+"fontSize": 16,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+},\
+{\
+"id": "S:4bdae22e20fa640786a09a08440d3dd2b08517a4,",\
+"name": "概览数字/16",\
+"fontSize": 16,\
+"fontName": {\
+"family": "Open Sans",\
+"style": "Regular"\
+},\
+"lineHeight": {\
+"unit": "PIXELS",\
+"value": 20\
+},\
+"letterSpacing": {\
+"unit": "PIXELS",\
+"value": 0\
+},\
+"textCase": "ORIGINAL",\
+"textDecoration": "NONE",\
+"page": "全局",\
+"collection": "概览数字"\
+}\
+],\
+"components": [\
+{\
+"id": "5065:5018",\
+"name": "Navigation 左导航",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "5127:12927",\
+"name": "TopTabs",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2008:43",\
+"name": "TopBar 顶部栏",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2008:17",\
+"name": "中英文=中文",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "5065:4570",\
+"name": "中英文=英文",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "5065:6067",\
+"name": "Form 表单",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "5065:6068",\
+"name": "组件类型=单组件(输入/选择), 布局=左右",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "组件类型=单组件(输入"\
+},\
+{\
+"id": "5066:4284",\
+"name": "组件类型=单组件(输入/选择), 布局=上下",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "组件类型=单组件(输入"\
+},\
+{\
+"id": "5066:22226",\
+"name": "组件类型=多组件(单选/多选), 布局=左右",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "组件类型=多组件(单选"\
+},\
+{\
+"id": "5066:22217",\
+"name": "组件类型=多组件(单选/多选), 布局=上下",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "组件类型=多组件(单选"\
+},\
+{\
+"id": "2044:170",\
+"name": "页面内导航收起",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2044:169",\
+"name": "状态=收起",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2044:171",\
+"name": "状态=展开",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2024:180",\
+"name": "表格横向滚动阴影",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2024:179",\
+"name": "阴影=Default",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "01 Business Component 业务组件",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:886",\
+"name": "plus",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:888",\
+"name": "add",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:889",\
+"name": "minus",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:890",\
+"name": "time",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:891",\
+"name": "search",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:887",\
+"name": "subtract",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:916",\
+"name": "button loading",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "button"\
+},\
+{\
+"id": "2001:892",\
+"name": "arrow-down",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "arrow"\
+},\
+{\
+"id": "2132:531",\
+"name": "arrow-left",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "arrow"\
+},\
+{\
+"id": "2132:532",\
+"name": "arrow-right",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "arrow"\
+},\
+{\
+"id": "2132:533",\
+"name": "arrow-up",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "arrow"\
+},\
+{\
+"id": "2001:903",\
+"name": "right",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:904",\
+"name": "close",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:920",\
+"name": "sort",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:923",\
+"name": "error",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:926",\
+"name": "fail",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:924",\
+"name": "message",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:927",\
+"name": "success",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:925",\
+"name": "warn",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:893",\
+"name": "timepicker arrow",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:894",\
+"name": "calender",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:922",\
+"name": "tips",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:897",\
+"name": "back",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:921",\
+"name": "clean",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:899",\
+"name": "copy",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:900",\
+"name": "delete",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:901",\
+"name": "download",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:898",\
+"name": "edit",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:895",\
+"name": "expend",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:896",\
+"name": "export",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:918",\
+"name": "eye",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:919",\
+"name": "uneye",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:910",\
+"name": "filter",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:911",\
+"name": "fullscreen",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:913",\
+"name": "more",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:909",\
+"name": "information",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:915",\
+"name": "refresh",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:914",\
+"name": "reload",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:917",\
+"name": "reset",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:905",\
+"name": "setting",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:906",\
+"name": "table setting",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:912",\
+"name": "unfullscreen",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:902",\
+"name": "upload",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:907",\
+"name": "zoom in",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:908",\
+"name": "zoom out",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2005:5",\
+"name": "home",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2005:16",\
+"name": "notification",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2015:14",\
+"name": "General",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2023:169",\
+"name": "Switchover",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2042:29",\
+"name": "no data",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2056:279",\
+"name": "cursor1",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2056:280",\
+"name": "cursor2",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2056:281",\
+"name": "cursor3",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2108:195",\
+"name": "cursor5",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2056:282",\
+"name": "cursor4",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2059:213",\
+"name": "user",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2067:325",\
+"name": "upload2",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2072:354",\
+"name": "loading",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "2126:156",\
+"name": "link",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "其他"\
+},\
+{\
+"id": "5127:15056",\
+"name": "icon/云资产",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15058",\
+"name": "icon/托盘",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15060",\
+"name": "icon/软件",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15062",\
+"name": "icon/全部",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15064",\
+"name": "icon/捆绑",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15066",\
+"name": "icon/硬件",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15068",\
+"name": "icon/耗材",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "5127:15070",\
+"name": "icon/合同",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "03 icon 图标",\
+"collection": "icon"\
+},\
+{\
+"id": "2001:159",\
+"name": "Button 按钮",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "button"\
+},\
+{\
+"id": "2001:160",\
+"name": "类型=主按钮, 尺寸=正常, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2075:414",\
+"name": "类型=主按钮, 尺寸=正常, 状态=悬停",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:163",\
+"name": "类型=主按钮, 尺寸=正常, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:31942",\
+"name": "类型=主按钮, 尺寸=正常, 状态=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:169",\
+"name": "类型=次按钮, 尺寸=正常, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2075:421",\
+"name": "类型=次按钮, 尺寸=正常, 状态=悬停",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2175:133",\
+"name": "类型=次按钮, 尺寸=正常, 状态=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:166",\
+"name": "类型=次按钮, 尺寸=正常, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:172",\
+"name": "类型=主按钮, 尺寸=大号, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2075:428",\
+"name": "类型=主按钮, 尺寸=大号, 状态=悬停",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:175",\
+"name": "类型=主按钮, 尺寸=大号, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:31946",\
+"name": "类型=主按钮, 尺寸=大号, 状态=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:181",\
+"name": "类型=次按钮, 尺寸=大号, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2075:435",\
+"name": "类型=次按钮, 尺寸=大号, 状态=悬停",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2175:44",\
+"name": "类型=次按钮, 尺寸=大号, 状态=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:178",\
+"name": "类型=次按钮, 尺寸=大号, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:184",\
+"name": "类型=主按钮, 尺寸=小号, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2075:442",\
+"name": "类型=主按钮, 尺寸=小号, 状态=悬停",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:187",\
+"name": "类型=主按钮, 尺寸=小号, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:31950",\
+"name": "类型=主按钮, 尺寸=小号, 状态=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:193",\
+"name": "类型=次按钮, 尺寸=小号, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2075:462",\
+"name": "类型=次按钮, 尺寸=小号, 状态=悬停",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2175:139",\
+"name": "类型=次按钮, 尺寸=小号, 状态=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:190",\
+"name": "类型=次按钮, 尺寸=小号, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:987",\
+"name": "文字按钮",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:986",\
+"name": "状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2001:993",\
+"name": "状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2017:49",\
+"name": "图标按钮",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2017:48",\
+"name": "类型=主按钮, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2017:50",\
+"name": "类型=主按钮, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2017:60",\
+"name": "类型=次按钮, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2017:65",\
+"name": "类型=次按钮, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "04 Button 按钮",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:456",\
+"name": "Input 输入框",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "input"\
+},\
+{\
+"id": "2139:455",\
+"name": "状态=正常, 输入状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:479",\
+"name": "状态=正常, 输入状态=输入完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:498",\
+"name": "状态=录入, 输入状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:517",\
+"name": "状态=录入, 输入状态=输入完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:543",\
+"name": "状态=报错, 输入状态=输入完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2188:228",\
+"name": "状态=报错, 输入状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:563",\
+"name": "状态=禁用, 输入状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:579",\
+"name": "状态=禁用, 输入状态=输入完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2140:281",\
+"name": "状态=多行文本, 输入状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2140:340",\
+"name": "状态=多行文本, 输入状态=输入完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:1039",\
+"name": "Select 选择器",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5044:2319",\
+"name": "状态=正常, 选择状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:1044",\
+"name": "状态=正常, 选择状态=选择完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5070:21624",\
+"name": "状态=正常, 选择状态=选择完成-标签",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "状态=正常, 选择状态=选择完成"\
+},\
+{\
+"id": "2139:1049",\
+"name": "状态=录入, 选择状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:1053",\
+"name": "状态=录入, 选择状态=选择完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:1061",\
+"name": "状态=报错, 选择状态=选择完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2188:250",\
+"name": "状态=报错, 选择状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:1070",\
+"name": "状态=禁用, 选择状态=空",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2139:1066",\
+"name": "状态=禁用, 选择状态=选择完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2028:106",\
+"name": "Radio 单选按钮",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2028:104",\
+"name": "类型=选中, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5044:2563",\
+"name": "类型=选中, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2028:111",\
+"name": "类型=未选中, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2028:115",\
+"name": "类型=未选中, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2028:119",\
+"name": "Checkbox 复选框",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2028:120",\
+"name": "类型=选中, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:62",\
+"name": "类型=选中, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:72",\
+"name": "类型=未选中, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:77",\
+"name": "类型=未选中, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:82",\
+"name": "类型=半选中, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:89",\
+"name": "类型=半选中, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:154",\
+"name": "Switch 开关",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:153",\
+"name": "开启状态=开, 禁用状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:161",\
+"name": "开启状态=关, 禁用状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:164",\
+"name": "开启状态=关, 禁用状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2032:158",\
+"name": "开启状态=开, 禁用状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:530",\
+"name": "DatePicker 日期选择器",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:529",\
+"name": "时间格式=年月日时分秒, 选择状态=空, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:540",\
+"name": "时间格式=年月日时分秒, 选择状态=空, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:549",\
+"name": "时间格式=年月日时分秒, 选择状态=空, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:558",\
+"name": "时间格式=年月日时分秒, 选择状态=空, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:588",\
+"name": "时间格式=年月日时分秒, 选择状态=选择完成, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:581",\
+"name": "时间格式=年月日时分秒, 选择状态=选择完成, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:574",\
+"name": "时间格式=年月日时分秒, 选择状态=选择完成, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:567",\
+"name": "时间格式=年月日时分秒, 选择状态=选择完成, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:631",\
+"name": "时间格式=年月日时分, 选择状态=选择完成, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:638",\
+"name": "时间格式=年月日时分, 选择状态=选择完成, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:645",\
+"name": "时间格式=年月日时分, 选择状态=选择完成, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:652",\
+"name": "时间格式=年月日时分, 选择状态=选择完成, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:675",\
+"name": "时间格式=年月日, 选择状态=选择完成, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:682",\
+"name": "时间格式=年月日, 选择状态=选择完成, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:689",\
+"name": "时间格式=年月日, 选择状态=选择完成, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5050:696",\
+"name": "时间格式=年月日, 选择状态=选择完成, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2193",\
+"name": "TimePicker 时间选择器",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2192",\
+"name": "时间格式=时分秒, 选择状态=空, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2194",\
+"name": "时间格式=时分秒, 选择状态=空, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2202",\
+"name": "时间格式=时分秒, 选择状态=空, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2210",\
+"name": "时间格式=时分秒, 选择状态=空, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2244",\
+"name": "时间格式=时分秒, 选择状态=选择完成, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2238",\
+"name": "时间格式=时分秒, 选择状态=选择完成, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2232",\
+"name": "时间格式=时分秒, 选择状态=选择完成, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2226",\
+"name": "时间格式=时分秒, 选择状态=选择完成, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2258",\
+"name": "时间格式=时分, 选择状态=选择完成, 状态=正常",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2264",\
+"name": "时间格式=时分, 选择状态=选择完成, 状态=录入",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2270",\
+"name": "时间格式=时分, 选择状态=选择完成, 状态=报错",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "5051:2276",\
+"name": "时间格式=时分, 选择状态=选择完成, 状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2085:305",\
+"name": "Upload 上传",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2067:337",\
+"name": "类型=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2085:306",\
+"name": "类型=已上传",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2086:326",\
+"name": "类型=上传失败",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "05 DataDisplay 数据录入",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1146",\
+"name": "Label 标签",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1137",\
+"name": "类型=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1196",\
+"name": "类型=成功",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1182",\
+"name": "类型=警告",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1154",\
+"name": "类型=错误",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1042",\
+"name": "Badge 徽标数",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1038",\
+"name": "类型=红色徽标",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1098",\
+"name": "类型=蓝色序号",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2108:147",\
+"name": "ToolTips 文字提示",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1223",\
+"name": "方向=上",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2221:265",\
+"name": "方向=右",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2636:278",\
+"name": "方向=左",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2034:1268",\
+"name": "Step 步骤条-单独",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Step 步骤条"\
+},\
+{\
+"id": "2034:1267",\
+"name": "类型=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5055:1358",\
+"name": "类型=当前",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5055:1366",\
+"name": "类型=完成",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2035:258",\
+"name": "Step 步骤条-整体",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Step 步骤条"\
+},\
+{\
+"id": "2034:1313",\
+"name": "描述文字=无",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2035:281",\
+"name": "描述文字=有",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5057:1175",\
+"name": "Pagination 分页器-完整",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Pagination 分页器"\
+},\
+{\
+"id": "5057:1176",\
+"name": "类型=默认, 语言=中文",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5057:1201",\
+"name": "类型=默认, 语言=英文",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5057:1226",\
+"name": "类型=无跳转页面, 语言=中文",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5057:1247",\
+"name": "类型=无跳转页面, 语言=英文",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2026:331",\
+"name": "Pagination 分页器-简单",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Pagination 分页器"\
+},\
+{\
+"id": "2128:274",\
+"name": "TipsBar 提示条",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2128:265",\
+"name": "类型=提示",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2128:275",\
+"name": "类型=警告",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "2128:285",\
+"name": "类型=错误",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:752",\
+"name": "Sub-Tabs 二级标签页/Sub-Tabs-base",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Sub-Tabs 二级标签页"\
+},\
+{\
+"id": "5062:645",\
+"name": "类型=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:646",\
+"name": "类型=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:1089",\
+"name": "Sub-Tabs 二级标签页",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Sub"\
+},\
+{\
+"id": "2232:315",\
+"name": "数量=2",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:1100",\
+"name": "数量=3",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:1142",\
+"name": "数量=4",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:1194",\
+"name": "数量=5",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5901",\
+"name": "Tabs 二级标签页/Tabs-base",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Tabs 二级标签页"\
+},\
+{\
+"id": "5066:5902",\
+"name": "类型=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5905",\
+"name": "类型=选中",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5910",\
+"name": "Tabs 标签页",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5911",\
+"name": "数量=2",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5913",\
+"name": "数量=3",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5915",\
+"name": "数量=4",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5066:5917",\
+"name": "数量=5",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2708",\
+"name": "Table 表格/表头",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Table 表格"\
+},\
+{\
+"id": "5062:2707",\
+"name": "类型=常规",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2709",\
+"name": "类型=复选框",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2732",\
+"name": "类型=展开/收起",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "类型=展开"\
+},\
+{\
+"id": "5062:2754",\
+"name": "Table 表格/行",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Table 表格"\
+},\
+{\
+"id": "5062:2755",\
+"name": "类型=文本",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:7545",\
+"name": "类型=Link",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:7539",\
+"name": "类型=人员",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:3426",\
+"name": "类型=标签",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:7512",\
+"name": "类型=操作",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:15552",\
+"name": "类型=图标",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2761",\
+"name": "类型=复选框",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2763",\
+"name": "类型=展开/收起",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "类型=展开"\
+},\
+{\
+"id": "5062:12326",\
+"name": "Table 表格/列",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "Table 表格"\
+},\
+{\
+"id": "5062:12325",\
+"name": "类型=常规",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:12328",\
+"name": "类型=链接",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:12414",\
+"name": "类型=人员",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:12464",\
+"name": "类型=标签",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:12597",\
+"name": "类型=操作",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:15751",\
+"name": "类型=图标",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:12815",\
+"name": "类型=复选",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:12981",\
+"name": "类型=展开/收起",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "类型=展开"\
+},\
+{\
+"id": "5062:45550",\
+"name": "Breadcrumb 面包屑",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:45549",\
+"name": "类型=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:45551",\
+"name": "类型=当前",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:45570",\
+"name": "Breadcrumb 面包屑",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "06 DataEntry数据展示",\
+"collection": "其他"\
+},\
+{\
+"id": "5061:1619",\
+"name": "Diglog 弹窗",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2035:1116",\
+"name": "Drawer 抽屉/默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "Drawer 抽屉"\
+},\
+{\
+"id": "2035:1176",\
+"name": "Massage 全局提示",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2036:189",\
+"name": "Model 对话框",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2036:352",\
+"name": "Popcomfrom 气泡确认框",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2076:694",\
+"name": "Dropdown 下拉菜单",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2076:664",\
+"name": "数量=2",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2076:695",\
+"name": "数量=3",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2076:721",\
+"name": "数量=4",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "2076:755",\
+"name": "数量=5",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2114",\
+"name": "Dropdown 下拉列表/基础",\
+"type": "COMPONENT_SET",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "Dropdown 下拉列表"\
+},\
+{\
+"id": "5062:2113",\
+"name": "状态=默认",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+},\
+{\
+"id": "5062:2115",\
+"name": "状态=禁用",\
+"type": "COMPONENT",\
+"description": "",\
+"page": "07 Feedback 反馈",\
+"collection": "其他"\
+}\
+],\
+"effectStyles": [\
+{\
+"id": "S:caa6cc61abffaf6af9aac96c2920564844f31ad7,",\
+"name": "录入扩散效果",\
+"type": "drop-shadow",\
+"description": "",\
+"page": "全局",\
+"collection": "其他"\
+},\
+{\
+"id": "S:f4e8e1bd2e814ca1a5fa56039c78e3e7a407d98b,",\
+"name": "投影/容器背景",\
+"type": "drop-shadow",\
+"description": "",\
+"page": "全局",\
+"collection": "投影"\
+},\
+{\
+"id": "S:850cf82a5c64b7c05e93488851cfc1d60173f234,",\
+"name": "投影/默认",\
+"type": "drop-shadow",\
+"description": "",\
+"page": "全局",\
+"collection": "投影"\
+},\
+{\
+"id": "S:9628b541df45d6ac3aaa51a50d874c4cdbb67ea9,",\
+"name": "投影/悬停",\
+"type": "drop-shadow",\
+"description": "",\
+"page": "全局",\
+"collection": "投影"\
+},\
+{\
+"id": "S:5ad11c85cf731c4171bcc7c3db489dab6057a40e,",\
+"name": "投影/悬停(轻)",\
+"type": "drop-shadow",\
+"description": "",\
+"page": "全局",\
+"collection": "投影"\
+},\
+{\
+"id": "S:f71ffb2c731400b3e49921c22bce931fb43ab9ba,",\
+"name": "投影/抽屉",\
+"type": "drop-shadow",\
+"description": "",\
+"page": "全局",\
+"collection": "投影"\
+}\
+]\
+}

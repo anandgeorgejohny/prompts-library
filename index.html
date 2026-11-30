@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>DigiNexAI | Website Development Resources — Interactive 3D Prompt Library</title>
+    <meta name="description" content="Explore 1,156 categorized UI, landing page, animation, scroll effect, and design system prompts with realistic 3D tiles, interactive mouse tracking background, and live output sandbox.">
+
+    <!-- Google Fonts: Iceland (Display), Commissioner (Body/UI), JetBrains Mono (Specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200;300;400;500;600;700;800&family=Iceland&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Iconify -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Commissioner', 'system-ui', 'sans-serif'],
+                        display: ['Iceland', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0A1428',
+                        deepnavy: '#050A14',
+                        steel: '#0D1B36',
+                        cyanbrand: '#00D9FF',
+                        cyandeep: '#005F73',
+                    },
+                    screens: {
+                        'xs': '480px',
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        :root {
+            --obsidian: #0A1428;
+            --deep-navy: #050A14;
+            --steel-card: #0D1B36;
+            --cyan: #00D9FF;
+            --cyan-deep: #005F73;
+            --cyan-glow: rgba(0, 217, 255, 0.45);
+        }
+
+        html, body {
+            font-family: 'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0A1428 !important;
+            color: #F8FAFC !important;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .font-display {
+            font-family: 'Iceland', sans-serif !important;
+            letter-spacing: 0.03em;
+        }
+
+        /* 3D Tubes & Mouse Movement Interactive Background */
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        #tubes-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            opacity: 0.75;
+        }
+
+        .hero-readability-gradient {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, rgba(10, 20, 40, 0.78) 0%, rgba(10, 20, 40, 0.88) 55%, rgba(5, 10, 20, 0.95) 100%);
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(13, 27, 54, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 217, 255, 0.18);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-dark {
+            background: rgba(5, 10, 20, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.16);
+        }
+
+        /* Realistic 3D Tilt Cards with Multi-Layer Parallax & Dynamic Specular Glare */
+        .tile-3d-wrapper {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+
+        .realistic-3d-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            will-change: transform;
+            overflow: hidden;
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(13, 27, 54, 0.85) 0%, rgba(5, 10, 20, 0.92) 100%);
+            border: 1px solid rgba(0, 217, 255, 0.22);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 217, 255, 0.08);
+        }
+
+        .realistic-3d-card:hover {
+            border-color: rgba(0, 217, 255, 0.85);
+            box-shadow: 0 28px 65px -12px rgba(0, 217, 255, 0.32), 0 0 35px rgba(0, 217, 255, 0.22);
+        }
+
+        /* Multi-layer 3D Depth Offsets */
+        .layer-deep { transform: translateZ(15px); }
+        .layer-mid { transform: translateZ(35px); }
+        .layer-high { transform: translateZ(60px); }
+        .layer-floating { transform: translateZ(80px); }
+
+        /* Dynamic Specular Light Glare Overlay (Moves with Mouse) */
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle 320px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 217, 255, 0.35) 0%, rgba(0, 217, 255, 0.08) 40%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: screen;
+            border-radius: inherit;
+            z-index: 5;
+        }
+
+        .realistic-3d-card:hover .card-glare {
+            opacity: 1;
+        }
+
+        /* Realistic Physical Bevel Edge Shine */
+        .card-edge-shine {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.6) 0%, transparent 40%, rgba(0, 217, 255, 0.3) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.6;
+            transition: opacity 0.35s ease;
+        }
+
+        .realistic-3d-card:hover .card-edge-shine {
+            opacity: 1;
+        }
+
+        /* Glowing Output Box Effect Requested By User */
+        .glowing-output-box {
+            position: relative;
+            background: #050A14;
+            border: 2px solid rgba(0, 217, 255, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 0 35px rgba(0, 217, 255, 0.32), inset 0 0 30px rgba(0, 217, 255, 0.1);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glowing-output-box:hover {
+            border-color: #00D9FF;
+            box-shadow: 0 0 55px rgba(0, 217, 255, 0.5), inset 0 0 40px rgba(0, 217, 255, 0.15);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 24px rgba(0, 217, 255, 0.45);
+        }
+
+        .neon-text-glow {
+            text-shadow: 0 0 16px rgba(0, 217, 255, 0.7);
+        }
+
+        /* Custom Scrollbar for viewport & lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050A14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 217, 255, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00D9FF;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Scrollable Realistic Output Viewport */
+        .realistic-sample-viewport {
+            width: 100%;
+            height: 520px;
+            position: relative;
+            background: #030712;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-radius: 0 0 18px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-[#0A1428] text-slate-50 antialiased selection:bg-[#00D9FF] selection:text-[#050A14]">
+
+    <!-- Interactive 3D Tubes Mouse Movement Background (Requested) -->
+    <div id="canvas-container" aria-hidden="true">
+        <canvas id="tubes-canvas"></canvas>
+        <div class="hero-readability-gradient"></div>
+    </div>
+
+    <!-- Application Shell (Full Responsive) -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+        <!-- Fixed Glass Navigation Header with DigiNexAI Branding & Breadcrumb Navigation -->
+        <header class="sticky top-0 z-50 glass-dark">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-8 md:px-14 py-3.5 flex items-center justify-between gap-4">
+                
+                <!-- Brand Emblem & Breadcrumb -->
+                <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+                    <a href="#" onclick="showLevel(1); return false;" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 border-2 border-[#00D9FF] rounded-lg flex items-center justify-center relative overflow-hidden bg-[#050A14]">
+                            <div class="absolute inset-0 bg-[#00D9FF]/15 group-hover:bg-[#00D9FF]/30 transition-colors"></div>
+                            <span class="text-[#00D9FF] font-display font-bold text-xl sm:text-2xl relative z-10 neon-text-glow">N</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-display font-bold text-xl sm:text-2xl tracking-wider leading-none text-white">DIGINEX<span class="text-[#00D9FF]">AI</span></span>
+                            <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.22em] text-slate-400 mt-0.5">Resources Studio</span>
+                        </div>
+                    </a>
+
+                    <!-- Breadcrumbs -->
+                    <nav class="hidden md:flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-slate-400 border-l border-white/10 pl-5 truncate">
+                        <span class="hover:text-slate-200 cursor-pointer" onclick="showLevel(1)">Resources</span>
+                        <span class="text-slate-600">/</span>
+                        <span class="hover:text-slate-200 cursor-pointer" onclick="showLevel(1)">Website Development</span>
+                        <span class="text-slate-600">/</span>
+                        <span id="breadcrumb-current" class="text-[#00D9FF] font-bold truncate">Prompt Library</span>
+                    </nav>
+                </div>
+
+                <!-- Global Search & Stats Widget -->
+                <div class="flex items-center gap-3">
+                    <div class="relative w-36 xs:w-48 sm:w-64 md:w-72">
+                        <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm"></iconify-icon>
+                        <input id="global-search" type="text" placeholder="Search 1,156 prompts..." class="w-full bg-[#050A14]/90 border border-white/15 focus:border-[#00D9FF] rounded-full pl-8 sm:pl-9 pr-3 py-1.5 sm:py-2 text-[11px] sm:text-xs text-white placeholder-slate-500 focus:outline-none transition-all">
+                        <span id="search-counter" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] font-mono text-[#00D9FF] bg-[#00D9FF]/10 px-1.5 py-0.5 rounded-full"></span>
+                    </div>
+
+                    <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00D9FF]/10 border border-[#00D9FF]/30 text-[11px] font-mono text-[#00D9FF] shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-[#00D9FF] animate-pulse"></span>
+                        <span id="total-prompts-badge">1,156 PROMPTS READY</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Responsive Content Container -->
+        <main class="flex-1 max-w-screen-2xl mx-auto w-full px-4 sm:px-8 md:px-14 py-6 sm:py-10">
+
+            <!-- LEVEL 1: THE 7 INTERACTIVE 3D REALISTIC EFFECT TILES -->
+            <section id="view-level-1" class="transition-all duration-500">
+                
+                <!-- Hero Header -->
+                <div class="mb-10 sm:mb-12 text-center max-w-3xl mx-auto px-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00D9FF]/10 border border-[#00D9FF]/30 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-[#00D9FF] animate-ping"></span>
+                        <span class="text-[10px] sm:text-[11px] font-mono font-semibold tracking-widest text-[#00D9FF] uppercase">Website Development Resources · Prompts</span>
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl text-white font-normal mb-3 leading-[1.05]">
+                        Interactive 3D Prompt <br class="hidden sm:inline">
+                        <span class="text-[#00D9FF] neon-text-glow">Architecture Library</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm md:text-base text-slate-300 font-light leading-relaxed max-w-2xl mx-auto">
+                        Hover across each realistic 3D tile to feel tactile physical depth and specular lighting. Click any category to explore organized subfolders and live interactive output previews.
+                    </p>
+                </div>
+
+                <!-- 7 Interactive 3D Realistic Effect Tiles Grid (Fully Responsive) -->
+                <div id="category-tiles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+                    <!-- Populated dynamically via JS with true 3D tilt & glare -->
+                </div>
+            </section>
+
+            <!-- LEVEL 2: SUBCATEGORIES EXPLORER (Sub-Sub-Folders) -->
+            <section id="view-level-2" class="hidden transition-all duration-500">
+                <!-- Navigation Bar -->
+                <div class="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 sm:pb-5">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <button type="button" onclick="showLevel(1)" class="px-3.5 sm:px-4 py-2 rounded-full bg-white/5 border border-white/15 hover:border-[#00D9FF]/50 text-xs font-mono uppercase tracking-wider text-slate-200 hover:text-[#00D9FF] transition-all flex items-center gap-2">
+                            <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                            <span>Categories</span>
+                        </button>
+                        <div>
+                            <span class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-slate-400 block">Selected System</span>
+                            <h2 id="l2-category-title" class="font-display text-2xl sm:text-3xl text-white leading-none">Category Title</h2>
+                        </div>
+                    </div>
+                    <div id="l2-category-badge" class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#00D9FF]/15 border border-[#00D9FF]/40 text-[11px] sm:text-xs font-mono text-[#00D9FF]">
+                        0 Subcategories · 0 Prompts
+                    </div>
+                </div>
+
+                <!-- Subcategories 3D Tiles Grid -->
+                <div id="subcategories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- LEVEL 3: PROMPT VIEWER & GLOWING INTERACTIVE OUTPUT BOX -->
+            <section id="view-level-3" class="hidden transition-all duration-500">
+                <!-- Navigation & Breadcrumb Header -->
+                <div class="mb-5 sm:mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" onclick="showLevel(2)" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#00D9FF]/50 text-xs font-mono uppercase tracking-wider text-slate-200 hover:text-[#00D9FF] transition-all flex items-center gap-1.5 shrink-0">
+                            <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                            <span>Back</span>
+                        </button>
+                        <div class="text-xs font-mono text-slate-400 truncate">
+                            <span id="l3-crumb-cat" class="text-slate-300">Category</span> <span class="text-slate-600">/</span> <span id="l3-crumb-sub" class="text-[#00D9FF] font-semibold">Subcategory</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Mobile Drawer Opener (visible on small screens) -->
+                        <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden px-3 py-1.5 rounded-full bg-[#00D9FF]/20 border border-[#00D9FF]/50 text-xs font-mono text-[#00D9FF] flex items-center gap-1.5">
+                            <iconify-icon icon="lucide:list"></iconify-icon>
+                            <span>Select Prompt</span>
+                        </button>
+                        <span id="l3-count-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#00D9FF]/10 border border-[#00D9FF]/30 text-xs font-mono text-[#00D9FF]">0 Prompts</span>
+                    </div>
+                </div>
+
+                <!-- Responsive Grid: Sidebar (Collapsible on Mobile) + Main Glowing Output Stage -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    
+                    <!-- Left Column: Scrollable List of Prompts in Subfolder -->
+                    <div id="prompts-sidebar-col" class="hidden lg:flex lg:col-span-4 glass-card rounded-2xl p-4 flex-col max-h-[860px]">
+                        <div class="mb-3 px-1 flex items-center justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Prompts in Folder</span>
+                            <span id="sidebar-count" class="text-[10px] font-mono text-[#00D9FF]"></span>
+                        </div>
+                        <div class="relative mb-3">
+                            <iconify-icon icon="lucide:filter" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></iconify-icon>
+                            <input id="subfolder-search" type="text" placeholder="Filter this subfolder..." class="w-full bg-[#050A14] border border-white/10 focus:border-[#00D9FF] rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <div id="prompts-list" class="space-y-2 overflow-y-auto pr-1 flex-1">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Prompt Detail + THE GLOWING EDGED REALISTIC OUTPUT BOX -->
+                    <div class="lg:col-span-8 space-y-5 sm:space-y-6 w-full min-w-0">
+                        
+                        <!-- Top Detail Card -->
+                        <div class="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span id="detail-category-badge" class="px-2.5 py-0.5 rounded bg-[#00D9FF]/15 border border-[#00D9FF]/30 text-[10px] font-mono text-[#00D9FF] uppercase tracking-wider">Category</span>
+                                        <span id="detail-subcategory-badge" class="px-2.5 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-300 uppercase tracking-wider">Subcategory</span>
+                                    </div>
+                                    <h3 id="detail-title" class="font-display text-2xl sm:text-3xl md:text-4xl text-white leading-tight">Prompt Title</h3>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button id="btn-copy-prompt" type="button" onclick="copyCurrentPrompt(this)" class="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#00D9FF] text-[#050A14] rounded-xl text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all flex items-center gap-2 neon-glow shrink-0">
+                                        <iconify-icon icon="lucide:copy" class="text-sm"></iconify-icon>
+                                        <span>Copy Full Prompt</span>
+                                    </button>
+                                    <button type="button" onclick="toggleSpecDrawer()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-white/5 border border-white/15 hover:border-[#00D9FF]/40 rounded-xl text-xs font-semibold uppercase tracking-wider text-slate-200 transition-all flex items-center gap-1.5 shrink-0">
+                                        <iconify-icon icon="lucide:file-code" class="text-sm"></iconify-icon>
+                                        <span>Spec</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p id="detail-desc" class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed mb-4">
+                                Prompt description will appear here.
+                            </p>
+
+                            <!-- Tags Strip -->
+                            <div id="detail-tags" class="flex flex-wrap gap-1.5 text-[10px] sm:text-[11px] font-mono text-slate-400">
+                                <!-- Tags injected here -->
+                            </div>
+                        </div>
+
+                        <!-- THE GLOWING EDGED REALISTIC OUTPUT BOX (REQUESTED BY USER) -->
+                        <div class="glowing-output-box">
+                            
+                            <!-- Browser Chrome Navigation Bar -->
+                            <div class="bg-[#050A14] px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-[#00D9FF]/25 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56] inline-block"></span>
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] inline-block"></span>
+                                    <span class="text-[10px] sm:text-[11px] font-mono text-slate-400 ml-1.5 hidden md:inline">Realistic Sample Output</span>
+                                </div>
+
+                                <!-- Simulated URL pill -->
+                                <div class="flex-1 max-w-sm sm:max-w-md bg-[#0A1428] border border-white/10 rounded-full px-3 sm:px-4 py-1 text-[10px] sm:text-[11px] font-mono text-[#00D9FF] truncate flex items-center gap-2">
+                                    <iconify-icon icon="lucide:lock" class="text-xs text-emerald-400 shrink-0"></iconify-icon>
+                                    <span id="output-url-bar" class="truncate">https://diginexai.dev/live-preview/output</span>
+                                </div>
+
+                                <!-- Viewport Controls & Direct Live Launch Button -->
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <div class="hidden sm:flex bg-white/5 p-0.5 rounded-lg border border-white/10 text-[10px] sm:text-xs">
+                                        <button type="button" onclick="setSimWidth('100%')" class="px-2 py-0.5 rounded bg-[#00D9FF]/20 text-[#00D9FF]" title="Desktop">Desktop</button>
+                                        <button type="button" onclick="setSimWidth('768px')" class="px-2 py-0.5 rounded text-slate-400 hover:text-white" title="Tablet">Tablet</button>
+                                        <button type="button" onclick="setSimWidth('380px')" class="px-2 py-0.5 rounded text-slate-400 hover:text-white" title="Mobile">Mobile</button>
+                                    </div>
+                                    <a id="btn-external-preview" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#00D9FF]/15 border border-[#00D9FF]/40 text-[#00D9FF] hover:bg-[#00D9FF] hover:text-[#050A14] text-[11px] font-mono font-semibold transition-all flex items-center gap-1" title="Open Fullscreen Sandbox">
+                                        <span>Live Sandbox</span>
+                                        <iconify-icon icon="lucide:external-link" class="text-xs"></iconify-icon>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Mode Selector Tabs: Realistic Output vs Hosted Sandbox vs Code Widget -->
+                            <div class="bg-[#081224] px-3 sm:px-4 py-2 border-b border-white/5 flex items-center gap-4 text-[11px] sm:text-xs font-mono overflow-x-auto no-scrollbar">
+                                <button type="button" onclick="setPreviewMode('realistic')" id="tab-mode-realistic" class="text-[#00D9FF] border-b-2 border-[#00D9FF] pb-1 font-semibold flex items-center gap-1.5 shrink-0">
+                                    <iconify-icon icon="lucide:sparkles" class="text-xs"></iconify-icon>
+                                    <span>Realistic Output Showcase</span>
+                                </button>
+                                <button type="button" onclick="setPreviewMode('hosted')" id="tab-mode-hosted" class="text-slate-400 hover:text-slate-200 pb-1 flex items-center gap-1.5 shrink-0">
+                                    <iconify-icon icon="lucide:globe" class="text-xs"></iconify-icon>
+                                    <span>Interactive Hosted Iframe</span>
+                                </button>
+                                <button type="button" onclick="setPreviewMode('interactive')" id="tab-mode-interactive" class="text-slate-400 hover:text-slate-200 pb-1 flex items-center gap-1.5 shrink-0">
+                                    <iconify-icon icon="lucide:cpu" class="text-xs"></iconify-icon>
+                                    <span>Kinetic Component Sandbox</span>
+                                </button>
+                            </div>
+
+                            <!-- The Realistic Displaying Output Stage -->
+                            <div class="relative bg-[#030712] flex justify-center p-2 sm:p-3 min-h-[500px]">
+                                
+                                <!-- Mode 1: REALISTIC OUTPUT SHOWCASE (Exact video recording or scrollable full-page render) -->
+                                <div id="realistic-viewport" class="realistic-sample-viewport transition-all duration-300">
+                                    <!-- Injected dynamically with actual video or high-res scrollable page -->
+                                </div>
+
+                                <!-- Mode 2: Hosted Iframe Preview -->
+                                <div id="hosted-viewport" class="hidden w-full h-[520px]">
+                                    <iframe id="preview-iframe" class="w-full h-full border-0 rounded-b-xl" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                                </div>
+
+                                <!-- Mode 3: Interactive Component Sandbox Container -->
+                                <div id="sim-viewport" class="hidden w-full h-[520px] overflow-y-auto bg-[#070e1c] rounded-b-xl p-4">
+                                    <!-- Injected dynamically based on prompt nature -->
+                                </div>
+                            </div>
+
+                            <!-- Extracted Design System Bar: Color Swatches & Typography Specs -->
+                            <div id="design-system-bar" class="bg-[#050A14] px-4 py-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-slate-400 text-[10px] uppercase tracking-wider">Palette:</span>
+                                    <div id="palette-chips-container" class="flex items-center gap-1.5 flex-wrap">
+                                        <!-- Injected dynamically -->
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-slate-400 text-[10px] uppercase tracking-wider">Fonts:</span>
+                                    <div id="font-badges-container" class="flex items-center gap-1.5 flex-wrap">
+                                        <!-- Injected dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Status Info Bar -->
+                            <div class="bg-[#02050b] px-4 py-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-slate-400">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    <span>Realistic Output Active (Code Suppressed)</span>
+                                </span>
+                                <span id="prompt-file-path" class="text-[#00D9FF] truncate max-w-xs sm:max-w-md"></span>
+                            </div>
+                        </div>
+
+                        <!-- Full Spec Drawer (Collapsible) -->
+                        <div id="spec-drawer" class="hidden glass-card rounded-2xl p-5 sm:p-6 border-t-2 border-[#00D9FF]/40 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-mono font-bold text-[#00D9FF] uppercase tracking-wider">Full Prompt Spec (Ready for Coding Agents)</span>
+                                <button type="button" onclick="toggleSpecDrawer()" class="text-slate-400 hover:text-white text-xs font-mono">Close ✕</button>
+                            </div>
+                            <pre id="spec-content" class="bg-[#050A14] p-3 sm:p-4 rounded-xl text-[11px] font-mono text-slate-300 leading-relaxed overflow-x-auto max-h-96 whitespace-pre-wrap border border-white/10"></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/10 bg-[#050A14]/90 py-6 px-4 sm:px-8 md:px-14 text-xs font-mono text-slate-500">
+            <div class="max-w-screen-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>© 2026 DigiNexAI. All 1,156 design system and UI prompts categorized &amp; formatted.</p>
+                <div class="flex gap-4 text-slate-400">
+                    <span class="hover:text-[#00D9FF] cursor-pointer" onclick="showLevel(1)">Categories</span>
+                    <span>·</span>
+                    <span class="text-[#00D9FF]">Website Development Resources</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Sidebar Modal / Overlay -->
+    <div id="mobile-sidebar-modal" class="fixed inset-0 z-50 bg-[#050A14]/85 backdrop-blur-md hidden lg:hidden flex flex-col justify-end">
+        <div class="bg-[#0A1428] border-t-2 border-[#00D9FF]/40 rounded-t-3xl p-5 max-h-[80vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono font-bold text-white uppercase tracking-wider">Select a Prompt</span>
+                <button type="button" onclick="toggleMobileSidebar()" class="p-1 rounded-full text-slate-400 hover:text-white">✕</button>
+            </div>
+            <div id="mobile-prompts-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Load Prompts Data Script Generated from Workspace -->
+    <script src="prompts_data.js"></script>
+
+    <!-- 1. Interactive 3D Tubes Mouse Movement Background Engine -->
+    <script>
+        (function initInteractive3DBackground() {
+            const canvas = document.getElementById('tubes-canvas');
+            if (!canvas) return;
+
+            const mouse = {
+                x: window.innerWidth * 0.5,
+                y: window.innerHeight * 0.4,
+                targetX: window.innerWidth * 0.5,
+                targetY: window.innerHeight * 0.4,
+                radius: 280,
+                speed: 0
+            };
+
+            let lastX = mouse.x, lastY = mouse.y;
+
+            window.addEventListener('mousemove', function (e) {
+                mouse.targetX = e.clientX;
+                mouse.targetY = e.clientY;
+                const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+                mouse.speed = Math.min(dist * 0.8, 30);
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+
+            window.addEventListener('touchmove', function (e) {
+                if (e.touches.length > 0) {
+                    mouse.targetX = e.touches[0].clientX;
+                    mouse.targetY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const tubes = [
+                { color: '#00D9FF', width: 4.5, speed: 0.0016, amp: 85, freq: 0.0028, yOffset: 0.38, glow: 'rgba(0, 217, 255, 0.55)' },
+                { color: '#00B4D8', width: 3.5, speed: 0.0022, amp: 70, freq: 0.0035, yOffset: 0.48, glow: 'rgba(0, 180, 216, 0.45)' },
+                { color: '#005F73', width: 6.0, speed: 0.0012, amp: 110, freq: 0.0020, yOffset: 0.58, glow: 'rgba(0, 95, 115, 0.4)' },
+                { color: '#52A8FF', width: 2.5, speed: 0.0026, amp: 60, freq: 0.0042, yOffset: 0.42, glow: 'rgba(82, 168, 255, 0.6)' }
+            ];
+
+            function renderTubes(time) {
+                mouse.x += (mouse.targetX - mouse.x) * 0.08;
+                mouse.y += (mouse.targetY - mouse.y) * 0.08;
+
+                ctx.fillStyle = '#0A1428';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const radGlow = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 450);
+                radGlow.addColorStop(0, 'rgba(0, 217, 255, 0.16)');
+                radGlow.addColorStop(0.5, 'rgba(0, 95, 115, 0.08)');
+                radGlow.addColorStop(1, 'transparent');
+                ctx.fillStyle = radGlow;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                tubes.forEach(tube => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.strokeStyle = tube.color;
+                    ctx.lineWidth = tube.width;
+                    ctx.shadowColor = tube.glow;
+                    ctx.shadowBlur = 18;
+
+                    const baseY = canvas.height * tube.yOffset;
+                    const step = 20;
+
+                    for (let x = 0; x <= canvas.width + step; x += step) {
+                        const wave = Math.sin(x * tube.freq + time * tube.speed) * tube.amp;
+                        const distToMouse = Math.hypot(x - mouse.x, baseY - mouse.y);
+                        let mouseInfluence = 0;
+                        if (distToMouse < mouse.radius) {
+                            const factor = 1 - (distToMouse / mouse.radius);
+                            mouseInfluence = (mouse.y - baseY) * factor * 0.55;
+                        }
+
+                        const y = baseY + wave + mouseInfluence;
+
+                        if (x === 0) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(renderTubes);
+            }
+
+            requestAnimationFrame(renderTubes);
+        })();
+    </script>
+
+    <!-- 2. Interactive Navigation, 3D Tilt Physics & REALISTIC Live Output Sandbox -->
+    <script>
+        const CATEGORIES_CONFIG = {
+            "Landing Pages": {
+                icon: "lucide:layout-template",
+                tagline: "High-Performance Full Pages & Hero Systems",
+                color: "#00D9FF",
+                accentClass: "from-[#00D9FF]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "244 ARCHITECTURES",
+                desc: "SaaS platforms, AI agency portfolios, editorial Swiss posters, high-converting waitlists, and interactive digital storefronts."
+            },
+            "UI Components": {
+                icon: "lucide:component",
+                tagline: "Modular Interaction Blocks & Micro-Controls",
+                color: "#52A8FF",
+                accentClass: "from-[#52A8FF]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "389 SYSTEM COMPONENTS",
+                desc: "Floating pill navbars, macOS magnification docks, bento grids, stacking cards, risk gauges, and multi-step modal dialogs."
+            },
+            "Scroll Effects": {
+                icon: "lucide:mouse-pointer-click",
+                tagline: "GSAP Curves, Kinetic Rails & Split Reveals",
+                color: "#00FFC2",
+                accentClass: "from-[#00FFC2]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "32 KINETIC EXPERIENCES",
+                desc: "Scroll-traced data curves, pinned WebGL ribbon heroes, horizontal card rail sliders, and scroll-opened circular iris frames."
+            },
+            "Animations & Backgrounds": {
+                icon: "lucide:sparkles",
+                tagline: "WebGL Shaders, 3D Canvas & Ambient Glows",
+                color: "#FF5E7E",
+                accentClass: "from-[#FF5E7E]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "104 SHADERS & PARTICLES",
+                desc: "Liquid ether shaders, interactive ballpits, CRT terminal scanlines, gradient blinds, ghost cursors, and constellation meshes."
+            },
+            "Styles & Design Systems": {
+                icon: "lucide:palette",
+                tagline: "Dark Tech, Neo-Brutalism & Editorial Specs",
+                color: "#FFB800",
+                accentClass: "from-[#FFB800]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "115 DESIGN SYSTEMS",
+                desc: "Zero-radius brutalism, high-contrast monospace palettes, Didone editorial typography pairings, and frosted glassmorphism."
+            },
+            "Mobile & App UI": {
+                icon: "lucide:smartphone",
+                tagline: "Dashboards, CRM Portals & Native Shells",
+                color: "#9D4EDD",
+                accentClass: "from-[#9D4EDD]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "258 APP INTERFACES",
+                desc: "Telemetry monitoring consoles, wellness mobile apps, fintech budget planners, and multi-role CRM application shells."
+            },
+            "Presentations & Pitch Decks": {
+                icon: "lucide:presentation",
+                tagline: "Keynote Slides & Investor Pitch Systems",
+                color: "#FF9100",
+                accentClass: "from-[#FF9100]/25 via-[#0D1B36] to-[#050A14]",
+                badge: "14 REPORT DECKS",
+                desc: "Poster-scale data report decks, Swiss field-notes decks, dark keynote product-proof slides, and editorial pitch presentations."
+            }
+        };
+
+        let currentLevel = 1;
+        let selectedCategory = null;
+        let selectedSubcategory = null;
+        let selectedPrompt = null;
+        let currentFilteredList = [];
+        let previewMode = 'realistic'; // Realistic output is active by default!
+
+        window.addEventListener('DOMContentLoaded', function () {
+            if (!window.PROMPTS_DATA || !window.PROMPTS_DATA.length) {
+                console.error("Prompts data not loaded");
+                return;
+            }
+
+            document.getElementById('total-prompts-badge').textContent = window.PROMPTS_DATA.length.toLocaleString() + ' PROMPTS READY';
+
+            buildLevel1CategoryTiles();
+            setupGlobalSearch();
+        });
+
+        // 1. BUILD LEVEL 1 TILES
+        function buildLevel1CategoryTiles() {
+            const grid = document.getElementById('category-tiles-grid');
+            grid.innerHTML = '';
+
+            const catCounts = {};
+            const catSubcounts = {};
+
+            window.PROMPTS_DATA.forEach(p => {
+                catCounts[p.category] = (catCounts[p.category] || 0) + 1;
+                if (!catSubcounts[p.category]) catSubcounts[p.category] = new Set();
+                catSubcounts[p.category].add(p.subCategory);
+            });
+
+            Object.keys(CATEGORIES_CONFIG).forEach(catName => {
+                const conf = CATEGORIES_CONFIG[catName];
+                const count = catCounts[catName] || 0;
+                const subCount = catSubcounts[catName] ? catSubcounts[catName].size : 0;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'tile-3d-wrapper';
+                wrapper.innerHTML = `
+                    <div class="realistic-3d-card p-6 sm:p-7 h-full flex flex-col justify-between cursor-pointer group bg-gradient-to-br ${conf.accentClass}" onclick="selectCategory('${catName}')">
+                        <div class="card-glare"></div>
+                        <div class="card-edge-shine"></div>
+
+                        <div class="space-y-4 relative z-10">
+                            <div class="flex items-center justify-between layer-high">
+                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center border border-white/20 bg-[#050A14] text-2xl shadow-[0_8px_20px_rgba(0,0,0,0.6)]" style="color: ${conf.color};">
+                                    <iconify-icon icon="${conf.icon}"></iconify-icon>
+                                </div>
+                                <span class="layer-floating text-[10px] font-mono font-bold px-3 py-1 rounded-full border border-white/20 bg-[#050A14]/90 text-[#00D9FF] tracking-wider shadow-lg">
+                                    ${count} PROMPTS
+                                </span>
+                            </div>
+
+                            <div class="layer-mid">
+                                <h3 class="font-display text-3xl text-white group-hover:text-[#00D9FF] transition-colors leading-none mb-1.5">${catName}</h3>
+                                <p class="text-xs font-mono text-[#00D9FF] tracking-wider mb-2">${conf.tagline}</p>
+                                <p class="text-xs text-slate-300 font-light leading-relaxed line-clamp-3">${conf.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-deep pt-5 mt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-[#00D9FF] transition-colors relative z-10">
+                            <span>${subCount} Subcategories</span>
+                            <span class="inline-flex items-center gap-1 font-bold">
+                                <span>Explore</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm transition-transform group-hover:translate-x-1.5"></iconify-icon>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(wrapper);
+            });
+
+            applyRealistic3DTilt();
+        }
+
+        // 2. NAVIGATE TO LEVEL 2: SUBCATEGORIES
+        function selectCategory(catName) {
+            selectedCategory = catName;
+            document.getElementById('breadcrumb-current').textContent = catName;
+            document.getElementById('l2-category-title').textContent = catName;
+
+            const subMap = {};
+            window.PROMPTS_DATA.filter(p => p.category === catName).forEach(p => {
+                if (!subMap[p.subCategory]) subMap[p.subCategory] = [];
+                subMap[p.subCategory].push(p);
+            });
+
+            const totalPrompts = window.PROMPTS_DATA.filter(p => p.category === catName).length;
+            const subCount = Object.keys(subMap).length;
+            document.getElementById('l2-category-badge').textContent = `${subCount} Subcategories · ${totalPrompts} Prompts`;
+
+            const grid = document.getElementById('subcategories-grid');
+            grid.innerHTML = '';
+
+            Object.keys(subMap).sort((a, b) => subMap[b].length - subMap[a].length).forEach(subName => {
+                const promptList = subMap[subName];
+                const card = document.createElement('div');
+                card.className = 'tile-3d-wrapper';
+                card.innerHTML = `
+                    <div class="realistic-3d-card p-6 h-full flex flex-col justify-between cursor-pointer group bg-[#0A1428]/90" onclick="selectSubcategory('${subName}')">
+                        <div class="card-glare"></div>
+                        <div class="card-edge-shine"></div>
+
+                        <div class="space-y-3 relative z-10">
+                            <div class="flex items-center justify-between layer-high">
+                                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Subfolder</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#00D9FF]/15 border border-[#00D9FF]/40 text-xs font-mono text-[#00D9FF] font-bold">
+                                    ${promptList.length} Prompts
+                                </span>
+                            </div>
+                            <div class="layer-mid">
+                                <h4 class="font-display text-2xl text-white group-hover:text-[#00D9FF] transition-colors leading-tight mb-1">${subName}</h4>
+                                <p class="text-xs text-slate-300 font-light line-clamp-2">
+                                    Curated ${subName.toLowerCase()} architectures with interactive outputs and copy-ready specifications.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="layer-deep pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#00D9FF] relative z-10">
+                            <span>Open Folder</span>
+                            <iconify-icon icon="lucide:folder-open" class="text-base group-hover:scale-110 transition-transform"></iconify-icon>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            showLevel(2);
+            applyRealistic3DTilt();
+        }
+
+        // 3. NAVIGATE TO LEVEL 3: PROMPTS LIST & GLOWING REALISTIC OUTPUT BOX
+        function selectSubcategory(subName) {
+            selectedSubcategory = subName;
+            document.getElementById('breadcrumb-current').textContent = `${selectedCategory} / ${subName}`;
+            document.getElementById('l3-crumb-cat').textContent = selectedCategory;
+            document.getElementById('l3-crumb-sub').textContent = subName;
+
+            const prompts = window.PROMPTS_DATA.filter(p => p.category === selectedCategory && p.subCategory === subName);
+            currentFilteredList = prompts;
+            document.getElementById('l3-count-badge').textContent = `${prompts.length} Prompts in Folder`;
+            document.getElementById('sidebar-count').textContent = `${prompts.length} total`;
+
+            renderPromptsSidebar(prompts);
+            if (prompts.length > 0) {
+                displayPromptDetail(prompts[0]);
+            }
+
+            const searchInput = document.getElementById('subfolder-search');
+            searchInput.value = '';
+            searchInput.oninput = function () {
+                const q = this.value.toLowerCase().trim();
+                const filtered = prompts.filter(p => p.title.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q)));
+                renderPromptsSidebar(filtered);
+            };
+
+            showLevel(3);
+        }
+
+        function renderPromptsSidebar(prompts) {
+            const list = document.getElementById('prompts-list');
+            const mobileList = document.getElementById('mobile-prompts-list');
+            list.innerHTML = '';
+            mobileList.innerHTML = '';
+
+            if (prompts.length === 0) {
+                const emptyMsg = '<div class="text-xs font-mono text-slate-500 py-6 text-center">No prompts found matching search.</div>';
+                list.innerHTML = emptyMsg;
+                mobileList.innerHTML = emptyMsg;
+                return;
+            }
+
+            prompts.forEach((p) => {
+                const isSelected = selectedPrompt && selectedPrompt.title === p.title;
+                const isVideo = p.thumbnail && p.thumbnail.toLowerCase().includes('.mp4');
+                const badgeMedia = isVideo ? `<span class="text-[9px] font-mono bg-purple-500/20 text-purple-300 px-1 rounded flex items-center gap-0.5"><iconify-icon icon="lucide:play"></iconify-icon> Motion</span>` : '';
+
+                const itemHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xs font-bold truncate ${isSelected ? 'text-[#00D9FF]' : 'text-white'}">${p.title}</span>
+                        ${badgeMedia}
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-1.5">
+                        ${p.tags.slice(0, 3).map(t => `<span class="text-[9px] font-mono bg-white/5 px-1.5 py-0.5 rounded text-slate-400">${t}</span>`).join('')}
+                    </div>
+                `;
+
+                // Desktop item
+                const dItem = document.createElement('div');
+                dItem.className = `p-3 rounded-xl border cursor-pointer transition-all ${
+                    isSelected ? 'bg-[#00D9FF]/15 border-[#00D9FF] text-white shadow-[0_0_15px_rgba(0,217,255,0.2)]' : 'bg-[#050A14]/70 border-white/10 hover:border-[#00D9FF]/50 text-slate-300'
+                }`;
+                dItem.innerHTML = itemHTML;
+                dItem.onclick = () => {
+                    displayPromptDetail(p);
+                    renderPromptsSidebar(prompts);
+                };
+                list.appendChild(dItem);
+
+                // Mobile item
+                const mItem = document.createElement('div');
+                mItem.className = `p-3 rounded-xl border cursor-pointer transition-all ${
+                    isSelected ? 'bg-[#00D9FF]/20 border-[#00D9FF] text-white' : 'bg-[#050A14] border-white/10 text-slate-300'
+                }`;
+                mItem.innerHTML = itemHTML;
+                mItem.onclick = () => {
+                    displayPromptDetail(p);
+                    renderPromptsSidebar(prompts);
+                    toggleMobileSidebar();
+                };
+                mobileList.appendChild(mItem);
+            });
+        }
+
+        function toggleMobileSidebar() {
+            const modal = document.getElementById('mobile-sidebar-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // 4. DISPLAY PROMPT DETAIL & RENDER REALISTIC SAMPLE OUTPUT
+        function displayPromptDetail(p) {
+            selectedPrompt = p;
+
+            document.getElementById('detail-title').textContent = p.title;
+            document.getElementById('detail-category-badge').textContent = p.category;
+            document.getElementById('detail-subcategory-badge').textContent = p.subCategory;
+            document.getElementById('detail-desc').textContent = p.description || 'Full-viewport responsive design system with verified high-contrast styling and complete interaction specifications.';
+            document.getElementById('prompt-file-path').textContent = p.relPath;
+            document.getElementById('output-url-bar').textContent = p.previewUrl || `https://diginexai.dev/live-preview/${encodeURIComponent(p.title.toLowerCase())}`;
+
+            const tagsContainer = document.getElementById('detail-tags');
+            tagsContainer.innerHTML = p.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">#${t}</span>`).join('');
+
+            document.getElementById('spec-content').textContent = p.prompt || p.description;
+
+            const extBtn = document.getElementById('btn-external-preview');
+            if (p.previewUrl) {
+                extBtn.href = p.previewUrl;
+                extBtn.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                extBtn.href = '#';
+                extBtn.classList.add('opacity-40', 'pointer-events-none');
+            }
+
+            document.getElementById('preview-iframe').src = p.previewUrl || '';
+
+            // Extract real palette colors & fonts from prompt text
+            extractAndRenderDesignSpecs(p.prompt || '');
+
+            // Render REALISTIC SAMPLE (the actual video or scrollable page)
+            renderRealisticSample(p);
+        }
+
+        // 5. EXTRACT DESIGN SYSTEM SPECS (Palette & Fonts)
+        function extractAndRenderDesignSpecs(promptText) {
+            const paletteContainer = document.getElementById('palette-chips-container');
+            const fontsContainer = document.getElementById('font-badges-container');
+
+            // Find hex colors
+            const hexMatches = promptText.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || ['#0A1428', '#00D9FF', '#FFFFFF', '#71717A'];
+            const uniqueHexes = [...new Set(hexMatches)].slice(0, 6);
+
+            paletteContainer.innerHTML = uniqueHexes.map(hex => `
+                <div class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 border border-white/10 cursor-pointer hover:border-[#00D9FF]" onclick="copyHex('${hex}', this)" title="Click to copy ${hex}">
+                    <span class="w-2.5 h-2.5 rounded-full border border-white/20 inline-block shrink-0" style="background-color: ${hex};"></span>
+                    <span class="text-[9px] text-slate-300">${hex}</span>
+                </div>
+            `).join('');
+
+            // Find font mentions
+            const fontMatches = promptText.match(/'([A-Z][a-zA-Z\s]+)'|"([A-Z][a-zA-Z\s]+)"/g) || ["'Inter'", "'Geist Mono'"];
+            const cleanFonts = [...new Set(fontMatches.map(f => f.replace(/['"]/g, '')))].filter(f => f.length > 2 && f.length < 24 && !f.includes('Dark')).slice(0, 3);
+
+            fontsContainer.innerHTML = (cleanFonts.length ? cleanFonts : ['Inter', 'JetBrains Mono']).map(f => `
+                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-[#00D9FF]">${f}</span>
+            `).join('');
+        }
+
+        function copyHex(hex, el) {
+            navigator.clipboard.writeText(hex).then(() => {
+                const orig = el.innerHTML;
+                el.innerHTML = `<span class="text-[9px] text-emerald-400 font-bold">Copied!</span>`;
+                setTimeout(() => { el.innerHTML = orig; }, 1200);
+            });
+        }
+
+        // 6. RENDER REALISTIC SAMPLE OUTPUT (THE REAL DESIGN!)
+        function renderRealisticSample(p) {
+            const container = document.getElementById('realistic-viewport');
+            container.innerHTML = '';
+
+            const isVideo = p.thumbnail && p.thumbnail.toLowerCase().includes('.mp4');
+
+            if (isVideo) {
+                // Real Live MP4 Video Demo of the component!
+                container.innerHTML = `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-3">
+                        <video class="w-full max-h-[460px] object-contain rounded-xl shadow-2xl border border-white/10" autoplay loop muted playsinline controls>
+                            <source src="${p.thumbnail}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="mt-2 text-center text-[10px] font-mono text-slate-400 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>Realistic Motion Capture Recording of <strong>${p.title}</strong></span>
+                        </div>
+                    </div>
+                `;
+            } else if (p.thumbnail) {
+                // Real Full-Scale High-Res Screenshot that users can SCROLL DOWN!
+                container.innerHTML = `
+                    <div class="w-full overflow-y-auto p-3 flex flex-col items-center">
+                        <div class="text-center mb-2 text-[10px] font-mono text-[#00D9FF] flex items-center justify-center gap-1.5">
+                            <iconify-icon icon="lucide:arrow-down"></iconify-icon>
+                            <span>Scroll Down To Inspect Full Realistic Layout &amp; Details</span>
+                        </div>
+                        <img src="${p.thumbnail}" alt="${p.title}" class="w-full max-w-2xl rounded-xl object-contain shadow-2xl border border-white/15">
+                    </div>
+                `;
+            } else {
+                // Fallback direct preview launcher
+                container.innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-[#00D9FF]/10 border border-[#00D9FF]/40 flex items-center justify-center text-3xl text-[#00D9FF] neon-glow">
+                            <iconify-icon icon="lucide:layout-template"></iconify-icon>
+                        </div>
+                        <h3 class="font-display text-3xl text-white">${p.title}</h3>
+                        <p class="text-xs text-slate-300 max-w-md">${p.description || 'Full visual architecture specification ready for coding agents.'}</p>
+                        ${p.previewUrl ? `
+                            <a href="${p.previewUrl}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-[#00D9FF] text-[#050A14] rounded-full text-xs font-bold uppercase tracking-wider hover:brightness-110 neon-glow flex items-center gap-2">
+                                <span>Launch Full Live Sandbox ↗</span>
+                            </a>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Also prepare Interactive Component simulator in Tab 3
+            renderInteractiveSimulator(p);
+        }
+
+        // 7. INTERACTIVE CODE SIMULATOR (Tab 3 fallback)
+        function renderInteractiveSimulator(p) {
+            const container = document.getElementById('sim-viewport');
+            const title = p.title.toLowerCase();
+            const cat = p.category;
+            const sub = p.subCategory;
+
+            container.innerHTML = '';
+
+            if (sub.includes('Scroll') || cat === 'Scroll Effects' || title.includes('scroll') || title.includes('timeline')) {
+                container.innerHTML = `
+                    <div class="p-6 text-center space-y-4">
+                        <span class="text-xs font-mono text-[#00D9FF] block">Kinetic Timeline Curve Trace</span>
+                        <div class="relative py-8 max-w-md mx-auto">
+                            <svg class="w-full h-48" viewBox="0 0 400 120" fill="none">
+                                <path d="M 20 60 Q 100 10 200 60 T 380 60" stroke="rgba(0, 217, 255, 0.25)" stroke-width="4"/>
+                                <path id="scroll-tracer-path" d="M 20 60 Q 100 10 200 60 T 380 60" stroke="#00D9FF" stroke-width="5" stroke-linecap="round" style="filter: drop-shadow(0 0 10px #00D9FF); stroke-dasharray: 450; stroke-dashoffset: 0;"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-slate-400">Scroll-linked bezier curve animating along kinetic milestones.</p>
+                    </div>
+                `;
+            } else if (sub.includes('Navigation') || title.includes('nav') || title.includes('dock') || title.includes('pill')) {
+                container.innerHTML = `
+                    <div class="p-8 text-center space-y-6">
+                        <span class="text-xs font-mono text-[#00D9FF] block">Floating Magnetic Glass Pill Nav</span>
+                        <div class="inline-flex items-center p-2 rounded-full bg-[#050A14] border border-[#00D9FF]/40 shadow-xl gap-2">
+                            <button type="button" class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#00D9FF] text-[#050A14]">Overview</button>
+                            <button type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white">Features</button>
+                            <button type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white">Pricing</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="p-8 text-center space-y-4">
+                        <span class="text-xs font-mono text-[#00D9FF] block">Interactive UI Component Spec</span>
+                        <h4 class="font-display text-2xl text-white">${p.title}</h4>
+                        <p class="text-xs text-slate-300 max-w-sm mx-auto">${p.description || 'Production-grade responsive UI architecture.'}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 8. PREVIEW MODE SWITCHER
+        function setPreviewMode(mode) {
+            previewMode = mode;
+            ['realistic', 'hosted', 'interactive'].forEach(m => {
+                const tab = document.getElementById('tab-mode-' + m);
+                const viewport = document.getElementById(m + '-viewport');
+                if (tab) {
+                    if (m === mode) {
+                        tab.className = 'text-[#00D9FF] border-b-2 border-[#00D9FF] pb-1 font-semibold flex items-center gap-1.5 shrink-0';
+                    } else {
+                        tab.className = 'text-slate-400 hover:text-slate-200 pb-1 flex items-center gap-1.5 shrink-0';
+                    }
+                }
+                if (viewport) {
+                    viewport.classList.toggle('hidden', m !== mode);
+                }
+            });
+        }
+
+        function setSimWidth(w) {
+            const el = document.getElementById('realistic-viewport');
+            if (el) el.style.maxWidth = w;
+        }
+
+        // 9. LEVEL VIEW SWITCHER
+        function showLevel(level) {
+            currentLevel = level;
+            document.getElementById('view-level-1').classList.toggle('hidden', level !== 1);
+            document.getElementById('view-level-2').classList.toggle('hidden', level !== 2);
+            document.getElementById('view-level-3').classList.toggle('hidden', level !== 3);
+
+            if (level === 1) {
+                document.getElementById('breadcrumb-current').textContent = 'Prompt Library';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (level === 2) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // 10. CLIPBOARD COPY
+        function copyCurrentPrompt(btn) {
+            if (!selectedPrompt || !selectedPrompt.prompt) return;
+            const text = selectedPrompt.prompt;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = `<iconify-icon icon="lucide:check" class="text-sm"></iconify-icon><span>Copied ✓</span>`;
+                btn.classList.add('bg-emerald-400', 'text-[#050A14]');
+                btn.classList.remove('bg-[#00D9FF]');
+                setTimeout(() => {
+                    btn.innerHTML = orig;
+                    btn.classList.remove('bg-emerald-400');
+                    btn.classList.add('bg-[#00D9FF]');
+                }, 2000);
+            }).catch(err => {
+                console.error("Clipboard copy failed:", err);
+            });
+        }
+
+        function toggleSpecDrawer() {
+            const drawer = document.getElementById('spec-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // 11. GLOBAL SEARCH
+        function setupGlobalSearch() {
+            const searchInput = document.getElementById('global-search');
+            const counter = document.getElementById('search-counter');
+
+            searchInput.addEventListener('input', function () {
+                const q = this.value.toLowerCase().trim();
+                if (!q) {
+                    counter.classList.add('hidden');
+                    return;
+                }
+
+                const matches = window.PROMPTS_DATA.filter(p => 
+                    p.title.toLowerCase().includes(q) || 
+                    p.category.toLowerCase().includes(q) || 
+                    p.subCategory.toLowerCase().includes(q) || 
+                    p.tags.some(t => t.toLowerCase().includes(q))
+                );
+
+                counter.textContent = `${matches.length} matches`;
+                counter.classList.remove('hidden');
+
+                if (matches.length > 0 && currentLevel === 1) {
+                    selectCategory(matches[0].category);
+                }
+            });
+        }
+
+        // 12. REALISTIC 3D PHYSICAL TILT ENGINE
+        function applyRealistic3DTilt() {
+            const cards = document.querySelectorAll('.realistic-3d-card');
+
+            cards.forEach(card => {
+                let isHovered = false;
+                let currentRotateX = 0;
+                let currentRotateY = 0;
+                let targetRotateX = 0;
+                let targetRotateY = 0;
+
+                card.addEventListener('mouseenter', () => {
+                    isHovered = true;
+                });
+
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                    card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+
+                    targetRotateX = ((y - centerY) / centerY) * -14;
+                    targetRotateY = ((x - centerX) / centerX) * 14;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    isHovered = false;
+                    targetRotateX = 0;
+                    targetRotateY = 0;
+                });
+
+                function updateCardPhysics() {
+                    currentRotateX += (targetRotateX - currentRotateX) * 0.12;
+                    currentRotateY += (targetRotateY - currentRotateY) * 0.12;
+
+                    if (isHovered || Math.abs(currentRotateX) > 0.1 || Math.abs(currentRotateY) > 0.1) {
+                        const shadowX = -currentRotateY * 1.5;
+                        const shadowY = currentRotateX * 1.5;
+                        card.style.transform = `perspective(1000px) rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg) translateZ(12px)`;
+                        card.style.boxShadow = `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 45px rgba(0,0,0,0.7), 0 0 35px rgba(0,217,255,0.22)`;
+                    } else {
+                        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                        card.style.boxShadow = '';
+                    }
+
+                    requestAnimationFrame(updateCardPhysics);
+                }
+
+                updateCardPhysics();
+            });
+        }
+    </script>
+</body>
+</html>

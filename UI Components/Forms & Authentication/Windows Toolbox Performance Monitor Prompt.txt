@@ -1,0 +1,53 @@
+# Summary
+
+A technical 'Windows Toolbox' themed performance monitor dashboard utilizing a deep navy-to-black color palette (#020617), glassmorphic card elements with subtle 1px borders, and high-energy cyan highlights. The interface is designed for real-time telemetry, featuring animated gauges, process lists, and system event logs.
+
+# Style
+
+The style is centered on a 'Cyber-Technical' aesthetic. Typography relies on 'Plus Jakarta Sans' for clean legibility paired with monospaced fonts for technical data. Colors focus on a dark #020617 base with #06b6d4 (Cyan) for primary actions and #3b82f6 (Blue) for data differentiation. Glassmorphism is key, using backdrop-blur(12px) and semi-transparent dark backgrounds. Animations include draw-in effects for graphs and subtle translate-up fades for component loading.
+
+## Spec
+
+Create a high-fidelity dark mode dashboard style guide. Background: #020617. Primary Accent: #06b6d4 (Cyan). Secondary Accents: #3b82f6 (Blue), #10b981 (Emerald), #a855f7 (Purple). Typography: 'Plus Jakarta Sans' (Weights 400, 600, 800) for UI; Monospace for values. Components: Use 'glass-card' design with background rgba(5, 12, 28, 0.45), border 1px solid rgba(255, 255, 255, 0.08), and backdrop-blur of 12px. Interactive elements should have a hover transition: transform: translateY(-2px), border-color: rgba(6, 182, 212, 0.3). Background utility: radial-gradient(circle, rgba(6, 182, 212, 0.05) 1px, transparent 1px) with 20px size for a grid effect. Animations: cubic-bezier(0.4, 0, 0.2, 1) for all transitions; SVG paths should use stroke-dasharray and animate from offset 1000 to 0 over 3s.
+
+# Layout & Structure
+
+A fixed sidebar layout with a scrollable main content area. The main dashboard is structured using a flexible grid system (4-column for top metrics, 8:4 split for primary charts, and a thermal/log footer section).
+
+## Sidebar Navigation
+
+Width 256px, border-right 1px solid rgba(255,255,255,0.05). Header contains logo and 'Toolbox AI' label. Nav links are 40px height with 12px gap icons. Active state: background linear-gradient(90deg, rgba(6,182,212,0.2) 0%, transparent 100%), border-left 3px solid #06b6d4, text-color #22d3ee. Bottom section includes version tag and social icons.
+
+## Sticky Header
+
+Height 56px, background rgba(2, 6, 23, 0.9), backdrop-blur-xl, border-bottom 1px solid rgba(255,255,255,0.05). Features a centered search bar (rounded-full, bg-white/5, 13px text) with 'CTRL K' shortcut badge. Right side displays 'Node Active' status with a pulsing emerald dot and window control buttons (min/max/close).
+
+## Real-time Metric Gauges
+
+Grid layout (1-column mobile, 4-column desktop). Each card: rounded-3xl (24px), p-6. Top-left icon in a 48px themed box (10% opacity color). Large value (4xl, font-black) with 'glow-cyan' drop-shadow (0 0 4px rgba(6,182,212,0.6)). Footer of card contains specific data visualizations: sparklines (SVG), progress bars (h-1.5, rounded-full), or read/write split bars.
+
+## Primary Analytics Section
+
+12-column grid. Left 8-columns: 'Usage Statistics' card. Header with 60S/5M/1H toggle buttons. Main area: SVG line graph (800x200 viewbox) with background grid lines every 50px. CPU/MEM lines in Blue and Cyan. Right 4-columns: 'Top Processes' list. Items use 40px app icons, PID subtext, and right-aligned CPU% and RAM usage.
+
+## Thermal & Log Footer Grid
+
+Bottom grid section. Thermal monitoring card shows list items with 20px icons, labels, and bold degree values (Celsius). System Event Logs use a timeline vertical layout: 32px icon container (emerald/amber bg-10%), bold header, 12px body text, and monospaced ID/Timestamp subtext.
+
+## Status Footer Bar
+
+Height 40px, fixed bottom, border-top 1px solid rgba(255,255,255,0.05). Text: 11px, bold, uppercase, tracking-widest, color #64748b. Layout: Left side session IDs; Right side mini CPU/MEM progress meters (64px width bars) and current time.
+
+# Special Components
+
+## Animated SVG Sparkline
+
+Real-time network traffic visualization with gradient fill.
+
+SVG component: stroke #10b981 (Emerald), stroke-width 1.5, fill-opacity 0.1. Use a linearGradient (stop-color #10b981, stop-opacity 1 to 0) for the area below the line. Apply 'graph-line' animation class: stroke-dasharray 1000, stroke-dashoffset 1000, animation: drawLine 3s forwards.
+
+## Glassmorphism Input
+
+Search input with focus states and shortcut badges.
+
+Search container: background white/5, border 1px solid white/10, transition: all 0.3s. On focus-within: border-color #06b6d4/50. Keyboard badge: 10px text, bg-white/10, font-mono.

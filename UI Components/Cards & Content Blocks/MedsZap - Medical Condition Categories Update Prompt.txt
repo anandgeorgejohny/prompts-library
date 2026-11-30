@@ -1,0 +1,74 @@
+# Summary
+
+A professional yet approachable medical e-commerce interface using the 'Satoshi' font, a vibrant turquoise primary accent (#1ABC9C), and a clean white-space heavy layout. The design focuses on ease of navigation through colorful emoji-based category badges and high-resolution pharmacy cards featuring quick-glance data like ratings, distance, and delivery time.
+
+# Style
+
+The style is defined by its clean, medical-grade minimalism paired with friendly, colorful accents. Typography uses Satoshi for a modern, geometric feel. The primary color is #1ABC9C (Turquoise), used for logos and primary CTAs. Success states and ratings use #24963F (Green). Animation is subtle, utilizing a custom cubic-bezier(0.4, 0, 0.2, 1) for 300ms transitions on hover states. The use of emoji-based circular icons on pastel backgrounds (e.g., blue-100, pink-100) creates an intuitive visual taxonomy.
+
+## Spec
+
+### Visual Identity and Style Guide
+
+**1. Typography:**
+- Font Family: 'Satoshi', sans-serif (Geometric Sans-Serif).
+- Weights: Light (400), Medium (500), Bold (700), Black (900).
+- Heading 1 (Section Titles): 30px, Font-weight 600, Color #1C1C1C.
+- Card Titles: 18px, Font-weight 600, Color #1C1C1C.
+- Labels: 10px-12px, Font-weight 700, All-caps for badges.
+
+**2. Color Palette:**
+- Primary: #1ABC9C (Turquoise)
+- Secondary: #3498DB (Blue)
+- Rating Green: #24963F
+- Background: #FFFFFF
+- Surface: #F9FAFB (Gray-50)
+- Border/Divider: #F3F4F6 (Gray-100) or #E5E7EB (Gray-200)
+- Text: #1C1C1C (Primary), #6B7280 (Secondary/Gray-500)
+
+**3. Effects and Animations:**
+- Transitions: 0.3s cubic-bezier(0.4, 0, 0.2, 1) for all hover states.
+- Hover Effects: Lift elements by -4px and apply shadow: 0 8px 24px rgba(0, 0, 0, 0.12).
+- Shadows: Default shadow-sm (0 4px 12px rgba(0, 0, 0, 0.05)).
+- Border Radius: Cards (16px), Search bar (8px), Badges (full/circle).
+
+**4. UI Elements:**
+- Category Badges: 80px diameter circle, centered 4xl emoji, background tint 100-level pastel (e.g., bg-blue-100).
+
+# Layout & Structure
+
+The layout is a single-page scrolling experience with a fixed top navigation. It follows a modular block structure: Global Search -> Breadcrumbs -> Category Carousel -> Brand Grid -> Filter Bar -> Main Product/Pharmacy Grid -> Multi-column Footer.
+
+## Sticky Header
+
+Design a white sticky navigation bar (h-14). Left: 'MedsZap' logo in 30px font-black #1ABC9C. Center: Integrated search component with a location picker (min-width 200px, map-pin icon) and a wide search input separated by a vertical divider. Right: 'Log in' and 'Sign up' links in gray-500 text-lg.
+
+## Health Category Carousel
+
+Implement a horizontal scrolling container with 'hide-scrollbar'. Each item is a vertical stack: an 80px circular badge with a large emoji icon centered on a light pastel background, followed by a 14px semi-bold label. Items should have 40px spacing (gap-10). Include absolute-positioned circular white arrow buttons (left/right) that appear on desktop.
+
+## Brand Partner Grid
+
+Create an 8-column grid (on desktop) for pharmaceutical partners. Each item uses a 64px-80px circular icon with an emoji or brand logo. Text labels should be 10px-12px font-semibold. Hover state should lift the icon -4px.
+
+## Pharmacy Delivery Grid
+
+3-column grid of cards. Each card contains: 1) Image container (4:3 aspect ratio) with 16px border-radius. 2) Overlay badges: Left-bottom rectangular badge (#1ABC9C) with 'FLAT 20% OFF' and Right-bottom white glassmorphism pill with '20 min'. 3) Title row: Bold 18px text and a green rating pill (#24963F) containing a star icon. 4) Subtitle row: Gray-500 text showing categories and distance.
+
+## Footer
+
+Four-column gray-50 background layout. Columns: About, Services, For Partners, Support. Top footer section: Large logo and language/country selectors in border-gray-300. Bottom section: Legal disclaimer in gray-400 12px text and large social media icons in gray-800.
+
+# Special Components
+
+## Condition Category Badge
+
+A circular icon representing medical categories using emojis and pastel backgrounds.
+
+Create a 80px x 80px circular div. Background color should be a light pastel variation (e.g., bg-orange-100 for pain relief). Inside, center a 36px-40px emoji. On hover, the circle should translate -4px vertically and increase its shadow intensity from shadow-sm to shadow-md. Below the circle, add a centered text label in Satoshi 14px font-semibold, color #374151.
+
+## Rating Pill
+
+Compact success-colored badge for displaying user ratings.
+
+Design a small rectangular badge with rounded corners (4px). Background: #24963F. Text: White, 12px, font-bold. Content: [Numerical Rating] followed by a small filled star icon (Iconify lucide:star).

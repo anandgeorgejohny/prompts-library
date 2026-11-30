@@ -1,0 +1,41 @@
+# Summary
+
+A full-viewport animated WebGL fragment shader called Voronoi: cell borders from first minus second distance. A feature point is hashed per cell and moved on a circle; the nine neighbouring cells are scanned for the two smallest distances, and the border is drawn from their difference. The page contains nothing but the canvas. A shared GLSL preamble provides a hashed value noise, a six-octave fbm and a two-level domain-warp helper; this effect draws on them and adds its own body. Pointer movement raises a smoothed intensity uniform so the effect strengthens under the cursor and relaxes when it leaves.
+
+# Style
+
+Generative light on a committed ground. Every colour is computed per pixel from a clock and a coordinate; nothing is sampled from an image.
+
+## Spec
+
+Ground #050F11 with accents ["#6BF5EA", "#0A2B2E"]. There is no typography and no page chrome: the shader is the entire surface. Keep the palette to two or three values so the effect reads as one material rather than a rainbow.
+
+# Layout & Structure
+
+A single full-viewport canvas, fixed to the viewport, with a hidden fallback panel behind it.
+
+## Canvas
+
+One canvas fixed at inset 0 filling the viewport, with html and body at 100 percent height, margin 0 and overflow hidden. Behind it a hidden panel that is only shown when no WebGL context can be created.
+
+## The shader
+
+Cell borders from first minus second distance. A feature point is hashed per cell and moved on a circle; the nine neighbouring cells are scanned for the two smallest distances, and the border is drawn from their difference.
+
+# Special Components
+
+## Component
+
+Full-bleed fragment shader with no surrounding page
+
+## Component
+
+Smoothed pointer-intensity uniform
+
+## Component
+
+No-WebGL fallback panel
+
+## Component
+
+Reduced-motion single-frame path

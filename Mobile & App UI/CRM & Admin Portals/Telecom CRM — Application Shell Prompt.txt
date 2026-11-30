@@ -1,0 +1,64 @@
+# Summary
+
+Professional enterprise CRM layout with a persistent top header, a dynamic collapsible navigation sidebar, breadcrumb-driven navigation, and a responsive grid dashboard featuring animated stat cards and activity feeds.
+
+# Style
+
+Corporate aesthetic using 'Inter' for UI and 'JetBrains Mono' for technical elements. Color palette relies on #f6f7f9 for light mode backgrounds and #12151c for sidebar/dark mode surfaces. Accents use #2563eb (Blue) for primary actions, #16a34a (Green) for success, and #dc2626 (Red) for alerts. Animations include 0.2s ease transitions for layout shifts and 0.15s hover scaling for interactive cards.
+
+## Spec
+
+Implement an enterprise UI style using the Inter font family (weights: 400, 500, 600, 700). 
+- **Color Palette (Light)**: App BG: #f6f7f9; Surface: #ffffff; Text Primary: #0f172a; Text Secondary: #475569; Border Subtle: #e5e7eb; Accent Blue: #2563eb.
+- **Color Palette (Dark)**: App BG: #0b0e14; Surface: #12151c; Text Primary: #e5e9f0; Text Secondary: #9aa4b2; Border Subtle: #232833.
+- **Sidebar Appearance**: Always dark theme using #12151c with #1e2a44 for active states. Icons should be 18px.
+- **Shadows**: Subtle sm shadow (0 1px 2px 0 rgb(0 0 0 / 0.04)) for static cards; lift to md shadow (0 2px 8px -2px rgb(0 0 0 / 0.08)) on hover.
+- **Borders**: 1px solid with 8px (radius-md) to 12px (radius-lg) corners.
+- **Transitions**: 200ms ease for sidebar expansion; 120ms ease for button hover states.
+
+# Layout & Structure
+
+Multi-pane layout with a fixed sidebar (260px expanded, 76px collapsed), a 60px height top header, and a fluid main content area with a maximum width content grid.
+
+## Collapsible Sidebar
+
+Create a vertical navigation sidebar. 
+- **Expanded State**: 260px wide. Includes a brand logo section (60px high), scrollable nav area with section labels (10.5px, bold, uppercase), and nav items (13.5px font-size, 10px gap between icon and text). 
+- **Collapsed State**: 76px wide. Icons only, centered. 
+- **Footer**: Profile pill showing user initials in a gradient circle and a 'Collapse/Expand' toggle button.
+
+## Top Header & Breadcrumbs
+
+Header (60px height): Fixed at top. Features a global search bar (max-width: 576px) with a #f9fafb background, search icon, and '⌘K' keyboard shortcut badge. Right side contains a custom theme toggle, notification bell with a red #dc2626 dot, and a user profile dropdown. 
+Breadcrumb Bar: Directly below header, 40px height, showing path hierarchy (Home > Dashboard > Overview) using #94a3b8 chevron separators.
+
+## Dashboard Hero & Stats
+
+Main content header with H1 (24px, semi-bold) and subtitle. Action row with a 'Last 7 Days' date picker and a 'New Ticket' primary button (#2563eb). 
+Stats Grid: 4-column layout (stacks on mobile). Each card contains a category icon in a tinted box (e.g., #eff4ff bg for blue icon), a large numeric value (24px), and a trend badge (green/red pill with arrow icon).
+
+## Data Visualization & Activity
+
+Grid layout (2:1 ratio on desktop). 
+- **Main Card**: 'Ticket Trend' bar chart. Use 7 sets of dual bars (Blue #2563eb and Green #16a34a). Bars should have rounded top corners.
+- **Sidebar Card**: 'Recent Activity' feed. Vertically stacked items with semantic status dots (green, amber, blue, indigo) and timestamped text entries.
+
+# Special Components
+
+## Theme Toggle Switch
+
+A custom sliding pill-shaped toggle for light/dark mode.
+
+Build a 44x24px pill track with a 1px border (#d1d5db). Inside, a 18px circular thumb that slides 20px horizontally. Thumb color: #2563eb. Use Lucide icons (Sun/Moon) at 11px size inside the thumb. Animate movement with 200ms ease-in-out.
+
+## Status Pulse Dot
+
+An attention-grabbing indicator for live queues.
+
+8x8px circular dot. Color: #f59e0b (Amber). Implementation: Add an animation 'pulse-dot' that cycles opacity from 1.0 to 0.4 over 1.8 seconds with an infinite ease-in-out loop.
+
+## Nav Item Badge
+
+Counter badges for navigation items to show pending tasks.
+
+Small rectangular badge with 4px rounded corners. Font: 10px bold. Light theme: #fef2f2 background with #dc2626 text. Positioned at the far right of nav items.

@@ -1,0 +1,1 @@
+Animate the headline by having each word slide up from behind an invisible mask. The movement should be fast at the start and slow down at the end (Power4.out ease), creating a premium, cinematic feel.

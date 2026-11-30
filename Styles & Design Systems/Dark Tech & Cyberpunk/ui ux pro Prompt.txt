@@ -1,0 +1,2 @@
+git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+cat ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md

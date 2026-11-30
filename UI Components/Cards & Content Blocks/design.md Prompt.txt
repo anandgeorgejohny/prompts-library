@@ -1,0 +1,343 @@
+# VentureScope — Super Admin Command Center
+## AI Designer Prompt (Stitch / Lovable / v0 / Builder.io)
+
+---
+
+## 🎯 Project Brief
+
+Design a **Super Admin Command Center** for **VentureScope**, a career intelligence SaaS platform that uses AI embeddings, vector search, and async pipelines to generate career advice for students and B2B clients. This is a **power-user internal tool** — not a marketing page, not a consumer app. It should feel like a Bloomberg Terminal meets Linear's admin panel: dense, precise, and completely in control.
+
+---
+
+## 🎨 Visual Style Reference — FarmUI Dashboard
+
+Match the exact aesthetic of **https://www.farmui.com/components/dashboard**:
+
+- **Dark background palette**: `zinc-950` (#09090b) as base, `zinc-900` (#18181b) for cards/panels, `zinc-800` (#27272a) for borders and dividers
+- **Typography**: Monospace or semi-monospace for data values and statuses (`font-mono`). Clean sans-serif (Geist, DM Sans, or IBM Plex Sans) for labels and headings. **Never Inter, never Roboto.**
+- **Borders**: Thin `1px` borders everywhere (`border-zinc-800`). No rounded corners beyond `rounded-md`. Panels feel like structured data containers, not "cards."
+- **Accent color**: A single sharp accent — use `emerald-400` (#34d399) for success/active states, `red-400` (#f87171) for errors/warnings, and `amber-400` (#fbbf24) for pending/warning states. NO other colors.
+- **No gradients. No glassmorphism. No shadows beyond `shadow-sm`.** Flat, sharp, information-first.
+- **Density**: Medium-high. Tables show 8–12 rows. Sidebars are compact. Metrics use monospace numbers in large type weight (`font-semibold text-2xl font-mono`).
+- **Icons**: Lucide icons only. Stroke-only, no fill. Size `16px` inline with text.
+- **Spacing**: Tight internal padding (`p-3` or `p-4`). Sections separated by `border-b border-zinc-800` lines, not margin gaps.
+
+---
+
+## 🗂️ Layout Structure
+
+### Shell
+```
+┌─────────────────────────────────────────────────────────────┐
+│  TOPBAR: Logo | "VentureScope Admin" | Search | Profile     │
+├──────────────┬──────────────────────────────────────────────┤
+│              │                                              │
+│   SIDEBAR    │         MAIN CONTENT AREA                   │
+│   (220px)    │         (scrollable)                        │
+│              │                                              │
+└──────────────┴──────────────────────────────────────────────┘
+```
+
+### Sidebar Navigation (collapsible, icon+label)
+```
+◈  VentureScope                    [collapse →]
+
+─── PLATFORM ───────────────────
+⬡  Overview
+👤  Directory
+🛡️  Permissions
+
+─── DATA PIPELINE ──────────────
+⚙️  Transcripts
+🔀  Embeddings
+🐙  GitHub Syncs
+
+─── INTELLIGENCE ───────────────
+🧠  Knowledge Base
+💬  Chat Logs
+✏️  Prompt Config
+
+─── COMMUNICATIONS ─────────────
+📣  Broadcasts
+🔔  System Alerts
+
+─── INFRASTRUCTURE ─────────────
+⚡  Worker Status
+🗄️  Vector DB
+☁️  Storage
+
+─── SETTINGS ───────────────────
+⚙️  System Config
+🔑  Auth Providers
+```
+
+Sidebar active state: `bg-zinc-800 text-white border-l-2 border-emerald-400`. Inactive: `text-zinc-400 hover:text-zinc-100`.
+
+---
+
+## 📐 Pages to Design (Full Fidelity)
+
+Design all **6 pages** below. Each page should be a full-width layout within the shell above.
+
+---
+
+### PAGE 1 — Overview (Default Landing)
+
+**Top row — 4 stat cards (equal width):**
+| Card | Value | Subtext |
+|------|-------|---------|
+| Active Users | `2,847` | `+12 this week` in emerald |
+| Failed Embeddings | `34` | `Retry All →` link in red |
+| Pending Transcripts | `7` | `Processing...` in amber |
+| AI Chats Today | `1,204` | `↑ 8% vs yesterday` |
+
+Each card: `bg-zinc-900 border border-zinc-800 p-4`. Value in `text-2xl font-mono font-semibold text-white`. Label in `text-xs uppercase tracking-widest text-zinc-500`.
+
+**Middle row — 2 panels (60/40 split):**
+
+Left: **Recent Activity Feed**
+- Chronological log of admin actions (user promoted, embedding retried, token revoked)
+- Each row: `[timestamp in mono] [action badge] [actor] → [target]`
+- Timestamps: `text-zinc-500 font-mono text-xs`
+- Action badges: small `rounded-sm px-1.5 py-0.5 text-[11px]` pills — emerald for `PROMOTED`, red for `REVOKED`, amber for `RETRIED`
+
+Right: **Pipeline Health Ring Chart**
+- Simple donut chart: Embeddings (success/pending/failed) split
+- Below chart: 3 legend rows with dot + label + count
+- No chart library fluff — clean SVG ring or Recharts minimal
+
+**Bottom row — Airflow DAG Status Table:**
+```
+DAG Name          | Last Run        | Status    | Duration | Action
+──────────────────|─────────────────|───────────|──────────|────────────
+github_sync       | 2m ago          | ✓ success | 00:01:23 | Open in Airflow ↗
+embedding_jobs    | 5m ago          | ✗ failed  | 00:00:44 | Open in Airflow ↗
+transcript_parse  | 12m ago         | ● running | 00:02:01 | Open in Airflow ↗
+knowledge_refresh | 1h ago          | ✓ success | 00:04:12 | Open in Airflow ↗
+```
+Status column: colored monospace text — emerald `✓ success`, red `✗ failed`, amber `● running`. "Open in Airflow ↗" is a plain text link in `text-zinc-400 hover:text-white text-xs`. Include a `[→ Open Airflow Dashboard]` button top-right of the table section in `border border-zinc-700 text-zinc-300 text-xs px-3 py-1.5 rounded-md hover:border-zinc-500`.
+
+---
+
+### PAGE 2 — User Directory
+
+**Header row:**
+- Title: `User Directory` | Count badge: `2,847 users`
+- Right side: Search input + Role filter dropdown + `[+ Invite User]` button (emerald outline)
+
+**Filters bar:** `All | Students | Professionals | B2B Clients | Admins | Unverified`
+Tab style: plain text tabs with `border-b-2` underline on active in `border-emerald-400`.
+
+**Table (full width):**
+```
+□  User                 | Role        | Status     | Verified | Joined      | Last Active | Actions
+───|──────────────────────|─────────────|────────────|──────────|─────────────|─────────────|──────────────
+□  Sarah Kim            | STUDENT     | ● active   | ✓        | Jan 12 2025 | 2h ago      | ···
+   sarah@mit.edu        |             |            |          |             |             |
+□  Marcus Lee           | B2B_CLIENT  | ● active   | ✓        | Mar 3 2025  | 5d ago      | ···
+   marcus@techcorp.io   |             |            |          |             |             |
+□  Priya Nair           | STUDENT     | ○ inactive | ✗ pending| Feb 8 2025  | 14d ago     | ···
+   priya@iit.ac.in      |             |            |          |             |             |
+```
+
+- Checkbox column for bulk select
+- Role badges: `text-[11px] font-mono rounded-sm px-1.5 bg-zinc-800 text-zinc-300 border border-zinc-700`
+- Status dot: emerald for active, zinc for inactive
+- `···` opens a dropdown: `Login As User | Force Logout | Mark Verified | Change Role | View Sessions | ---  | Suspend Account`
+
+**Row click** → opens a right-side **User Detail Drawer** (slide in from right, 400px):
+```
+┌─ User Detail ───────────────────── ✕ ┐
+│ Sarah Kim                            │
+│ sarah@mit.edu  [STUDENT] [● active]  │
+│                                      │
+│ ── Identity ─────────────────────── │
+│ User ID:    usr_01j4k...  [copy]     │
+│ Joined:     Jan 12, 2025             │
+│ Last Login: 2 hours ago              │
+│ IP:         197.x.x.x (Addis Ababa) │
+│                                      │
+│ ── Verification ─────────────────── │
+│ Email:   ✓ verified                  │
+│ Profile: ✗ incomplete               │
+│ [Mark as Verified]                   │
+│                                      │
+│ ── Active Sessions (2) ──────────── │
+│ Chrome/Mac  197.x.x.x  2h ago       │
+│ iOS App     10.x.x.x   1d ago  [✕] │
+│ [Force Logout All]                   │
+│                                      │
+│ ── Embeddings ───────────────────── │
+│ Status: ✓ synced (Jan 14, 2025)     │
+│ [Re-embed Profile]                   │
+│                                      │
+│ [Login as User]   [Suspend Account] │
+└─────────────────────────────────────┘
+```
+
+---
+
+### PAGE 3 — Embeddings Monitor (Data Pipeline)
+
+**Header:** `Embedding Monitor` | Live refresh toggle (●/○) | `[Retry All Failed]` button in `border-red-800 text-red-400`
+
+**Top stats row (3 cards):**
+- Total Indexed: `2,813` in emerald
+- Pending: `34` in amber with spinner
+- Failed: `12` in red with `[Retry All]` inline
+
+**Main table — Failed/Pending users:**
+```
+User              | Status    | Last Attempted  | Error                    | Action
+──────────────────|───────────|─────────────────|──────────────────────────|──────────
+Priya Nair        | ✗ failed  | 14 min ago      | pgvector timeout         | [Retry]
+James Osei        | ✗ failed  | 1h ago          | profile_incomplete       | [View] [Retry]
+Yuki Tanaka       | ● pending | 2 min ago       | —                        | [Cancel]
+```
+
+**Below table:** A small collapsible **Error Frequency** panel showing top error types as a horizontal bar chart (simple, no axis chrome) — `pgvector timeout: ██████ 7`, `profile_incomplete: ████ 4`, `token_error: █ 1`.
+
+---
+
+### PAGE 4 — Knowledge Base (Intelligence)
+
+**Layout: 2-column (list | editor)**
+
+Left column (300px): scrollable list of knowledge chunks
+```
+Search chunks...  [+ New Chunk]
+
+usr_01j4k — sarah@mit.edu
+  Chunk #1  "Studied Electrical Engineering at MIT..."
+  Chunk #2  "Completed internship at Bosch..."
+  [+ 3 more]
+
+usr_02k9m — marcus@techcorp.io
+  Chunk #1  "VP of Product at TechCorp since 2022..."
+```
+
+Right column (editor area):
+```
+Editing: Chunk #1 for Sarah Kim        [Save] [Delete] [Re-embed]
+
+─────────────────────────────────────────
+│ Studied Electrical Engineering at     │
+│ MIT (2021–2025). Specialization in    │
+│ power systems and embedded firmware.  │
+│ GPA 3.8. Senior thesis on EV         │
+│ battery management systems.           │
+─────────────────────────────────────────
+
+Embedding status:  ✓ synced — Jan 14 2025 02:31 UTC
+Tokens (approx):   87
+Vector dims:       1536
+```
+
+Warning banner at top of editor: `⚠ Saving this chunk will trigger re-embedding. This action cannot be undone.` in `bg-amber-950 border border-amber-800 text-amber-300 text-xs p-2 rounded-md`.
+
+---
+
+### PAGE 5 — Broadcasts (Communications)
+
+**Layout: left composer (60%) | right history (40%)**
+
+Left — Compose Broadcast:
+```
+Send Platform Broadcast                       [Send Now] [Schedule]
+
+To:   ○ All Users  ● By Role ▾  [Students ×] [B2B Clients ×]
+      ○ Specific Users
+
+Channel:  ☑ In-App  ☑ Email  ☐ Push
+
+Subject:  [_______________________________________]
+
+Body:     [                                       ]
+          [   Rich text area with toolbar         ]
+          [_______________________________________]
+
+Preview → (shows how notification appears in-app)
+
+Recipient count: 1,204 users will receive this
+```
+
+Right — Broadcast History (table):
+```
+Subject              | Sent To        | Sent At          | Status
+─────────────────────|────────────────|──────────────────|──────────
+New CV Parser v2     | All Users      | Jan 10, 14:22    | ✓ sent 2847
+Maintenance Window   | B2B Clients    | Jan 8, 09:00     | ✓ sent 312
+Feature: AI Chat     | Students       | Dec 20, 11:00    | ✓ sent 1891
+```
+
+---
+
+### PAGE 6 — Technical Health
+
+**3-section layout stacked vertically:**
+
+**Section A — Worker Status (Celery/Redis)**
+```
+Worker           | Status    | Queue Depth | Last Heartbeat  | Tasks/min
+─────────────────|───────────|─────────────|─────────────────|──────────
+embedding-worker | ● online  | 12          | 4s ago          | 8.2
+github-worker    | ● online  | 3           | 11s ago         | 1.4
+transcript-wrk   | ✗ offline | 0           | 14m ago         | —
+```
+
+**Section B — Vector DB Stats**
+```
+pgvector Index Health
+
+  Total vectors:     2,813,441    Index size:   1.2 GB
+  Dimensions:        1,536        Avg query:    18ms
+  Last VACUUM:       2h ago       Index type:   ivfflat
+
+  [Run VACUUM]   [View Index Stats]
+```
+
+**Section C — Storage Browser (S3)**
+Simple 2-panel file browser:
+- Left: folder tree (`/profiles/`, `/cvs/`, `/transcripts/`, `/exports/`)
+- Right: file list with name, size, last modified, `[Copy URL]` action
+
+---
+
+## ⚙️ Technical Constraints
+
+- **Framework**: React + TypeScript + Tailwind CSS
+- **Component style**: Match FarmUI — functional, unstyled-base components with explicit Tailwind utility classes. No component library wrappers (no ShadCN magic, no MUI).
+- **State**: Local state for drawers/modals. No Redux needed at design stage.
+- **Tables**: Custom `<table>` with Tailwind — not DataTable libraries. Zebra striping via `odd:bg-zinc-900`.
+- **Responsive**: Design for `min-width: 1280px`. This is an admin tool, not a mobile app.
+- **Font stack**: `'IBM Plex Mono', monospace` for data values. `'DM Sans', sans-serif` for UI labels. Load via Google Fonts.
+
+---
+
+## 🚫 Explicitly Forbidden
+
+- ❌ Gradients (no `bg-gradient-*`)
+- ❌ Glassmorphism / `backdrop-blur`
+- ❌ Rounded corners larger than `rounded-md`
+- ❌ Drop shadows beyond `shadow-sm`
+- ❌ Purple, blue, or indigo accent colors
+- ❌ Animated loaders / spinners except a simple CSS border-spin
+- ❌ Illustration or decorative imagery
+- ❌ Chart tooltips with heavy styling
+- ❌ Modal overlays for simple actions — use inline drawers or confirm banners
+
+---
+
+## ✅ Key Interaction Patterns
+
+- **User row click** → right drawer slides in (not a modal)
+- **"Retry" buttons** → inline spinner replaces button text, then success/fail state
+- **Force Logout** → confirm inline (`Are you sure? [Confirm] [Cancel]` inline below the button, not a modal)
+- **Broadcast send** → disabled until Subject + Body filled; recipient count updates live as role filters change
+- **Airflow table rows** → "Open in Airflow ↗" opens in a new tab (not embedded iframe)
+- **Knowledge chunk edit** → warn banner appears on first keystroke, Save button activates
+
+---
+
+*Generated for VentureScope Super Admin — Command Center UI*
+*Style: FarmUI dark minimal · Framework: React + Tailwind · Density: high*

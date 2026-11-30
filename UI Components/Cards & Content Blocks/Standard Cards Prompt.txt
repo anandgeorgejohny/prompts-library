@@ -1,0 +1,4 @@
+Cards UI / Labels / Bullets:
+- Garet ALL CAPS
+- 14px
+- #7F776F

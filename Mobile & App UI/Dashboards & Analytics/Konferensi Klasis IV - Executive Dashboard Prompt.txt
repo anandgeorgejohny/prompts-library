@@ -1,0 +1,53 @@
+# Summary
+
+A sophisticated event coordination dashboard featuring high-impact typography, a rich blue-to-teal gradient header, and a card-based bento layout for status tracking and registration management.
+
+# Style
+
+The style utilizes 'Plus Jakarta Sans' as the primary typeface for a modern, approachable feel. It pairs a dark, authoritative color palette (#051937, #1e3a8a) with vibrant functional accents like Amber (#fbbf24) for alerts and Emerald for success. Components feature extreme corner rounding (up to 40px/2.5rem), subtle slate borders (#e2e8f0), and soft inset shadows. Animations prioritize smooth state transitions using cubic-beziers and backdrop filters (blur-md).
+
+## Spec
+
+Design a dashboard using the 'Plus Jakarta Sans' font family. Primary colors: Gradient from #051937 to #004d7a to #008793 for headers; Background: #f8fafc (Slate-50). Secondary colors: #fbbf24 (Amber-400), #1e3a8a (Blue-900), and #64748b (Slate-500) for body text. Typography rules: Headings should be font-weight: 800 with tight tracking (-0.05em); Labels should be font-size: 10px, uppercase, font-weight: 800, and letter-spacing: 0.2em. UI Elements: Cards must have 'rounded: 2.5rem' (40px) or 'rounded: 1.5rem' (24px) corners. Borders should be 1px solid #e2e8f0. Buttons: Primary action buttons should use Blue-900 with a subtle hover shadow [0_10px_15px_-3px_rgba(30,58,138,0.2)]. Interactive progress bars must include a golden glow effect: box-shadow: 0 0 10px rgba(251,191,36,0.5).
+
+# Layout & Structure
+
+A top-down structure beginning with a deep gradient hero, followed by a sticky tab-based navigation and a primary content area that switches between bento-grids, profile cards, and registration tables.
+
+## Header & Hero
+
+Create a high-impact header with a diagonal gradient background (#051937 to #008793). Include a decorative oversized background icon at 10% opacity. Center-align the content: a badge-style location indicator at the top, a large H1 with an amber-colored span for numbers, and a subtitle in light blue. Below the text, place two 'backdrop-blur' cards representing date and location, each featuring an amber icon and dual-layered text (label/value).
+
+## Sticky Navigation
+
+Implement a full-width sticky navigation bar below the hero section. Use a white background with 95% opacity and a blur effect. The nav should contain three equal-width tabs. Active tab style: #1e3a8a text color, a 4px bottom border in the same color, and a very light blue (#1e3a8a08) background. Hover state: Slate-50 background.
+
+## Bento Grid Status Section
+
+Two-column grid for 'Live Statistics'. Left column (2/3 width): Large white card (rounded-40px) containing a 4-part countdown timer using thick Slate-50 boxes and font-weight 900 numbers. Right column (1/3 width): Blue-900 card containing a progress tracker. The progress bar is a thick rounded-full track with a glowing amber fill and percentage labels in the corners.
+
+## Agenda List
+
+A two-column grid of activity cards. Each card: 24px rounded corners, white background, slate-200 border. Left side features a numerical badge (Emerald if complete, Blue-900 if upcoming). Includes a 'toggle status' circle icon on the far right that changes from slate to emerald on click. Completed items should show a line-through on title text and reduced opacity.
+
+## Data Entry & Records
+
+A 12-column layout. Columns 1-4: A sticky sidebar form with inputs using Slate-50 backgrounds and persistent floating labels in 11px uppercase bold blue. Columns 5-12: A clean white table with a header showing total currency recap in an emerald badge. Table rows have high vertical padding (20px) and a subtle separator line (#f1f5f9).
+
+## Footer
+
+A dark Slate-950 footer. Left side: Branding text. Center: Social icons in rounded-xl boxes that transition to Amber on hover. Right side: A small-text (10px) disclaimer in uppercase tracking-widest font.
+
+# Special Components
+
+## Progress Glow Bar
+
+A highly visible progress indicator for high-stakes tasks.
+
+Implementation: Outer container 16px height, BG #1e3a8a (opaque 50%), 4px padding. Inner bar: BG #fbbf24, full rounded. Apply drop-shadow filter: drop-shadow(0 0 8px #fbbf2480) to the active portion only.
+
+## Segmented Radio Group
+
+A togglable button group instead of standard radio lists.
+
+Implementation: Flex container with 8px gap. Each option is a label wrapping a hidden radio input. The styling div has a transition property; when input:checked, the div turns Blue-600 with white text and border, otherwise transparent background with Slate-500 text and Slate-200 border.

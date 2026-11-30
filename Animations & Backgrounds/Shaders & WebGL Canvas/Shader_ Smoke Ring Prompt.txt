@@ -1,0 +1,41 @@
+# Summary
+
+A full-viewport animated WebGL fragment shader called Smoke Ring: turbulence wrapped around a radius, seamless. A two-level domain warp drives the churn while the radius controls only the band, so the ring holds its shape while its surface boils. The page contains nothing but the canvas. A shared GLSL preamble provides a hashed value noise, a six-octave fbm and a two-level domain-warp helper; this effect draws on them and adds its own body. Pointer movement raises a smoothed intensity uniform so the effect strengthens under the cursor and relaxes when it leaves.
+
+# Style
+
+Generative light on a committed ground. Every colour is computed per pixel from a clock and a coordinate; nothing is sampled from an image.
+
+## Spec
+
+Ground #07070A with accents ["#9E6BFC", "#EBE0FF"]. There is no typography and no page chrome: the shader is the entire surface. Keep the palette to two or three values so the effect reads as one material rather than a rainbow.
+
+# Layout & Structure
+
+A single full-viewport canvas, fixed to the viewport, with a hidden fallback panel behind it.
+
+## Canvas
+
+One canvas fixed at inset 0 filling the viewport, with html and body at 100 percent height, margin 0 and overflow hidden. Behind it a hidden panel that is only shown when no WebGL context can be created.
+
+## The shader
+
+Turbulence wrapped around a radius, seamless. A two-level domain warp drives the churn while the radius controls only the band, so the ring holds its shape while its surface boils.
+
+# Special Components
+
+## Component
+
+Full-bleed fragment shader with no surrounding page
+
+## Component
+
+Smoothed pointer-intensity uniform
+
+## Component
+
+No-WebGL fallback panel
+
+## Component
+
+Reduced-motion single-frame path

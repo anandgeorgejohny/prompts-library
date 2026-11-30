@@ -1,0 +1,2090 @@
+You are given a task to integrate an existing React component in the codebase
+
+~~~/README.md
+# Strategic Analytics Dashboard
+
+A highly detailed, gamified, interactive analytics dashboard with micro-animations and immersive storytelling theme. Built for enterprise analytics visualization with a Novartis/IDSync inspired design system.
+
+## Features
+
+- **3-Column Layout**: Strategic imperatives sidebar, main content area, and quick actions panel
+- **Interactive Charts**: Line charts with animated progress tracking and hover effects
+- **Expandable Cards**: Click-to-expand functionality with progressive content disclosure
+- **Micro-animations**: 200ms ease-in-out transitions on all interactive elements
+- **Dark Theme**: Immersive dark theme with gradient backgrounds and glow effects
+
+## Dependencies
+
+```json
+{
+  "react": "^18.2.0",
+  "react-dom": "^18.2.0",
+  "framer-motion": "^11.0.0",
+  "lucide-react": "^0.400.0",
+  "recharts": "^2.12.0"
+}
+```
+
+## Component Props & Types
+
+### StrategicAnalyticsDashboard
+
+The main dashboard component. No props required.
+
+```tsx
+import { StrategicAnalyticsDashboard } from '@/sd-components/[component-id]';
+
+function App() {
+  return <StrategicAnalyticsDashboard />;
+}
+```
+
+### Types
+
+```typescript
+type ProjectStatus = 'Completed' | 'In Progress' | 'Blocked';
+
+interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  status: ProjectStatus;
+}
+
+interface Pillar {
+  id: string;
+  name: string;
+  percentage: number;
+  color: string;
+}
+
+interface MetricCard {
+  id: string;
+  title: string;
+  value: string;
+  change: number;
+  description: string;
+  icon: 'projects' | 'requests' | 'progress' | 'pending';
+}
+
+interface KeyInsight {
+  id: string;
+  title: string;
+  description: string;
+  tag: string;
+}
+```
+
+## Usage Example
+
+```tsx
+import { StrategicAnalyticsDashboard } from '@/sd-components/[component-id]';
+
+export default function App() {
+  return <StrategicAnalyticsDashboard />;
+}
+```
+
+## Component Structure
+
+- `/src/Component.tsx` - Main dashboard component
+- `/src/components/Header.tsx` - Top navigation with logo and profile
+- `/src/components/Navigation.tsx` - Tab navigation
+- `/src/components/StrategicImperatives.tsx` - Left sidebar with project cards
+- `/src/components/ProjectHealthHeader.tsx` - Header with filters and view toggle
+- `/src/components/PillarCard.tsx` - Individual pillar progress cards
+- `/src/components/HealthChart.tsx` - Interactive line chart
+- `/src/components/MetricCard.tsx` - Expandable metric cards
+- `/src/components/QuickActions.tsx` - Quick action buttons
+- `/src/components/KeyInsights.tsx` - Insight cards
+- `/src/types/index.ts` - TypeScript type definitions
+- `/src/data/mockData.ts` - Sample data
+- `/src/hooks/` - Custom React hooks
+~~~
+
+~~~/src/App.tsx
+/**
+ * App Entry Point - Strategic Analytics Dashboard Demo
+ * Renders the complete dashboard component
+ */
+
+import { StrategicAnalyticsDashboard } from './Component';
+
+export default function App() {
+  return <StrategicAnalyticsDashboard />;
+}
+~~~
+
+~~~/package.json
+{
+  "name": "strategic-analytics-dashboard",
+  "description": "A highly detailed, gamified, interactive analytics dashboard with micro-animations and immersive storytelling theme",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.400.0",
+    "recharts": "^2.12.0"
+  }
+}
+~~~
+
+~~~/src/Component.tsx
+/**
+ * Strategic Analytics Dashboard - Main Component
+ * 
+ * A highly detailed, gamified, interactive analytics dashboard with:
+ * - 3-column layout with strategic imperatives, main content, and quick actions
+ * - Top header navigation with dark mode toggle
+ * - Modular reporting cards with click-to-expand functionality (FIXED at bottom)
+ * - Interactive charts with animated progress bars
+ * - Micro-animations on all UI elements (200ms ease-in-out transitions)
+ * - Immersive dark theme matching Novartis/IDSync design system
+ * - Bottom metric cards fixed and spanning full dashboard width
+ */
+
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { Header } from './components/Header';
+import { Navigation } from './components/Navigation';
+import { StrategicImperatives } from './components/StrategicImperatives';
+import { ProjectHealthHeader } from './components/ProjectHealthHeader';
+import { PillarCard } from './components/PillarCard';
+import { HealthChart } from './components/HealthChart';
+import { MetricCard } from './components/MetricCard';
+import { QuickActions } from './components/QuickActions';
+import { KeyInsights } from './components/KeyInsights';
+import { DetailedReportOverlay } from './components/DetailedReportOverlay';
+import { pillars, metricCards } from './data/mockData';
+
+export function StrategicAnalyticsDashboard() {
+  const [isDarkMode, setIsDarkMode] = useState(true);
+  // Track single expanded metric ID for accordion-style behavior
+  const [expandedMetricId, setExpandedMetricId] = useState<string | null>(null);
+  
+  // Track detailed report view
+  const [detailedReportId, setDetailedReportId] = useState<string | null>(null);
+
+  const toggleMetricExpand = (id: string) => {
+    // If clicking the already expanded card, close it. Otherwise open the new one.
+    setExpandedMetricId(currentId => currentId === id ? null : id);
+  };
+
+  const hasExpandedMetrics = expandedMetricId !== null;
+
+  return (
+    <div className={`h-screen overflow-hidden flex flex-col transition-colors duration-500 ${isDarkMode ? 'bg-[#161616] text-white' : 'bg-[#FCFCFC] text-[#161616]'}`}>
+      <style>{`
+        * {
+          transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out, color 0.3s ease-in-out !important;
+        }
+        .main-scroll::-webkit-scrollbar {
+          width: 6px;
+        }
+        .main-scroll::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .main-scroll::-webkit-scrollbar-thumb {
+          background: ${isDarkMode ? '#3b82f6' : '#C5C5C5'};
+          border-radius: 3px;
+        }
+        body {
+          background-color: ${isDarkMode ? '#161616' : '#FCFCFC'};
+          transition: background-color 0.5s ease-in-out;
+        }
+      `}</style>
+      <AnimatePresence>
+        {detailedReportId && (
+          <DetailedReportOverlay 
+            isOpen={true} 
+            onClose={() => setDetailedReportId(null)} 
+            metricId={detailedReportId}
+            isDarkMode={isDarkMode}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Background Pattern */}
+      <div 
+        className="fixed inset-0 opacity-30 pointer-events-none"
+        style={{
+          backgroundImage: isDarkMode ? `
+            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+            radial-gradient(ellipse 60% 40% at 100% 100%, rgba(34, 197, 94, 0.1), transparent)
+          ` : 'none'
+        }}
+      />
+
+      {/* Grid Pattern Overlay */}
+      <div 
+        className="fixed inset-0 opacity-5 pointer-events-none"
+        style={{
+          backgroundImage: isDarkMode ? `
+            linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)
+          ` : `
+            linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)
+          `,
+          backgroundSize: '50px 50px'
+        }}
+      />
+
+      {/* Header - Fixed */}
+      <div className="relative z-20 flex-shrink-0">
+        <Header isDarkMode={isDarkMode} onToggleDarkMode={() => setIsDarkMode(!isDarkMode)} />
+        <Navigation className="z-30" isDarkMode={isDarkMode} />
+      </div>
+
+      {/* Main Content Area - Scrollable, with padding for fixed bottom cards */}
+      <div className="relative z-10 flex flex-1 overflow-hidden" style={{ paddingBottom: '160px' }}>
+        {/* Left Sidebar - Strategic Imperatives with Vertical Scrollbar */}
+        <motion.div
+          className="w-[280px] flex-shrink-0 overflow-hidden relative z-40"
+          initial={{ x: -100, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <StrategicImperatives className="h-full" isDarkMode={isDarkMode} />
+        </motion.div>
+
+        {/* Center Content - Scrollable */}
+        <motion.div
+          className="flex-1 p-6 overflow-y-auto main-scroll"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          style={{
+            scrollbarWidth: 'thin',
+            scrollbarColor: isDarkMode ? '#3b82f6 transparent' : '#C5C5C5 transparent'
+          }}
+        >
+          {/* Project Health Header */}
+          <ProjectHealthHeader isDarkMode={isDarkMode} />
+
+          {/* Pillar Cards */}
+          <div className="grid grid-cols-4 gap-3 mb-6">
+            {pillars.map((pillar, index) => (
+              <PillarCard key={pillar.id} pillar={pillar} index={index} isDarkMode={isDarkMode} />
+            ))}
+          </div>
+
+          {/* Health Chart */}
+          <div className="mb-6">
+            <HealthChart isDarkMode={isDarkMode} />
+          </div>
+
+          {/* Spacer for scrolling under fixed cards */}
+          <div className="h-4" />
+        </motion.div>
+
+        {/* Right Sidebar */}
+        <motion.div
+          className={`w-[280px] flex-shrink-0 p-6 border-l overflow-y-auto transition-colors duration-500 ${isDarkMode ? 'bg-[#161616] border-[#939393]' : 'bg-[#FCFCFC] border-[#C5C5C5]'}`}
+          initial={{ x: 100, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          style={{
+            scrollbarWidth: 'thin',
+            scrollbarColor: isDarkMode ? '#3b82f6 transparent' : '#C5C5C5 transparent'
+          }}
+        >
+          <QuickActions isDarkMode={isDarkMode} />
+          <KeyInsights isDarkMode={isDarkMode} />
+        </motion.div>
+      </div>
+
+      {/* Fixed Bottom Metric Cards - Full Width */}
+      <motion.div
+        className="fixed bottom-0 left-0 right-0 z-30"
+        initial={{ y: 100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.5 }}
+        style={{
+          pointerEvents: 'none' // Allow clicking through the empty space above cards
+        }}
+      >
+        {/* Fixed height background gradient for collapsed state */}
+        <div className={`absolute bottom-0 left-0 right-0 h-[160px] transition-colors duration-500 pointer-events-none ${
+          isDarkMode ? 'bg-gradient-to-t from-[#161616] via-[#161616] to-transparent' : 'bg-gradient-to-t from-[#FCFCFC] via-[#FCFCFC] to-transparent'
+        }`} />
+        
+        <motion.div
+          className="flex gap-3 px-4 pb-4 items-end relative z-10 h-full"
+          layout
+          style={{ pointerEvents: 'auto' }} // Re-enable pointer events for the cards
+        >
+          {metricCards.map((metric, index) => (
+            <MetricCard
+              key={metric.id}
+              metric={metric}
+              index={index}
+              isExpanded={expandedMetricId === metric.id}
+              onToggle={() => toggleMetricExpand(metric.id)}
+              onViewDetails={() => setDetailedReportId(metric.id)}
+              hasExpandedItem={hasExpandedMetrics}
+              isDarkMode={isDarkMode}
+            />
+          ))}
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+export default StrategicAnalyticsDashboard;
+~~~
+
+~~~/src/types/index.ts
+/**
+ * Type definitions for the Strategic Analytics Dashboard
+ * Includes interfaces for projects, pillars, insights, and metrics
+ */
+
+export type ProjectStatus = 'Completed' | 'In Progress' | 'Blocked';
+
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  status: ProjectStatus;
+}
+
+export interface Pillar {
+  id: string;
+  name: string;
+  percentage: number;
+  color: string;
+}
+
+export interface ChartDataPoint {
+  month: string;
+  dataEnablement: number;
+  fieldInsights: number;
+  humanInsights: number;
+  aiInnovation: number;
+}
+
+export interface KeyInsight {
+  id: string;
+  title: string;
+  description: string;
+  tag: string;
+}
+
+export interface MetricCard {
+  id: string;
+  title: string;
+  value: string;
+  change: number;
+  description: string;
+  icon: 'projects' | 'requests' | 'progress' | 'pending';
+}
+
+export interface NavigationTab {
+  id: string;
+  label: string;
+  icon: string;
+  isActive?: boolean;
+}
+
+export interface QuickAction {
+  id: string;
+  label: string;
+  icon: string;
+}
+~~~
+
+~~~/src/data/mockData.ts
+/**
+ * Mock data for the Strategic Analytics Dashboard
+ * Contains sample projects, pillars, chart data, insights, and metrics
+ */
+
+import { Project, Pillar, ChartDataPoint, KeyInsight, MetricCard, NavigationTab, QuickAction } from '../types';
+
+export const projects: Project[] = [
+  {
+    id: '1',
+    title: 'Patient Journey Mapping - Pluvicto',
+    subtitle: 'Data Insights',
+    date: 'Nov 5, 2025',
+    status: 'Completed',
+  },
+  {
+    id: '2',
+    title: 'Treatment Switch Barriers Analysis',
+    subtitle: 'Data Insights',
+    date: 'Nov 5, 2025',
+    status: 'Completed',
+  },
+  {
+    id: '3',
+    title: 'Patient Journey Mapping - Pluvicto',
+    subtitle: 'Data Insights',
+    date: 'Nov 5, 2025',
+    status: 'Completed',
+  },
+  {
+    id: '4',
+    title: 'Treatment Switch Barriers Analysis',
+    subtitle: 'Data Insights',
+    date: 'Nov 5, 2025',
+    status: 'Blocked',
+  },
+  {
+    id: '5',
+    title: 'Patient Journey Mapping - Pluvicto',
+    subtitle: 'Data Insights',
+    date: 'Nov 5, 2025',
+    status: 'In Progress',
+  },
+];
+
+export const pillars: Pillar[] = [
+  { id: '1', name: 'Data Enablement & Operations', percentage: 89, color: '#22c55e' },
+  { id: '2', name: 'Field Insights & Analytics', percentage: 73, color: '#3b82f6' },
+  { id: '3', name: 'Human Insights & Analytics', percentage: 62, color: '#ef4444' },
+  { id: '4', name: 'AI & Innovation', percentage: 48, color: '#f59e0b' },
+];
+
+export const chartData: ChartDataPoint[] = [
+  { month: 'JUN', dataEnablement: 25, fieldInsights: 20, humanInsights: 35, aiInnovation: 30 },
+  { month: 'JUL', dataEnablement: 38, fieldInsights: 32, humanInsights: 42, aiInnovation: 28 },
+  { month: 'AUG', dataEnablement: 45, fieldInsights: 48, humanInsights: 52, aiInnovation: 35 },
+  { month: 'SEP', dataEnablement: 52, fieldInsights: 55, humanInsights: 58, aiInnovation: 45 },
+  { month: 'OCT', dataEnablement: 58, fieldInsights: 62, humanInsights: 55, aiInnovation: 52 },
+  { month: 'NOV', dataEnablement: 68, fieldInsights: 72, humanInsights: 60, aiInnovation: 58 },
+  { month: 'DEC', dataEnablement: 75, fieldInsights: 78, humanInsights: 68, aiInnovation: 65 },
+];
+
+export const keyInsights: KeyInsight[] = [
+  {
+    id: '1',
+    title: 'FIA: Workshop kickoff, 11/13.',
+    description: 'Planning out phase 1 priorities week of 12/1.',
+    tag: 'Field Insights Analytics',
+  },
+  {
+    id: '2',
+    title: 'FIA: Workshop kickoff, 11/13.',
+    description: 'Planning out phase 1 priorities week of 12/1.',
+    tag: 'Field Insights Analytics',
+  },
+  {
+    id: '3',
+    title: 'FIA: Workshop kickoff, 11/13.',
+    description: 'Planning out phase 1 priorities week of 12/1.',
+    tag: 'Field Insights Analytics',
+  },
+];
+
+export const metricCards: MetricCard[] = [
+  {
+    id: '1',
+    title: 'Projects Completed',
+    value: '24',
+    change: 5,
+    description: 'Projects delivered this quarter',
+    icon: 'projects',
+  },
+  {
+    id: '2',
+    title: 'Total Requests',
+    value: '156',
+    change: 19,
+    description: 'Total requests this quarter',
+    icon: 'requests',
+  },
+  {
+    id: '3',
+    title: 'In Progress',
+    value: '18',
+    change: 5,
+    description: 'Projects in progress this quarter',
+    icon: 'progress',
+  },
+  {
+    id: '4',
+    title: 'Pending Assignments',
+    value: '12',
+    change: 9,
+    description: 'Projects pending this quarter',
+    icon: 'pending',
+  },
+];
+
+export const navigationTabs: NavigationTab[] = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
+  { id: 'request-intake', label: 'Request Intake', icon: 'FileInput' },
+  { id: 'collaboration', label: 'Collaboration & Approvals', icon: 'Users' },
+  { id: 'project-health', label: 'Project Health', icon: 'HeartPulse', isActive: true },
+  { id: 'timelines', label: 'Timelines', icon: 'CalendarDays' },
+];
+
+export const quickActions: QuickAction[] = [
+  { id: 'reports', label: 'Reports', icon: 'FileText' },
+  { id: 'design', label: 'Design', icon: 'Palette' },
+  { id: 'milestones', label: 'Key Milestones', icon: 'Flag' },
+  { id: 'okrs', label: "OKR's", icon: 'Target' },
+];
+
+export const strategicInitiatives = [
+  'Overall',
+  'Strategic Initiative One',
+  'Strategic Initiative Two',
+  'Strategic Initiative Three',
+  'Strategic Initiative Four',
+];
+~~~
+
+~~~/src/components/Header.tsx
+/**
+ * Header Component for the Strategic Analytics Dashboard
+ * Contains logo, IDSync branding, dark mode toggle, and profile section
+ * Features micro-interactions on all interactive elements
+ */
+
+import { motion } from 'framer-motion';
+import { Moon, Sun, User } from 'lucide-react';
+import { useState } from 'react';
+
+export function Header({ isDarkMode, onToggleDarkMode }: { isDarkMode: boolean, onToggleDarkMode: () => void }) {
+  return (
+    <header className={`h-16 border-b flex items-center justify-between px-6 transition-colors duration-500 ${isDarkMode ? 'bg-[#000000] border-[#939393]' : 'bg-[#FCFCFC] border-[#C5C5C5]'}`}>
+      {/* Logo Section */}
+      <div className="flex items-center gap-6">
+        <motion.div
+          className="flex items-center gap-2"
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.2, ease: 'easeInOut' }}
+        >
+          {/* Novartis Logo */}
+          <img 
+            src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/ad65f481-5afd-4fef-b523-8e4c050a6ebd/1767974308695-d275bd38/Novartis-Logo.png" 
+            alt="Novartis Logo" 
+            className="h-[27px] w-auto object-contain"
+          />
+        </motion.div>
+
+
+      </div>
+
+      {/* Right Section */}
+      <div className="flex items-center gap-6">
+        {/* Dark Mode Toggle */}
+        <motion.button
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-full border transition-colors duration-300 ${isDarkMode ? 'bg-[#555555]/50 border-[#666666]' : 'bg-[#E5E7EB] border-[#C5C5C5]'}`}
+          whileHover={{ scale: 1.05, borderColor: isDarkMode ? '#3b82f6' : '#FF4E00' }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.2, ease: 'easeInOut' }}
+          onClick={onToggleDarkMode}
+        >
+          <motion.div
+            className={`w-10 h-5 rounded-full p-0.5 flex items-center relative transition-colors duration-300 ${isDarkMode ? 'bg-[#161616]' : 'bg-[#C5C5C5]'}`}
+            initial={false}
+          >
+            <motion.div
+              className={`w-4 h-4 rounded-full flex items-center justify-center transition-colors duration-300 ${isDarkMode ? 'bg-[#3b82f6]' : 'bg-[#FF4E00]'}`}
+              animate={{ x: isDarkMode ? 20 : 0 }}
+              transition={{ duration: 0.2, ease: 'easeInOut' }}
+            >
+              {isDarkMode ? <Moon size={8} className="text-white" /> : <Sun size={8} className="text-white" />}
+            </motion.div>
+          </motion.div>
+          <span className={`text-sm transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>
+            {isDarkMode ? 'Dark Mode' : 'Light Mode'}
+          </span>
+        </motion.button>
+
+        {/* Profile Button */}
+        <motion.button
+          className={`flex items-center gap-2 transition-colors duration-300 ${isDarkMode ? 'text-white/80 hover:text-white' : 'text-[#616161] hover:text-[#161616]'}`}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.2, ease: 'easeInOut' }}
+        >
+          <motion.div
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-300 ${isDarkMode ? 'border-[#3b82f6]' : 'border-[#FF4E00]'}`}
+            whileHover={{ 
+              borderColor: isDarkMode ? '#60a5fa' : '#FF4E00', 
+              boxShadow: isDarkMode ? '0 0 10px rgba(59, 130, 246, 0.5)' : '0 0 10px rgba(255, 78, 0, 0.3)' 
+            }}
+          >
+            <User size={16} color={isDarkMode ? '#ffffff' : '#616161'} />
+          </motion.div>
+          <span className="text-sm">Profile</span>
+        </motion.button>
+      </div>
+    </header>
+  );
+}
+
+export default Header;
+~~~
+
+~~~/src/hooks/useExpandable.ts
+/**
+ * Custom hook for managing expandable card states
+ * Handles expansion logic, active card tracking, and animation states
+ */
+
+import { useState, useCallback } from 'react';
+
+export function useExpandable() {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const toggleExpand = useCallback((id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  }, []);
+
+  const isExpanded = useCallback(
+    (id: string) => expandedId === id,
+    [expandedId]
+  );
+
+  const hasExpandedItem = expandedId !== null;
+
+  return {
+    expandedId,
+    toggleExpand,
+    isExpanded,
+    hasExpandedItem,
+    closeAll: () => setExpandedId(null),
+  };
+}
+~~~
+
+~~~/src/components/MetricCard.tsx
+/**
+ * Metric Card Component with Expandable Details
+ * Bottom row metric cards - FIXED position at bottom of dashboard
+ * Cards span equal width across the full dashboard width
+ * Features animated badges, icons, and interactive states
+ */
+
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, CheckCircle, Layers, GitBranch, Clock, X } from 'lucide-react';
+import { useState } from 'react';
+import { MetricCard as MetricCardType } from '../types';
+
+const iconMap = {
+  projects: CheckCircle,
+  requests: Layers,
+  progress: GitBranch,
+  pending: Clock,
+};
+
+const colorMap = {
+  projects: '#22c55e',
+  requests: '#3b82f6',
+  progress: '#f59e0b',
+  pending: '#8b5cf6',
+};
+
+interface MetricCardProps {
+  metric: MetricCardType;
+  index: number;
+  isExpanded: boolean;
+  onToggle: () => void;
+  onViewDetails: () => void;
+  hasExpandedItem: boolean;
+  isDarkMode: boolean;
+}
+
+export function MetricCard({ metric, index, isExpanded, onToggle, onViewDetails, hasExpandedItem, isDarkMode }: MetricCardProps) {
+  const Icon = iconMap[metric.icon as keyof typeof iconMap] || CheckCircle;
+  const color = colorMap[metric.icon as keyof typeof colorMap] || '#3b82f6';
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.div
+      layout
+      className={`relative border rounded-xl overflow-hidden cursor-pointer flex-1 min-w-0 transition-colors duration-500 ${
+        isDarkMode 
+          ? 'bg-gradient-to-b from-[#484848] to-[#2f2f2f] border-[#616161]' 
+          : 'bg-[#FCFCFC] border-[#C5C5C5] shadow-sm'
+      } ${
+        hasExpandedItem && !isExpanded ? 'opacity-70' : ''
+      }`}
+      onClick={onToggle}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ 
+        opacity: hasExpandedItem && !isExpanded ? 0.7 : 1, 
+        y: 0,
+        scale: hasExpandedItem && !isExpanded ? 0.98 : 1,
+      }}
+      whileHover={{ 
+        scale: isExpanded ? 1 : 1.02, 
+        borderColor: color,
+        boxShadow: isDarkMode ? `0 0 30px ${color}30` : `0 4px 15px ${color}20`
+      }}
+      transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+    >
+      {/* Glow Effect */}
+      <motion.div
+        className="absolute inset-0 opacity-0"
+        style={{ 
+          background: `radial-gradient(circle at 50% 0%, ${color}20 0%, transparent 70%)` 
+        }}
+        animate={{ opacity: isHovered || isExpanded ? 1 : 0 }}
+        transition={{ duration: 0.3 }}
+      />
+
+      <div className="relative p-4 flex gap-4 h-full">
+        {/* Left Column: Vertical Icon Stack - Full Height */}
+        <div className="flex flex-col items-center gap-3 shrink-0 pr-4">
+          <motion.div 
+            className="flex flex-col gap-3 h-full"
+            animate={{ scale: isHovered ? 1.05 : 1 }}
+          >
+            <motion.div
+              className={`w-8 h-8 rounded-lg flex items-center justify-center relative z-10 shadow-lg transition-all duration-500`}
+              style={{ 
+                backgroundColor: isDarkMode ? `${color}30` : color,
+                color: isDarkMode ? color : '#ffffff'
+              }}
+              animate={{ rotate: isHovered ? 5 : 0 }}
+            >
+              <Icon size={16} />
+            </motion.div>
+            
+            <motion.div
+              className={`w-8 h-8 rounded-lg flex items-center justify-center relative z-10 transition-colors duration-500 shadow-md ${
+                isDarkMode ? 'bg-[#444444] text-white/60' : 'bg-gray-200 text-[#484848]'
+              }`}
+              animate={{ rotate: isHovered ? -5 : 0 }}
+            >
+              <Layers size={14} />
+            </motion.div>
+            <motion.div
+              className={`w-8 h-8 rounded-lg flex items-center justify-center relative z-10 transition-colors duration-500 shadow-sm ${
+                isDarkMode ? 'bg-[#333333] text-white/40' : 'bg-gray-100 text-[#616161]'
+              }`}
+              animate={{ rotate: isHovered ? 5 : 0 }}
+            >
+              <GitBranch size={12} />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Right Column: Content */}
+        <div className="flex-1 min-w-0 flex flex-col">
+          {/* Top Row: Title & Expand Arrow */}
+          <div className="flex items-start justify-between mb-2">
+            <h3 className={`text-base font-medium leading-tight pt-1 transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>{metric.title}</h3>
+            
+            <motion.button
+              className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ml-2 transition-colors duration-500 ${isDarkMode ? 'border-[#444444] bg-[#333333]' : 'border-[#C5C5C5] bg-gray-50'}`}
+              whileHover={{ scale: 1.1, borderColor: color, backgroundColor: `${color}10` }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ duration: 0.2 }}
+            >
+              {isExpanded ? (
+                <X size={14} className={isDarkMode ? 'text-white/80' : 'text-[#484848]'} />
+              ) : (
+                <ArrowUpRight size={14} className={isDarkMode ? 'text-white/60' : 'text-[#616161]'} />
+              )}
+            </motion.button>
+          </div>
+
+          {/* Badge & Description */}
+          <div className="flex flex-col gap-2 mb-1">
+            <div className="flex items-center justify-between gap-2">
+              <motion.span
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-white self-start"
+                style={{ backgroundColor: color }}
+                whileHover={{ scale: 1.05 }}
+                animate={{ 
+                  boxShadow: isHovered ? `0 0 15px ${color}60` : `0 0 0px ${color}00`
+                }}
+              >
+                +{metric.change}
+              </motion.span>
+            </div>
+            <span className={`text-xs truncate transition-colors duration-500 ${isDarkMode ? 'text-white/50' : 'text-[#616161]'}`}>{metric.description}</span>
+          </div>
+
+          {/* Expanded Content */}
+          <AnimatePresence>
+            {isExpanded && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                className="overflow-hidden"
+              >
+                <div className={`pt-3 mt-2 border-t transition-colors duration-500 ${isDarkMode ? 'border-[#939393]' : 'border-[#C5C5C5]'}`}>
+                  {/* Expanded Stats Grid */}
+                  <div className="grid grid-cols-3 gap-2 mb-3">
+                    {[
+                      { label: 'This Week', value: '+3' },
+                      { label: 'This Month', value: '+12' },
+                      { label: 'YTD', value: '+48' },
+                    ].map((stat, i) => (
+                      <motion.div
+                        key={stat.label}
+                        className={`rounded-lg p-1.5 text-center transition-colors duration-500 ${isDarkMode ? 'bg-[#484848]' : 'bg-white'}`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.1 }}
+                      >
+                        <p className="text-base font-bold" style={{ color }}>{stat.value}</p>
+                        <p className={`text-[10px] transition-colors duration-500 ${isDarkMode ? 'text-white/40' : 'text-[#616161]'}`}>{stat.label}</p>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Progress Bar */}
+                  <div className="mb-3">
+                    <div className="flex items-center justify-between text-xs mb-1">
+                      <span className={`transition-colors duration-500 ${isDarkMode ? 'text-white/50' : 'text-[#616161]'}`}>Target Progress</span>
+                      <span className={`transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#161616]'}`}>78%</span>
+                    </div>
+                    <div className={`h-1.5 rounded-full overflow-hidden transition-colors duration-500 ${isDarkMode ? 'bg-[#444444]' : 'bg-gray-100'}`}>
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{ backgroundColor: color }}
+                        initial={{ width: 0 }}
+                        animate={{ width: '78%' }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Action Button */}
+                  <motion.button
+                    className={`w-full py-1.5 rounded-lg border text-xs transition-colors duration-500 ${isDarkMode ? '' : 'bg-white'}`}
+                    style={{ borderColor: color, color }}
+                    whileHover={{ 
+                      backgroundColor: `${color}20`,
+                      scale: 1.02
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onViewDetails();
+                    }}
+                  >
+                    View Detailed Report
+                  </motion.button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Bottom border accent */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-0.5"
+        style={{ backgroundColor: color }}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: isHovered || isExpanded ? 1 : 0 }}
+        transition={{ duration: 0.3 }}
+      />
+    </motion.div>
+  );
+}
+
+export default MetricCard;
+~~~
+
+~~~/src/components/Navigation.tsx
+/**
+ * Navigation Component for the Strategic Analytics Dashboard
+ * Horizontal tab navigation with active states and hover animations
+ * Features smooth transitions and interactive feedback
+ */
+
+import { motion } from 'framer-motion';
+import { LayoutDashboard, FileInput, Users, HeartPulse, CalendarDays } from 'lucide-react';
+import { useState } from 'react';
+
+const tabs = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'request-intake', label: 'Request Intake', icon: FileInput },
+  { id: 'collaboration', label: 'Collaboration & Approvals', icon: Users },
+  { id: 'project-health', label: 'Project Health', icon: HeartPulse, isActive: true },
+  { id: 'timelines', label: 'Timelines', icon: CalendarDays },
+];
+
+export function Navigation({ className = "", isDarkMode }: { className?: string, isDarkMode: boolean }) {
+  const [activeTab, setActiveTab] = useState('project-health');
+
+  return (
+    <nav className={`transition-colors duration-500 border-b relative ${className} ${
+      isDarkMode ? 'bg-[#2f2f2f] border-[#484848]' : 'bg-[#FCFCFC] border-[#C5C5C5]'
+    }`}>
+      <div className="flex items-center justify-center px-6">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+
+          return (
+            <motion.button
+              key={tab.id}
+              className={`relative flex items-center gap-2 px-5 py-4 text-sm transition-colors ${
+                isActive 
+                  ? (isDarkMode ? 'text-[#22c55e]' : 'text-[#FF4E00]') 
+                  : (isDarkMode ? 'text-white/60 hover:text-white/90' : 'text-[#616161] hover:text-[#161616]')
+              }`}
+              onClick={() => setActiveTab(tab.id)}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2, ease: 'easeInOut' }}
+            >
+              <Icon size={18} />
+              <span>{tab.label}</span>
+              
+              {/* Active indicator */}
+              {isActive && (
+                <motion.div
+                  className={`absolute bottom-0 left-0 right-0 h-0.5 ${isDarkMode ? 'bg-gradient-to-r from-[#22c55e] to-[#3b82f6]' : 'bg-[#FF4E00]'}`}
+                  layoutId="activeTab"
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                />
+              )}
+
+              {/* Hover glow effect */}
+              <motion.div
+                className={`absolute inset-0 rounded-t-lg opacity-0 ${isDarkMode ? 'bg-gradient-to-b from-[#22c55e]/0 to-[#22c55e]/5' : 'bg-[#FF4E00]/5'}`}
+                whileHover={{ opacity: isActive ? 0.5 : 0.3 }}
+                transition={{ duration: 0.2 }}
+              />
+            </motion.button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+export default Navigation;
+~~~
+
+~~~/src/components/PillarCard.tsx
+/**
+ * Pillar Card Component with Animated Progress Bar
+ * Displays pillar metrics with animated progress and hover effects
+ * Features smooth progress animation and interactive states
+ */
+
+import { motion } from 'framer-motion';
+import { X } from 'lucide-react';
+import { useAnimatedProgress } from '../hooks/useAnimatedProgress';
+import { Pillar } from '../types';
+
+interface PillarCardProps {
+  pillar: Pillar;
+  index: number;
+  isDarkMode: boolean;
+}
+
+export function PillarCard({ pillar, index, isDarkMode }: PillarCardProps) {
+  const { currentValue } = useAnimatedProgress(pillar.percentage, 1500 + index * 200);
+
+  return (
+    <motion.div
+      className={`relative px-4 py-3 border rounded-lg cursor-pointer group transition-colors duration-500 ${
+        isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-[#F3F4F6] border-[#C5C5C5]'
+      }`}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.3, delay: index * 0.1 }}
+      whileHover={{ 
+        scale: 1.02, 
+        borderColor: pillar.color,
+        boxShadow: isDarkMode ? `0 0 20px ${pillar.color}30` : `0 4px 12px ${pillar.color}20`
+      }}
+      whileTap={{ scale: 0.98 }}
+    >
+      {/* Close Button */}
+      <motion.button
+        className={`absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-colors duration-300 ${isDarkMode ? 'bg-white/10' : 'bg-[#C5C5C5]/20'}`}
+        whileHover={{ scale: 1.2, backgroundColor: isDarkMode ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)' }}
+        transition={{ duration: 0.2 }}
+      >
+        <X size={12} className={isDarkMode ? 'text-white/60' : 'text-[#616161]'} />
+      </motion.button>
+
+      {/* Pillar Name */}
+      <div className="flex items-center gap-2 mb-2">
+        <span className={`text-sm truncate transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#484848]'}`}>{pillar.name}</span>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="flex items-center gap-2">
+        <span className={`text-xs w-8 transition-colors duration-500 ${isDarkMode ? 'text-white/60' : 'text-[#616161]'}`}>{currentValue}%</span>
+        <div className={`flex-1 h-1.5 rounded-full overflow-hidden transition-colors duration-500 ${isDarkMode ? 'bg-[#555555]' : 'bg-[#E5E7EB]'}`}>
+          <motion.div
+            className="h-full rounded-full"
+            style={{ backgroundColor: pillar.color }}
+            initial={{ width: 0 }}
+            animate={{ width: `${currentValue}%` }}
+            transition={{ 
+              duration: 1.5 + index * 0.2, 
+              ease: [0.25, 0.1, 0.25, 1],
+              delay: 0.3 + index * 0.1
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Hover glow line */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+        style={{ backgroundColor: pillar.color }}
+        initial={{ scaleX: 0 }}
+        whileHover={{ scaleX: 1 }}
+        transition={{ duration: 0.3 }}
+      />
+    </motion.div>
+  );
+}
+
+export default PillarCard;
+~~~
+
+~~~/src/components/HealthChart.tsx
+/**
+ * Health Chart Component with Interactive Line Graph
+ * Displays project health trends with animated lines and tooltips
+ * Features hover interactions and smooth data transitions
+ */
+
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from 'recharts';
+import { chartData, strategicInitiatives, pillars } from '../data/mockData';
+
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: any[];
+  label?: string;
+}
+
+function CustomTooltip({ active, payload, label, isDarkMode }: CustomTooltipProps & { isDarkMode: boolean }) {
+  if (!active || !payload) return null;
+
+  return (
+    <motion.div
+      className={`border rounded-lg p-3 shadow-xl transition-colors duration-500 ${
+        isDarkMode ? 'bg-[#2f2f2f] border-[#3b82f6]' : 'bg-white border-[#C5C5C5]'
+      }`}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.2 }}
+    >
+      <p className={`font-medium mb-2 transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#484848]'}`}>{label}</p>
+      {payload.map((entry: any, index: number) => (
+        <div key={index} className="flex items-center gap-2 text-xs">
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ backgroundColor: entry.color }}
+          />
+          <span className={`transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#616161]'}`}>{entry.name}:</span>
+          <span className={`font-medium transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#484848]'}`}>{entry.value}%</span>
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
+export function HealthChart({ isDarkMode }: { isDarkMode: boolean }) {
+  const [activeInitiative, setActiveInitiative] = useState('Overall');
+  const [hoveredLine, setHoveredLine] = useState<string | null>(null);
+
+  return (
+    <motion.div
+      className={`border p-6 rounded-lg transition-colors duration-500 ${
+        isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-[#F3F4F6] border-[#C5C5C5] shadow-sm'
+      }`}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
+      {/* Initiative Tabs */}
+      <div className="flex items-center gap-1 mb-6 overflow-x-auto pb-2">
+        {strategicInitiatives.map((initiative, index) => (
+          <motion.button
+            key={initiative}
+            className={`px-4 py-2 rounded text-sm whitespace-nowrap transition-colors duration-500 ${
+              activeInitiative === initiative
+                ? (isDarkMode ? 'text-[#22c55e] border-b-2 border-[#22c55e]' : 'text-[#FF4E00] border-b-2 border-[#FF4E00]')
+                : (isDarkMode ? 'text-white/50 hover:text-white/80' : 'text-[#616161] hover:text-[#484848]')
+            }`}
+            onClick={() => setActiveInitiative(initiative)}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: index * 0.05 }}
+          >
+            {initiative}
+          </motion.button>
+        ))}
+      </div>
+
+      {/* Chart Container */}
+      <div className="h-[280px]">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke={isDarkMode ? '#2f2f2f' : '#C5C5C5'} />
+            <XAxis
+              dataKey="month"
+              stroke={isDarkMode ? '#ffffff40' : '#61616140'}
+              tick={{ fill: isDarkMode ? '#ffffff60' : '#616161', fontSize: 12 }}
+              axisLine={{ stroke: isDarkMode ? '#484848' : '#C5C5C5' }}
+            />
+            <YAxis
+              stroke={isDarkMode ? '#ffffff40' : '#61616140'}
+              tick={{ fill: isDarkMode ? '#ffffff60' : '#616161', fontSize: 12 }}
+              axisLine={{ stroke: isDarkMode ? '#484848' : '#C5C5C5' }}
+              domain={[0, 100]}
+              ticks={[0, 20, 40, 60, 80, 100]}
+            />
+            <Tooltip content={<CustomTooltip isDarkMode={isDarkMode} />} />
+            
+            {/* Data Lines */}
+            <Line
+              type="monotone"
+              dataKey="dataEnablement"
+              name="Data Enablement"
+              stroke="#22c55e"
+              strokeWidth={hoveredLine === 'dataEnablement' || !hoveredLine ? 2.5 : 1}
+              dot={{
+                fill: '#22c55e',
+                strokeWidth: 2,
+                r: hoveredLine === 'dataEnablement' ? 5 : 3,
+              }}
+              activeDot={{ r: 6, strokeWidth: 2 }}
+              onMouseEnter={() => setHoveredLine('dataEnablement')}
+              onMouseLeave={() => setHoveredLine(null)}
+              style={{ filter: hoveredLine && hoveredLine !== 'dataEnablement' ? 'opacity(0.3)' : 'none' }}
+            />
+            <Line
+              type="monotone"
+              dataKey="fieldInsights"
+              name="Field Insights"
+              stroke="#3b82f6"
+              strokeWidth={hoveredLine === 'fieldInsights' || !hoveredLine ? 2.5 : 1}
+              dot={{
+                fill: '#3b82f6',
+                strokeWidth: 2,
+                r: hoveredLine === 'fieldInsights' ? 5 : 3,
+              }}
+              activeDot={{ r: 6, strokeWidth: 2 }}
+              onMouseEnter={() => setHoveredLine('fieldInsights')}
+              onMouseLeave={() => setHoveredLine(null)}
+              style={{ filter: hoveredLine && hoveredLine !== 'fieldInsights' ? 'opacity(0.3)' : 'none' }}
+            />
+            <Line
+              type="monotone"
+              dataKey="humanInsights"
+              name="Human Insights"
+              stroke="#ef4444"
+              strokeWidth={hoveredLine === 'humanInsights' || !hoveredLine ? 2.5 : 1}
+              dot={{
+                fill: '#ef4444',
+                strokeWidth: 2,
+                r: hoveredLine === 'humanInsights' ? 5 : 3,
+              }}
+              activeDot={{ r: 6, strokeWidth: 2 }}
+              onMouseEnter={() => setHoveredLine('humanInsights')}
+              onMouseLeave={() => setHoveredLine(null)}
+              style={{ filter: hoveredLine && hoveredLine !== 'humanInsights' ? 'opacity(0.3)' : 'none' }}
+            />
+            <Line
+              type="monotone"
+              dataKey="aiInnovation"
+              name="AI & Innovation"
+              stroke="#f59e0b"
+              strokeWidth={hoveredLine === 'aiInnovation' || !hoveredLine ? 2.5 : 1}
+              dot={{
+                fill: '#f59e0b',
+                strokeWidth: 2,
+                r: hoveredLine === 'aiInnovation' ? 5 : 3,
+              }}
+              activeDot={{ r: 6, strokeWidth: 2 }}
+              onMouseEnter={() => setHoveredLine('aiInnovation')}
+              onMouseLeave={() => setHoveredLine(null)}
+              style={{ filter: hoveredLine && hoveredLine !== 'aiInnovation' ? 'opacity(0.3)' : 'none' }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+
+      {/* Legend */}
+      <div className="flex items-center justify-center gap-6 mt-4">
+        {pillars.map((pillar) => (
+          <motion.div
+            key={pillar.id}
+            className="flex items-center gap-2 cursor-pointer"
+            whileHover={{ scale: 1.05 }}
+            onMouseEnter={() => setHoveredLine(pillar.name.toLowerCase().replace(/\s+/g, ''))}
+            onMouseLeave={() => setHoveredLine(null)}
+          >
+            <motion.span
+              className="w-3 h-3 rounded-full"
+              style={{ backgroundColor: pillar.color }}
+              animate={{ scale: hoveredLine === pillar.name.toLowerCase().replace(/\s+/g, '') ? 1.3 : 1 }}
+            />
+            <span className={`text-xs transition-colors duration-500 ${isDarkMode ? 'text-white/60' : 'text-[#616161]'}`}>{pillar.name}</span>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+export default HealthChart;
+~~~
+
+~~~/src/components/KeyInsights.tsx
+/**
+ * Key Insights Component
+ * Right sidebar section displaying key insights with expandable cards
+ * Features animated entries and interactive hover states
+ */
+
+import { motion, AnimatePresence } from 'framer-motion';
+import { Lightbulb } from 'lucide-react';
+import { useState } from 'react';
+import { keyInsights } from '../data/mockData';
+
+interface InsightCardProps {
+  insight: typeof keyInsights[0];
+  index: number;
+  isExpanded: boolean;
+  onToggle: () => void;
+  isDarkMode: boolean;
+}
+
+function InsightCard({ insight, index, isExpanded, onToggle, isDarkMode }: InsightCardProps) {
+  return (
+    <motion.div
+      className={`border rounded-lg p-4 cursor-pointer transition-colors duration-500 ${
+        isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-white border-[#C5C5C5] shadow-sm'
+      }`}
+      initial={{ opacity: 0, x: 30 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.4, delay: index * 0.15 }}
+      whileHover={{ 
+        scale: 1.02, 
+        borderColor: isDarkMode ? '#3b82f6' : '#FF4E00',
+        boxShadow: isDarkMode ? '0 0 20px rgba(59, 130, 246, 0.15)' : '0 4px 12px rgba(255, 78, 0, 0.1)'
+      }}
+      whileTap={{ scale: 0.98 }}
+      onClick={onToggle}
+    >
+      <h4 className={`text-sm font-medium mb-1 transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>{insight.title}</h4>
+      <p className={`text-xs mb-3 transition-colors duration-500 ${isDarkMode ? 'text-white/50' : 'text-[#616161]'}`}>{insight.description}</p>
+      
+      <motion.span
+        className={`inline-block px-3 py-1 border rounded text-xs transition-colors duration-500 ${
+          isDarkMode ? 'bg-[#161616] border-[#939393] text-white/60' : 'bg-[#F3F4F6] border-[#C5C5C5] text-[#616161]'
+        }`}
+        whileHover={{ borderColor: isDarkMode ? '#3b82f6' : '#FF4E00', color: isDarkMode ? '#ffffff' : '#161616' }}
+      >
+        {insight.tag}
+      </motion.span>
+
+      {/* Expanded Content */}
+      <AnimatePresence>
+        {isExpanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+          >
+            <div className={`pt-4 mt-4 border-t transition-colors duration-500 ${isDarkMode ? 'border-[#939393]' : 'border-[#C5C5C5]'}`}>
+              <p className={`text-xs mb-3 transition-colors duration-500 ${isDarkMode ? 'text-white/60' : 'text-[#161616]'}`}>
+                This workshop will focus on aligning team priorities and establishing 
+                key milestones for the upcoming phase. All stakeholders are expected 
+                to participate actively.
+              </p>
+              <div className="flex items-center gap-2">
+                <motion.span
+                  className="px-2 py-1 bg-[#22c55e]/20 text-[#22c55e] rounded text-xs"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  High Priority
+                </motion.span>
+                <motion.span
+                  className={`px-2 py-1 rounded text-xs transition-colors duration-500 ${isDarkMode ? 'bg-[#3b82f6]/20 text-[#3b82f6]' : 'bg-[#FF4E00]/20 text-[#FF4E00]'}`}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  Q4 2025
+                </motion.span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+export function KeyInsights({ isDarkMode }: { isDarkMode: boolean }) {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  return (
+    <div className="pt-6">
+      <div className="flex items-center gap-2 mb-4">
+        <motion.div
+          animate={{ rotate: [0, 10, -10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+        >
+          <Lightbulb size={18} className="text-[#f59e0b]" />
+        </motion.div>
+        <h2 className={`text-lg font-medium transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>Key Insights</h2>
+      </div>
+
+      <div className="space-y-3">
+        {keyInsights.map((insight, index) => (
+          <InsightCard
+            key={insight.id}
+            insight={insight}
+            index={index}
+            isExpanded={expandedId === insight.id}
+            onToggle={() => setExpandedId(expandedId === insight.id ? null : insight.id)}
+            isDarkMode={isDarkMode}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default KeyInsights;
+~~~
+
+~~~/src/components/QuickActions.tsx
+/**
+ * Quick Actions Component
+ * Replaces the previous list-based actions with a pill-based grid layout
+ * matching the provided design screenshot.
+ */
+
+import { motion } from 'framer-motion';
+import { ClipboardList, PenTool, Calendar, Tag, ExternalLink } from 'lucide-react';
+
+export function QuickActions({ isDarkMode }: { isDarkMode: boolean }) {
+  const actions = [
+    { id: 'reports', label: 'Reports', icon: ClipboardList },
+    { id: 'design', label: 'Design', icon: PenTool },
+    { id: 'milestones', label: 'Key Milestones', icon: Calendar },
+    { id: 'okrs', label: "OKR's", icon: Tag }, // Using Tag as it resembles the shape in screenshot
+  ];
+
+  return (
+    <div className="flex flex-col gap-5 w-full pt-[30px]">
+      {/* Header */}
+      <div className="flex items-center gap-2 mb-4">
+        <ExternalLink size={18} className={`transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#616161]'}`} strokeWidth={1.5} />
+        <h2 className={`transition-colors duration-500 font-medium ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>Quick Actions</h2>
+      </div>
+
+      {/* Actions Grid - Pill Layout */}
+      <div className="flex flex-wrap gap-2">
+        {actions.map((action, index) => (
+          <motion.button
+            key={action.id}
+            className={`flex-grow flex items-center justify-center gap-2 px-3 py-1.5 rounded-full border transition-all group backdrop-blur-sm ${
+              isDarkMode ? 'bg-[#484848]/80 hover:bg-[#616161] border-white/10' : 'bg-white hover:bg-[#F3F4F6] border-[#C5C5C5]'
+            }`}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.05 }}
+          >
+            <span className={`text-xs font-light tracking-wide whitespace-nowrap transition-colors duration-500 ${isDarkMode ? 'text-white/90' : 'text-[#161616]'}`}>{action.label}</span>
+            <action.icon 
+              size={14} 
+              className={`stroke-[1.5] transition-colors duration-500 ${isDarkMode ? 'text-white/90' : 'text-[#616161]'}`} 
+            />
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
+~~~
+
+~~~/src/hooks/useAnimatedProgress.ts
+/**
+ * Custom hook for animated progress bar values
+ * Provides smooth counting animation from 0 to target value
+ */
+
+import { useState, useEffect } from 'react';
+
+export function useAnimatedProgress(targetValue: number, duration: number = 1500) {
+  const [currentValue, setCurrentValue] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    setIsAnimating(true);
+    const startTime = Date.now();
+    const startValue = 0;
+
+    const animate = () => {
+      const now = Date.now();
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+      const value = startValue + (targetValue - startValue) * easeOutCubic;
+      
+      setCurrentValue(Math.round(value));
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setIsAnimating(false);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [targetValue, duration]);
+
+  return { currentValue, isAnimating };
+}
+~~~
+
+~~~/src/components/ProjectHealthHeader.tsx
+/**
+ * Project Health Header Component
+ * Contains title, period selector, pillar dropdown, and view toggle
+ * Features interactive dropdowns and animated toggle buttons
+ */
+
+import { motion, AnimatePresence } from 'framer-motion';
+import { HeartPulse, ChevronDown, Map, BarChart3 } from 'lucide-react';
+import { useState } from 'react';
+
+const periods = ['Last 6 Months', 'Last 3 Months', 'Last Year', 'All Time'];
+const pillars = ['All Pillars', 'Data Enablement', 'Field Insights', 'Human Insights', 'AI & Innovation'];
+
+export function ProjectHealthHeader({ isDarkMode }: { isDarkMode: boolean }) {
+  const [selectedPeriod, setSelectedPeriod] = useState('Last 6 Months');
+  const [selectedPillar, setSelectedPillar] = useState('All Pillars');
+  const [viewMode, setViewMode] = useState<'map' | 'chart'>('chart');
+  const [isPeriodOpen, setIsPeriodOpen] = useState(false);
+  const [isPillarOpen, setIsPillarOpen] = useState(false);
+
+  return (
+    <div className={`p-4 rounded-xl border mb-6 transition-colors duration-500 ${isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-[#F3F4F6] border-[#C5C5C5]'}`}>
+      <div className="flex items-center justify-between">
+        {/* Title */}
+        <div className="flex items-center gap-3">
+          <motion.div
+            className="w-10 h-10 rounded-lg bg-[#22c55e]/20 flex items-center justify-center"
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <HeartPulse size={20} className="text-[#22c55e]" />
+          </motion.div>
+          <h1 className={`text-xl font-medium transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#484848]'}`}>Project Health - Pillars</h1>
+        </div>
+
+        {/* Controls */}
+        <div className="flex items-center gap-4">
+          {/* Period Dropdown */}
+          <div className="relative">
+            <motion.button
+              className={`flex items-center gap-2 px-3 py-2 border rounded-lg text-sm transition-colors duration-500 ${
+                isDarkMode ? 'bg-[#3a3a3a] border-[#444444] text-white/70' : 'bg-white border-[#C5C5C5] text-[#616161]'
+              }`}
+              onClick={() => { setIsPeriodOpen(!isPeriodOpen); setIsPillarOpen(false); }}
+              whileHover={{ borderColor: isDarkMode ? '#3b82f6' : '#FF4E00' }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span>PERIOD:</span>
+              <span className={`transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>{selectedPeriod}</span>
+              <motion.span animate={{ rotate: isPeriodOpen ? 180 : 0 }}>
+                <ChevronDown size={16} />
+              </motion.span>
+            </motion.button>
+
+            <AnimatePresence>
+              {isPeriodOpen && (
+                <motion.div
+                  className={`absolute top-full right-0 mt-2 w-48 border rounded-lg shadow-xl z-20 transition-colors duration-500 ${
+                    isDarkMode ? 'bg-[#3a3a3a] border-[#444444]' : 'bg-white border-[#C5C5C5]'
+                  }`}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                >
+                  {periods.map((period) => (
+                    <motion.button
+                      key={period}
+                      className={`w-full px-4 py-2 text-left text-sm transition-colors duration-300 ${
+                        selectedPeriod === period 
+                          ? (isDarkMode ? 'text-[#22c55e] bg-[#22c55e]/10' : 'text-[#FF4E00] bg-[#FF4E00]/10') 
+                          : (isDarkMode ? 'text-white/70' : 'text-[#484848]')
+                      }`}
+                      onClick={() => { setSelectedPeriod(period); setIsPeriodOpen(false); }}
+                      whileHover={{ backgroundColor: isDarkMode ? 'rgba(59, 130, 246, 0.1)' : 'rgba(255, 78, 0, 0.05)', x: 4 }}
+                    >
+                      {period}
+                    </motion.button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Pillar Dropdown */}
+          <div className="relative">
+            <motion.button
+              className={`flex items-center gap-2 px-3 py-2 border rounded-lg text-sm transition-colors duration-500 ${
+                isDarkMode ? 'bg-[#3a3a3a] border-[#444444] text-white/70' : 'bg-white border-[#C5C5C5] text-[#616161]'
+              }`}
+              onClick={() => { setIsPillarOpen(!isPillarOpen); setIsPeriodOpen(false); }}
+              whileHover={{ borderColor: isDarkMode ? '#3b82f6' : '#FF4E00' }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span>PILLAR:</span>
+              <motion.span animate={{ rotate: isPillarOpen ? 180 : 0 }}>
+                <ChevronDown size={16} />
+              </motion.span>
+            </motion.button>
+
+            <AnimatePresence>
+              {isPillarOpen && (
+                <motion.div
+                  className={`absolute top-full right-0 mt-2 w-48 border rounded-lg shadow-xl z-20 transition-colors duration-500 ${
+                    isDarkMode ? 'bg-[#3a3a3a] border-[#444444]' : 'bg-white border-[#C5C5C5]'
+                  }`}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                >
+                  {pillars.map((pillar) => (
+                    <motion.button
+                      key={pillar}
+                      className={`w-full px-4 py-2 text-left text-sm transition-colors duration-300 ${
+                        selectedPillar === pillar 
+                          ? (isDarkMode ? 'text-[#22c55e] bg-[#22c55e]/10' : 'text-[#FF4E00] bg-[#FF4E00]/10') 
+                          : (isDarkMode ? 'text-white/70' : 'text-[#484848]')
+                      }`}
+                      onClick={() => { setSelectedPillar(pillar); setIsPillarOpen(false); }}
+                      whileHover={{ backgroundColor: isDarkMode ? 'rgba(59, 130, 246, 0.1)' : 'rgba(255, 78, 0, 0.05)', x: 4 }}
+                    >
+                      {pillar}
+                    </motion.button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* View Toggle */}
+          <div className={`flex items-center border rounded-lg p-1 transition-colors duration-500 ${isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-[#E5E7EB] border-[#C5C5C5]'}`}>
+            <motion.button
+              className={`flex items-center gap-1 px-3 py-1.5 rounded text-sm transition-colors duration-300 ${
+                viewMode === 'map' 
+                  ? (isDarkMode ? 'bg-[#484848] text-white' : 'bg-white text-[#484848] shadow-sm') 
+                  : (isDarkMode ? 'text-white/50' : 'text-[#616161]')
+              }`}
+              onClick={() => setViewMode('map')}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Map size={14} />
+              <span>Map</span>
+            </motion.button>
+            <motion.button
+              className={`flex items-center gap-1 px-3 py-1.5 rounded text-sm transition-colors duration-300 ${
+                viewMode === 'chart' 
+                  ? (isDarkMode ? 'bg-[#484848] text-white' : 'bg-white text-[#484848] shadow-sm') 
+                  : (isDarkMode ? 'text-white/50' : 'text-[#616161]')
+              }`}
+              onClick={() => setViewMode('chart')}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <BarChart3 size={14} />
+              <span>Chart</span>
+            </motion.button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ProjectHealthHeader;
+~~~
+
+~~~/src/components/StrategicImperatives.tsx
+/**
+ * Strategic Imperatives Sidebar Component
+ * Left sidebar with filter dropdown and project cards
+ * Features expandable cards with micro-animations and status indicators
+ * Includes custom styled vertical scrollbar
+ */
+
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { Project, ProjectStatus } from '../types';
+import { projects } from '../data/mockData';
+
+const statusColors: Record<ProjectStatus, { bg: string; dot: string; text: string }> = {
+  Completed: { bg: 'bg-[#22c55e]/20', dot: 'bg-[#22c55e]', text: 'text-[#22c55e]' },
+  'In Progress': { bg: 'bg-[#f59e0b]/20', dot: 'bg-[#f59e0b]', text: 'text-[#f59e0b]' },
+  Blocked: { bg: 'bg-[#ef4444]/20', dot: 'bg-[#ef4444]', text: 'text-[#ef4444]' },
+};
+
+interface ProjectCardProps {
+  project: Project;
+  isExpanded: boolean;
+  onToggle: () => void;
+  hasExpandedItem: boolean;
+  isDarkMode: boolean;
+}
+
+function ProjectCard({ project, isExpanded, onToggle, hasExpandedItem, isDarkMode }: ProjectCardProps) {
+  const status = statusColors[project.status];
+
+  return (
+    <motion.div
+      layout
+      className={`border rounded-lg overflow-hidden cursor-pointer transition-colors duration-500 ${
+        isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-white border-[#C5C5C5]'
+      } ${
+        hasExpandedItem && !isExpanded ? 'opacity-60 scale-95' : ''
+      }`}
+      onClick={onToggle}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ 
+        opacity: hasExpandedItem && !isExpanded ? 0.6 : 1, 
+        y: 0,
+        scale: hasExpandedItem && !isExpanded ? 0.95 : 1,
+      }}
+      whileHover={{ 
+        scale: isExpanded ? 1 : 1.02, 
+        borderColor: isDarkMode ? '#3b82f6' : '#FF4E00',
+        boxShadow: isDarkMode ? '0 0 20px rgba(59, 130, 246, 0.2)' : '0 4px 12px rgba(255, 78, 0, 0.1)'
+      }}
+      transition={{ duration: 0.2, ease: 'easeInOut' }}
+    >
+      <div className="p-4">
+        <h3 className={`text-sm font-medium leading-tight mb-1 transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>
+          {project.title}
+        </h3>
+        <p className={`text-xs mb-2 transition-colors duration-500 ${isDarkMode ? 'text-white/50' : 'text-[#616161]'}`}>
+          {project.date} • {project.subtitle}
+        </p>
+        <motion.span
+          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs transition-colors duration-500 ${status.bg} ${status.text}`}
+          whileHover={{ scale: 1.05 }}
+        >
+          <motion.span
+            className={`w-1.5 h-1.5 rounded-full ${status.dot}`}
+            animate={{ scale: [1, 1.3, 1] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          />
+          {project.status}
+        </motion.span>
+      </div>
+
+      <AnimatePresence>
+        {isExpanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className={`border-t transition-colors duration-500 ${isDarkMode ? 'border-[#939393]' : 'border-[#C5C5C5]'}`}
+          >
+            <div className="p-4 space-y-3">
+              <div>
+                <h4 className={`text-xs mb-1 transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#616161]'}`}>Project Details</h4>
+                <p className={`text-xs transition-colors duration-500 ${isDarkMode ? 'text-white/50' : 'text-[#161616]'}`}>
+                  Comprehensive analysis of patient journey touchpoints and treatment pathways.
+                </p>
+              </div>
+              <div>
+                <h4 className={`text-xs mb-1 transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#616161]'}`}>Key Metrics</h4>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className={`rounded p-2 transition-colors duration-500 ${isDarkMode ? 'bg-[#2f2f2f]' : 'bg-[#F3F4F6]'}`}>
+                    <p className="text-[#22c55e] text-lg font-bold">89%</p>
+                    <p className={`text-xs transition-colors duration-500 ${isDarkMode ? 'text-white/40' : 'text-[#616161]'}`}>Completion</p>
+                  </div>
+                  <div className={`rounded p-2 transition-colors duration-500 ${isDarkMode ? 'bg-[#2f2f2f]' : 'bg-[#F3F4F6]'}`}>
+                    <p className={`text-lg font-bold ${isDarkMode ? 'text-[#3b82f6]' : 'text-[#FF4E00]'}`}>24</p>
+                    <p className={`text-xs transition-colors duration-500 ${isDarkMode ? 'text-white/40' : 'text-[#616161]'}`}>Milestones</p>
+                  </div>
+                </div>
+              </div>
+              <motion.button
+                className={`w-full py-2 border rounded text-xs transition-colors duration-500 ${
+                  isDarkMode ? 'bg-[#3b82f6]/20 border-[#3b82f6] text-[#3b82f6]' : 'bg-[#FF4E00]/10 border-[#FF4E00] text-[#FF4E00]'
+                }`}
+                whileHover={{ scale: 1.02, backgroundColor: isDarkMode ? 'rgba(59, 130, 246, 0.3)' : 'rgba(255, 78, 0, 0.2)' }}
+                whileTap={{ scale: 0.98 }}
+              >
+                View Full Report
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+export function StrategicImperatives({ className = "", isDarkMode }: { className?: string, isDarkMode: boolean }) {
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const toggleExpand = (id: string) => {
+    setExpandedId(expandedId === id ? null : id);
+  };
+
+  return (
+    <motion.div
+      className={`w-full flex flex-col border-r relative z-40 transition-colors duration-500 ${className} ${
+        isDarkMode ? 'bg-[#2f2f2f] border-[#484848]' : 'bg-[#FCFCFC] border-[#C5C5C5]'
+      }`}
+      initial={{ x: -50, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+    >
+      <div className={`p-4 border-b transition-colors duration-500 ${isDarkMode ? 'border-[#939393]' : 'border-[#C5C5C5]'} flex-shrink-0`}>
+        <div className="flex items-center gap-2 mb-4">
+          <MessageSquare size={18} className={`transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#616161]'}`} />
+          <h2 className={`font-medium transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>Strategic Imperatives</h2>
+        </div>
+
+        <motion.div className="relative">
+          <motion.button
+            className={`flex items-center gap-2 text-sm transition-colors duration-500 ${isDarkMode ? 'text-white/70' : 'text-[#616161]'}`}
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
+            whileHover={{ color: isDarkMode ? '#ffffff' : '#161616' }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <span>FILTER:</span>
+            <motion.span
+              animate={{ rotate: isFilterOpen ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ChevronDown size={16} />
+            </motion.span>
+          </motion.button>
+
+          <AnimatePresence>
+            {isFilterOpen && (
+              <motion.div
+                className={`absolute top-full left-0 mt-2 w-48 border rounded-lg shadow-xl z-10 transition-colors duration-500 ${
+                  isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-white border-[#C5C5C5]'
+                }`}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+              >
+                {['All Projects', 'Completed', 'In Progress', 'Blocked'].map((filter) => (
+                  <motion.button
+                    key={filter}
+                    className={`w-full px-4 py-2 text-left text-sm transition-colors duration-300 ${
+                      isDarkMode ? 'text-white/70 hover:text-white hover:bg-[#555555]/50' : 'text-[#616161] hover:text-[#161616] hover:bg-[#F3F4F6]'
+                    }`}
+                    whileHover={{ x: 4 }}
+                  >
+                    {filter}
+                  </motion.button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      <div 
+        className="flex-1 overflow-y-auto p-4 space-y-3 strategic-scroll"
+        style={{
+          scrollbarWidth: 'thin',
+          scrollbarColor: isDarkMode ? '#3b82f6 transparent' : '#FF4E00 transparent'
+        }}
+      >
+        <style>{`
+          .strategic-scroll::-webkit-scrollbar {
+            width: 6px;
+          }
+          .strategic-scroll::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 3px;
+          }
+          .strategic-scroll::-webkit-scrollbar-thumb {
+            background: ${isDarkMode ? 'linear-gradient(180deg, #3b82f6 0%, #939393 100%)' : 'linear-gradient(180deg, #FF4E00 0%, #C5C5C5 100%)'};
+            border-radius: 3px;
+          }
+        `}</style>
+        
+        {projects.map((project, index) => (
+          <motion.div
+            key={project.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: index * 0.1 }}
+          >
+            <ProjectCard
+              project={project}
+              isExpanded={expandedId === project.id}
+              onToggle={() => toggleExpand(project.id)}
+              hasExpandedItem={expandedId !== null}
+              isDarkMode={isDarkMode}
+            />
+          </motion.div>
+        ))}
+        
+        <div className="h-32" />
+      </div>
+    </motion.div>
+  );
+}
+
+export default StrategicImperatives;
+~~~
+
+~~~/src/components/DetailedReportOverlay.tsx
+import { motion } from 'framer-motion';
+import { X, Calendar, Search, Filter, Download, ChevronRight, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { Project } from '../types';
+import { projects } from '../data/mockData';
+
+interface DetailedReportOverlayProps {
+  isOpen: boolean;
+  onClose: () => void;
+  metricId: string | null;
+}
+
+export function DetailedReportOverlay({ isOpen, onClose, metricId, isDarkMode }: DetailedReportOverlayProps & { isDarkMode: boolean }) {
+  if (!isOpen) return null;
+
+  // Filter projects based on metricId - for now we just show all or filter if "Projects Completed"
+  // logic could be expanded based on other metrics
+  const displayProjects = metricId === '1' 
+    ? projects.filter(p => p.status === 'Completed')
+    : projects; 
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Completed': return '#22c55e';
+      case 'In Progress': return '#f59e0b';
+      case 'Blocked': return '#ef4444';
+      default: return '#94a3b8';
+    }
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'Completed': return CheckCircle2;
+      case 'In Progress': return Clock;
+      case 'Blocked': return AlertCircle;
+      default: return CheckCircle2;
+    }
+  };
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+    >
+      {/* Backdrop */}
+      <motion.div 
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-auto"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      />
+
+      {/* Main Modal Card */}
+      <motion.div
+        className={`w-[85%] h-[85%] border rounded-2xl shadow-2xl overflow-hidden relative pointer-events-auto flex flex-col transition-colors duration-500 ${
+          isDarkMode ? 'bg-[#2f2f2f] border-[#939393]' : 'bg-white border-[#C5C5C5]'
+        }`}
+        initial={{ scale: 0.9, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.9, opacity: 0, y: 20 }}
+        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+      >
+        {/* Header */}
+        <div className={`flex items-center justify-between px-8 py-6 border-b transition-colors duration-500 ${
+          isDarkMode ? 'border-[#484848] bg-[#2f2f2f]/50' : 'border-[#C5C5C5] bg-[#F3F4F6]/50'
+        }`}>
+          <div>
+            <h2 className={`text-2xl font-bold mb-1 transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>Projects Completed Report</h2>
+            <p className={`text-sm transition-colors duration-500 ${isDarkMode ? 'text-white/50' : 'text-[#616161]'}`}>Detailed analysis of all completed initiatives for Q4 2025</p>
+          </div>
+          <button 
+            onClick={onClose}
+            className={`p-2 rounded-lg transition-colors ${
+              isDarkMode ? 'hover:bg-[#161616]/50 text-white/50 hover:text-white' : 'hover:bg-[#E5E7EB] text-[#616161] hover:text-[#161616]'
+            }`}
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        {/* Toolbar */}
+        <div className={`flex items-center gap-4 px-8 py-4 border-b transition-colors duration-500 ${
+          isDarkMode ? 'border-[#484848]/50 bg-[#2f2f2f]/30' : 'border-[#C5C5C5]/50 bg-[#FCFCFC]'
+        }`}>
+          <div className="relative flex-1 max-w-md">
+            <span className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${isDarkMode ? 'text-white/30' : 'text-[#616161]/50'}`}><Search size={16} /></span>
+            <input 
+              type="text" 
+              placeholder="Search projects..." 
+              className={`w-full border rounded-lg pl-10 pr-4 py-2 text-sm transition-colors focus:outline-none ${
+                isDarkMode 
+                  ? 'bg-[#2f2f2f] border-[#939393] text-white focus:border-[#3b82f6]' 
+                  : 'bg-white border-[#C5C5C5] text-[#161616] focus:border-[#FF4E00]'
+              }`}
+            />
+          </div>
+          <div className="flex gap-2">
+            <button className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors ${
+              isDarkMode ? 'border-[#939393] text-white/70 hover:bg-[#161616]/30' : 'border-[#C5C5C5] text-[#616161] hover:bg-[#F3F4F6]'
+            }`}>
+              <Filter size={16} />
+              Filter
+            </button>
+            <button className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors ${
+              isDarkMode ? 'border-[#939393] text-white/70 hover:bg-[#161616]/30' : 'border-[#C5C5C5] text-[#616161] hover:bg-[#F3F4F6]'
+            }`}>
+              <Calendar size={16} />
+              Date Range
+            </button>
+            <button className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ml-2 ${
+              isDarkMode 
+                ? 'bg-[#3b82f6]/10 border border-[#3b82f6]/20 text-[#3b82f6] hover:bg-[#3b82f6]/20' 
+                : 'bg-[#FF4E00]/10 border border-[#FF4E00]/20 text-[#FF4E00] hover:bg-[#FF4E00]/20'
+            }`}>
+              <Download size={16} />
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        {/* Content Table */}
+        <div className={`flex-1 overflow-y-auto p-8 transition-colors duration-500 ${isDarkMode ? 'bg-[#2f2f2f]' : 'bg-white'}`}>
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className={`border-b text-xs uppercase tracking-wider transition-colors duration-500 ${isDarkMode ? 'border-[#939393] text-white/40' : 'border-[#C5C5C5] text-[#616161]'}`}>
+                <th className="pb-4 pl-4 font-medium">Project Name</th>
+                <th className="pb-4 font-medium">Status</th>
+                <th className="pb-4 font-medium">Completion Date</th>
+                <th className="pb-4 font-medium">Team</th>
+                <th className="pb-4 font-medium">Impact Score</th>
+                <th className="pb-4"></th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {displayProjects.map((project, i) => {
+                const StatusIcon = getStatusIcon(project.status);
+                const statusColor = getStatusColor(project.status);
+                
+                return (
+                  <motion.tr 
+                    key={project.id}
+                    className={`group border-b transition-colors ${
+                      isDarkMode ? 'border-[#939393]/30 hover:bg-[#161616]/10' : 'border-[#C5C5C5]/30 hover:bg-[#F3F4F6]'
+                    }`}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <td className="py-4 pl-4">
+                      <div>
+                        <div className={`font-medium transition-colors duration-500 ${isDarkMode ? 'text-white' : 'text-[#161616]'}`}>{project.title}</div>
+                        <div className={`text-xs transition-colors duration-500 ${isDarkMode ? 'text-white/40' : 'text-[#616161]'}`}>{project.subtitle}</div>
+                      </div>
+                    </td>
+                    <td className="py-4">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border" 
+                        style={{ 
+                          backgroundColor: `${statusColor}10`, 
+                          borderColor: `${statusColor}20`,
+                          color: statusColor 
+                        }}
+                      >
+                        <StatusIcon size={12} />
+                        {project.status}
+                      </span>
+                    </td>
+                    <td className={`py-4 transition-colors duration-500 ${isDarkMode ? 'text-white/60' : 'text-[#616161]'}`}>{project.date}</td>
+                    <td className="py-4">
+                      <div className="flex -space-x-2">
+                        {[1,2,3].map(id => (
+                          <div key={id} className={`w-6 h-6 rounded-full border flex items-center justify-center text-[10px] transition-colors duration-500 ${
+                            isDarkMode ? 'bg-[#2f2f2f] border-[#484848] text-white' : 'bg-[#E5E7EB] border-white text-[#161616]'
+                          }`}>
+                            U{id}
+                          </div>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="py-4">
+                      <div className="flex items-center gap-2">
+                        <div className={`w-24 h-1.5 rounded-full overflow-hidden transition-colors duration-500 ${isDarkMode ? 'bg-[#2f2f2f]' : 'bg-[#E5E7EB]'}`}>
+                          <div 
+                            className={`h-full ${isDarkMode ? 'bg-gradient-to-r from-blue-500 to-cyan-400' : 'bg-[#FF4E00]'}`} 
+                            style={{ width: `${Math.random() * 40 + 60}%` }}
+                          />
+                        </div>
+                        <span className={`text-xs transition-colors duration-500 ${isDarkMode ? 'text-white/60' : 'text-[#616161]'}`}>High</span>
+                      </div>
+                    </td>
+                    <td className="py-4 pr-4 text-right">
+                      <button className={`p-1.5 rounded-lg transition-colors opacity-0 group-hover:opacity-100 ${
+                        isDarkMode ? 'text-white/30 hover:text-white hover:bg-[#161616]' : 'text-[#616161]/50 hover:text-[#161616] hover:bg-[#E5E7EB]'
+                      }`}>
+                        <ChevronRight size={16} />
+                      </button>
+                    </td>
+                  </motion.tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+~~~
+
+Implementation Guidelines
+
+1. Analyze the component structure, styling, animation implementations
+2. Review the component's arguments and state
+3. Think through what is the best place to adopt this component/style into the design we are doing
+4. Then adopt the component/design to our current system
+
+Help me integrate this into my design

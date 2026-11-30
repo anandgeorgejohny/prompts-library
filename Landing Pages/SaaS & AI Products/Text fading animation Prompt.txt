@@ -1,0 +1,3 @@
+Responsive oversized heading with **fade text effect**,
+
+Features fluid typography that scales with viewport size.Create a text animation that **slides in with a clipping mask effect.**

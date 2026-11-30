@@ -1,0 +1,1 @@
+As the text scrolls over a dark image or a different colored section, use a 'mix-blend-mode: difference' effect so the text color automatically flips to stay legible.

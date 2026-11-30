@@ -1,0 +1,65 @@
+# Summary
+
+A professional dark-theme optical power series generator featuring a side-bar navigation, a multi-tabbed glassmorphic configuration panel, and a live-preview summary sidebar with advanced data visualization and status alerts.
+
+# Style
+
+Glassmorphism aesthetic with high contrast accents. Typography pairs 'Plus Jakarta Sans' (for UI) with 'JetBrains Mono' (for values). The color palette is rooted in deep navy-slate (#0f172a) with a vibrant cyan (#06b6d4) primary action color. Cards feature backdrop-filter: blur(12px) and subtle 1px white/5 borders to create depth.
+
+## Spec
+
+### Visual Theme
+- **Base Background**: Solid #0f172a.
+- **Card Styling**: 'Glassmorphism' effect using `background: rgba(30, 41, 59, 0.7)`, `backdrop-filter: blur(12px)`, and `border: 1px solid rgba(255, 255, 255, 0.08)`.
+- **Primary Accent**: Cyan-500 (#06b6d4) for active states, primary buttons, and focus rings.
+- **Secondary Accents**: Emerald (#10b981) for success/positive ranges, Purple (#a855f7) for configurations, and Amber (#f59e0b) for warnings.
+
+### Typography
+- **Primary Font**: 'Plus Jakarta Sans', weights: 400 (regular), 600 (semibold), 800 (extrabold).
+- **Mono Font**: 'JetBrains Mono' for all numeric inputs and power values to ensure alignment.
+- **Heading Sizes**: Hero 3XL (30px), Section Titles XS (12px) with 0.2em tracking for uppercase labels.
+
+### Animations & Micro-interactions
+- **Pulse Glow**: A continuous 2s ease-in-out animation on preview icons: `box-shadow: 0 0 0 10px rgba(6, 182, 212, 0)`.
+- **Hover States**: Nav links and buttons transition over 0.2s using `ease-in-out`. Primary buttons scale to 0.95 on click.
+- **Form Inputs**: Focus transitions border-color to #06b6d4 with a 2px spread shadow.
+
+# Layout & Structure
+
+A three-column fixed-height layout with a persistent navigation sidebar, a central flexible configuration area, and a fixed-width summary/action panel.
+
+## Navigation Sidebar
+
+Width: 64 (256px). Background: Glass-card with right border only. Top section: Brand logo with Cyan-500 rounded-xl icon box. Nav items: Vertical list of 48px height items with 12px rounded corners. Active item has cyan-500/10 background and cyan-400 text. Bottom: Profile card section with a toggleable logout button and user avatar in cyan-500/20.
+
+## Header
+
+Horizontal layout, 32px bottom margin. Left side: Title (3XL Extrabold) and subtitle (Muted Slate-400). Right side: Version/Algorithm badge in Slate-500 with a Cyan-400 info icon.
+
+## Configuration Main Card
+
+Large container with 2.5rem (40px) corner radius. Top: Horizontal tab bar (Basic, Advanced, Axis, ADD). Active tab has #06b6d4 bottom border. Content area: Scrollable (custom-scrollbar) with sectioned headers. Each section starts with an uppercase tracking-widest label and an icon. Uses a grid layout (1, 2, or 3 columns depending on field complexity).
+
+## Summary Sidebar
+
+Width: 96 (384px). Stacked components: 1. Preview Card (Glassmorphic, pulse-glow icon, large 6XL value for 'Total Items', 2-column stats for Time and File size). 2. Warning Card (Amber-500/5 background, 1px amber border, warning icon). 3. Action Stack (Primary 'Generate' button with white/20 icon box prefix, followed by a text-only cancel button).
+
+# Special Components
+
+## Interactive Power-Type Radio Cards
+
+Visual radio buttons that function as cards for lens type selection.
+
+Grid items with hidden radio inputs. Visible container: 16px padding, 24px border-radius, background #1e293b/30. Active state: background cyan-500/10, border cyan-500/50. Hover: background slate-700/50. Layout: Vertical stack of an iconify-icon and an uppercase 10px bold text label.
+
+## Monospace Unit Input
+
+Input field optimized for lens powers like -6.00 or +4.00.
+
+Background rgba(15, 23, 42, 0.6), height 48px, padding 12px. Font: JetBrains Mono. Features an absolute-positioned right-aligned label (e.g., 'PLUS' or 'MINUS') in 10px bold slate-500 for context.
+
+## The 'Generate' Mega Button
+
+High-intent primary action button with multi-line text and icon container.
+
+Background: Cyan-600. Shape: Rounded-full (2rem). Height: approx 80px. Left side: 40px square box (white/20 background) containing play icon. Right side: Vertical stack of 'Generate Series' (Bold) and 'Process data...' (10px light text). Shadow: Cyan-900/40 with 20px blur.

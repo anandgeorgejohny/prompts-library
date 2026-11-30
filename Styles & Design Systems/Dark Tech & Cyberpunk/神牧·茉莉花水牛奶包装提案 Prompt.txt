@@ -1,0 +1,204 @@
+Imported via CLI (codex)
+
+Here is a reference implementation:
+
+~~~html
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #e5e5e5;
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+    .font-serif-sc { font-family: 'Noto Serif SC', serif; }
+    .box-shadow-box { box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15), 0 4px 6px -2px rgba(0,0,0,0.05); }
+    .perspective-container { perspective: 1200px; }
+    .box-3d { transform: rotateY(-25deg) rotateX(2deg); transform-style: preserve-3d; }
+    /* CSS Filter to turn the blue logo into dark green #214C3C */
+    .logo-green-filter {
+      filter: brightness(0.3) sepia(1) hue-rotate(110deg) saturate(3) contrast(1.2);
+    }
+    .grain-overlay {
+      position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+      pointer-events: none; opacity: 0.03; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+  </style>
+<style>
+[data-sd-id="7"]{top:100px!important;left:440px!important}
+[data-sd-id="33"]{top:690px!important;bottom:auto!important;align-items:flex-start!important}
+[data-sd-id="48"]{padding:24px!important}[data-sd-id="48"] img{width:74px!important}
+[data-sd-id="49"]{margin-bottom:14px!important}[data-sd-id="53"] td,[data-sd-id="53"] th{padding:7px!important}
+[data-sd-id="89"]{padding:28px!important}[data-sd-id="91"]{font-size:15px!important}
+[data-sd-id="102"]{color:#214C3C!important}
+.logo-green-filter{filter:url(#logoTone)!important;background:#F6F2E8;padding:5px;border-radius:4px}
+[data-sd-id="4"]{left:80px!important;top:110px!important}[data-sd-id="5"]{font-size:64px!important}[data-sd-id="6"]{font-size:22px!important}
+</style></head>
+<body>
+  <div class="w-[1800px] h-[1350px] relative overflow-hidden bg-[#F6F2E8] text-[#214C3C]" data-sd-id="1">
+    <div class="grain-overlay" data-sd-id="2"></div>
+
+    <svg width="0" height="0" style="position:absolute"><defs><filter id="logoTone" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.129 0.965"/><feFuncG type="table" tableValues="0.298 0.949"/><feFuncB type="table" tableValues="0.235 0.910"/></feComponentTransfer></filter></defs></svg><!-- Background Split: Light beige floor -->
+    <div class="absolute bottom-0 w-full h-[500px] bg-[#E8E2D8] border-t border-[#D9D1C5]" data-sd-id="3"></div>
+
+    <!-- Top Title Section -->
+    <div class="absolute top-[80px] left-[100px] z-10" data-sd-id="4">
+      <h1 class="text-[72px] font-serif-sc leading-tight tracking-tight mb-2 font-semibold" data-sd-id="5">
+        一枝花，<br>切四盒
+      </h1>
+      <p class="text-[28px] tracking-[0.2em] font-light opacity-90" data-sd-id="6">神牧 · 茉莉花水牛奶</p>
+    </div>
+
+    <!-- Upper Section: 4 Boxes Array -->
+    <div class="absolute top-[180px] left-[400px] flex items-end" data-sd-id="7">
+      <!-- Box 1: #214C3C -->
+      <div class="w-[280px] h-[480px] bg-[#214C3C] relative overflow-hidden box-shadow-box flex flex-col items-center pt-8 border-r border-[#ffffff10]" data-sd-id="8">
+        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/940dc087-bff5-4677-8b47-e2448522f4ce/brand-assets/shenmu-logo/______logo______.png" class="w-[120px] logo-green-filter invert brightness-[5] mb-6" alt="Logo" data-sd-id="9">
+        <h2 class="text-white text-[34px] font-serif-sc tracking-widest text-center leading-[1.3]" data-sd-id="10">茉莉花<br>水牛奶</h2>
+        <div class="mt-auto mb-10 text-center text-white/80" data-sd-id="11">
+          <p class="text-[24px] font-light" data-sd-id="12">01 花苞</p>
+          <p class="text-[14px] tracking-tighter mt-1 opacity-70" data-sd-id="13">净含量：200mL</p>
+        </div>
+      </div>
+      <!-- Box 2: #628966 -->
+      <div class="w-[280px] h-[480px] bg-[#628966] relative overflow-hidden box-shadow-box flex flex-col items-center pt-8 border-r border-[#ffffff10]" data-sd-id="14">
+        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/940dc087-bff5-4677-8b47-e2448522f4ce/brand-assets/shenmu-logo/______logo______.png" class="w-[120px] logo-green-filter mb-6" style="filter: brightness(0.2) sepia(1) hue-rotate(80deg) saturate(2);" alt="Logo" data-sd-id="15">
+        <h2 class="text-white text-[34px] font-serif-sc tracking-widest text-center leading-[1.3]" data-sd-id="16">茉莉花<br>水牛奶</h2>
+        <div class="mt-auto mb-10 text-center text-white/80" data-sd-id="17">
+          <p class="text-[24px] font-light" data-sd-id="18">02 半开</p>
+          <p class="text-[14px] tracking-tighter mt-1 opacity-70" data-sd-id="19">净含量：200mL</p>
+        </div>
+      </div>
+      <!-- Box 3: #CCD9BB -->
+      <div class="w-[280px] h-[480px] bg-[#CCD9BB] relative overflow-hidden box-shadow-box flex flex-col items-center pt-8 border-r border-[#00000010]" data-sd-id="20">
+        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/940dc087-bff5-4677-8b47-e2448522f4ce/brand-assets/shenmu-logo/______logo______.png" class="w-[120px] logo-green-filter mb-6" alt="Logo" data-sd-id="21">
+        <h2 class="text-[#214C3C] text-[34px] font-serif-sc tracking-widest text-center leading-[1.3]" data-sd-id="22">茉莉花<br>水牛奶</h2>
+        <div class="mt-auto mb-10 text-center text-[#214C3C]/80" data-sd-id="23">
+          <p class="text-[24px] font-light" data-sd-id="24">03 盛开</p>
+          <p class="text-[14px] tracking-tighter mt-1 opacity-70" data-sd-id="25">净含量：200mL</p>
+        </div>
+      </div>
+      <!-- Box 4: #F6F2E8 -->
+      <div class="w-[280px] h-[480px] bg-[#F6F2E8] relative overflow-hidden box-shadow-box flex flex-col items-center pt-8" data-sd-id="26">
+        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/940dc087-bff5-4677-8b47-e2448522f4ce/brand-assets/shenmu-logo/______logo______.png" class="w-[120px] logo-green-filter mb-6" alt="Logo" data-sd-id="27">
+        <h2 class="text-[#214C3C] text-[34px] font-serif-sc tracking-widest text-center leading-[1.3]" data-sd-id="28">茉莉花<br>水牛奶</h2>
+        <div class="mt-auto mb-10 text-center text-[#214C3C]/80" data-sd-id="29">
+          <p class="text-[24px] font-light" data-sd-id="30">04 梢头</p>
+          <p class="text-[14px] tracking-tighter mt-1 opacity-70" data-sd-id="31">净含量：200mL</p>
+        </div>
+      </div>
+
+      <!-- SVG Continuous Branch spanning 4 boxes -->
+      <svg class="absolute top-0 left-0 w-[1120px] h-[480px] pointer-events-none z-20" viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg" data-sd-id="32"><defs><linearGradient id="petal" x2="0.6" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAE7CF"/></linearGradient></defs><path d="M0 392 C250 365 470 330 680 300 S980 255 1120 210" stroke="#758B43" stroke-width="9" fill="none"/><g transform="translate(185,365) rotate(-35)"><path d="M0 0Q-65-95-110-55Q-65 15 0 0" fill="#53764E"/><path d="M0 0L-95-52" stroke="#A2B37A" fill="none"/></g><g transform="translate(350,347) rotate(15)"><path d="M0 0Q-65-95-110-55Q-65 15 0 0" fill="#53764E"/><path d="M0 0L-95-52" stroke="#A2B37A" fill="none"/></g><g transform="translate(610,313) rotate(-25)"><path d="M0 0Q-65-95-110-55Q-65 15 0 0" fill="#53764E"/><path d="M0 0L-95-52" stroke="#A2B37A" fill="none"/></g><g transform="translate(830,281) rotate(25)"><path d="M0 0Q-65-95-110-55Q-65 15 0 0" fill="#53764E"/><path d="M0 0L-95-52" stroke="#A2B37A" fill="none"/></g><g transform="translate(1000,240) rotate(-25)"><path d="M0 0Q-65-95-110-55Q-65 15 0 0" fill="#53764E"/><path d="M0 0L-95-52" stroke="#A2B37A" fill="none"/></g><path d="M90 382L95 340 M155 372L165 323" stroke="#758B43" stroke-width="4"/><ellipse cx="95" cy="327" rx="14" ry="24" fill="url(#petal)"/><ellipse cx="165" cy="310" rx="15" ry="25" fill="url(#petal)"/><g transform="translate(420 330) scale(.55)"><g transform="rotate(-45)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(0)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(45)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g></g><g transform="translate(710 305) scale(.88)"><g><g transform="rotate(0)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(72)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(144)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(216)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(288)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><circle r="10" fill="#D5B861"/></g></g><g transform="translate(1000 250) rotate(25) scale(.52 .4)"><g><g transform="rotate(0)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(72)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(144)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(216)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><g transform="rotate(288)"><path d="M0,0 C-48,-24 -46,-88 0,-102 C46,-88 48,-24 0,0Z" fill="url(#petal)" stroke="#D9DAC4" stroke-width="0.7"/></g><circle r="10" fill="#D5B861"/></g></g><ellipse cx="1030" cy="330" rx="10" ry="24" transform="rotate(-40 1030 330)" fill="url(#petal)"/><ellipse cx="980" cy="369" rx="9" ry="23" transform="rotate(40 980 369)" fill="url(#petal)"/></svg>
+    </div>
+
+    <!-- Lower Section: Detailed Views -->
+    <div class="absolute bottom-[100px] left-[100px] w-[1600px] flex justify-between items-start" data-sd-id="33">
+      
+      <!-- Left: 3D Single Box -->
+      <div class="perspective-container w-[350px] h-[550px] flex items-center justify-center" data-sd-id="34">
+        <div class="box-3d relative w-[240px] h-[400px] box-shadow-box" data-sd-id="35">
+          <!-- Front Face -->
+          <div class="absolute inset-0 bg-[#CCD9BB] border border-[#00000008] flex flex-col items-center pt-6 z-10" data-sd-id="36">
+             <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/940dc087-bff5-4677-8b47-e2448522f4ce/brand-assets/shenmu-logo/______logo______.png" class="w-[80px] logo-green-filter mb-4" alt="Logo" data-sd-id="37">
+             <h3 class="text-[#214C3C] text-[24px] font-serif-sc tracking-widest text-center" data-sd-id="38">茉莉花<br>水牛奶</h3>
+             <div class="mt-8 scale-75" data-sd-id="39">
+                <svg width="100" height="100" viewBox="0 0 100 100" data-sd-id="40">
+                  <path d="M50 20 C 40 40, 40 60, 50 80 C 60 60, 60 40, 50 20" fill="white"></path>
+                  <path d="M20 50 C 40 40, 60 40, 80 50 C 60 60, 40 60, 20 50" fill="white"></path>
+                  <circle cx="50" cy="50" r="4" fill="#F4C430"></circle>
+                </svg>
+             </div>
+             <p class="mt-auto mb-4 text-[#214C3C] text-[18px]" data-sd-id="41">03 盛开</p>
+          </div>
+          <!-- Side Face (Nutrition) -->
+          <div class="absolute top-0 left-full h-full w-[100px] bg-[#F6F2E8] border border-[#00000010] origin-left rotate-y-90 z-0 p-2 overflow-hidden" style="transform: rotateY(90deg);" data-sd-id="42">
+             <div class="text-[8px] scale-[0.6] origin-top-left leading-tight text-[#214C3C]" data-sd-id="43">
+                <p class="font-bold mb-1" data-sd-id="44">营养成分表</p>
+                <p data-sd-id="45">能量 466kJ</p>
+                <p data-sd-id="46">蛋白质 6.0g</p>
+                <p data-sd-id="47">脂肪 6.4g</p>
+             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle: Nutrition Table -->
+      <div class="w-[400px] bg-[#F6F2E8] p-8 border border-[#214C3C20] box-shadow-box" data-sd-id="48">
+        <div class="flex flex-col items-center mb-6" data-sd-id="49">
+          <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/940dc087-bff5-4677-8b47-e2448522f4ce/brand-assets/shenmu-logo/______logo______.png" class="w-[100px] logo-green-filter" alt="Logo" data-sd-id="50">
+          <p class="bg-[#214C3C] text-[#F6F2E8] px-4 py-1 text-[16px] mt-4 rounded-full" data-sd-id="51">侧面 A · 营养成分</p>
+        </div>
+        <h4 class="text-center text-[22px] font-bold mb-4" data-sd-id="52">营养成分表</h4>
+        <table class="w-full border-collapse border border-[#214C3C]" data-sd-id="53">
+          <thead data-sd-id="54">
+            <tr class="bg-[#214C3C] text-white" data-sd-id="55">
+              <th class="border border-[#214C3C] p-2 text-left" data-sd-id="56">项目</th>
+              <th class="border border-[#214C3C] p-2" data-sd-id="57">每份</th>
+              <th class="border border-[#214C3C] p-2" data-sd-id="58">NRV%</th>
+            </tr>
+          </thead>
+          <tbody class="text-[15px]" data-sd-id="59">
+            <tr data-sd-id="60"><td class="border border-[#214C3C] p-2" data-sd-id="61">能量</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="62">466kJ</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="63">6%</td></tr>
+            <tr data-sd-id="64"><td class="border border-[#214C3C] p-2" data-sd-id="65">蛋白质</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="66">6.0g</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="67">10%</td></tr>
+            <tr data-sd-id="68"><td class="border border-[#214C3C] p-2 font-medium" data-sd-id="69">脂肪</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="70">6.4g</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="71">11%</td></tr>
+            <tr data-sd-id="72"><td class="border border-[#214C3C] p-2 pl-4" data-sd-id="73">-饱和脂肪</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="74">4.0g</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="75">20%</td></tr>
+            <tr data-sd-id="76"><td class="border border-[#214C3C] p-2" data-sd-id="77">碳水化合物</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="78">10.0g</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="79">3%</td></tr>
+            <tr data-sd-id="80"><td class="border border-[#214C3C] p-2 pl-4" data-sd-id="81">-糖</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="82">5.6g</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="83"></td></tr>
+            <tr data-sd-id="84"><td class="border border-[#214C3C] p-2" data-sd-id="85">钠</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="86">86mg</td><td class="border border-[#214C3C] p-2 text-center" data-sd-id="87">4%</td></tr>
+          </tbody>
+        </table>
+        <p class="text-[12px] mt-4 opacity-80 leading-relaxed text-center" data-sd-id="88">儿童青少年应避免过量摄入盐油糖。<br>每份为200mL</p>
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="w-[600px] bg-[#F6F2E8] p-8 border border-[#214C3C20] box-shadow-box" data-sd-id="89">
+        <p class="bg-[#214C3C] text-[#F6F2E8] px-4 py-1 text-[16px] inline-block rounded-full mb-6" data-sd-id="90">侧面 B · 产品信息</p>
+        <div class="grid grid-cols-2 gap-x-8 gap-y-2 text-[13px] leading-relaxed" data-sd-id="91">
+          <p data-sd-id="92"><span class="font-bold" data-sd-id="93">产品名称：</span>茉莉花水牛奶</p>
+          <p data-sd-id="94"><span class="font-bold" data-sd-id="95">产品类型：</span>调制乳</p>
+          <p class="col-span-2" data-sd-id="96"><span class="font-bold" data-sd-id="97">配料：</span>生牛乳、生水牛乳（5%）、水、茉莉花提取液（添加量0.5%）、单，双甘油脂肪酸酯、木糖醇、赤藓糖醇、三氯蔗糖。</p>
+          <p class="col-span-2">食品生产许可证编号：SC10545018101080</p><p>饮用方法：直接饮用</p><p data-sd-id="98"><span class="font-bold" data-sd-id="99">产品标准号：</span>GB 25191</p>
+          <p data-sd-id="100"><span class="font-bold" data-sd-id="101">保质期：</span>6个月</p>
+          <p class="col-span-2 text-[#214C3C] font-medium" data-sd-id="102"><span class="font-bold text-[#214C3C]" data-sd-id="103">致敏原信息：</span>本品含有乳及乳制品（包括乳糖）。</p>
+          <p class="col-span-2" data-sd-id="104"><span class="font-bold" data-sd-id="105">生产商：</span>广西水牛宝乳业集团有限公司</p>
+          <p class="col-span-2" data-sd-id="106"><span class="font-bold" data-sd-id="107">地址：</span>南宁市东部产业新城六景工业园区景泰路19号</p>
+          <p class="col-span-2" data-sd-id="108"><span class="font-bold" data-sd-id="109">贮存条件：</span>请置于阴凉干燥处，避免阳光直晒，打开包装后2℃-4℃冷藏，24小时饮用完毕为佳。</p>
+        </div>
+        <div class="mt-8 flex justify-between items-end border-t border-[#214C3C10] pt-6" data-sd-id="110">
+          <div class="flex flex-col" data-sd-id="111">
+            <div class="flex items-center space-x-2 text-[16px] font-bold mb-2" data-sd-id="112">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" data-sd-id="113"><path d="M9,20H4A1,1 0 0,1 3,19V5A1,1 0 0,1 4,4H9V20M15,20H20A1,1 0 0,0 21,19V5A1,1 0 0,0 20,4H15V20M11,2H13V22H11V2Z"></path></svg>
+              <span data-sd-id="114">请保持环境干净！</span>
+            </div>
+            <p class="text-[11px] opacity-60" data-sd-id="115">产地：广西南宁市 | 服务热线：19317283533</p>
+          </div>
+          <div class="flex flex-col items-end" data-sd-id="116">
+            <div class="bg-white px-2 py-1 border border-black" data-sd-id="117">
+               <div class="flex space-x-[1px] h-10" data-sd-id="118">
+                  <div class="w-1 bg-black" data-sd-id="119"></div><div class="w-2 bg-black" data-sd-id="120"></div><div class="w-1 bg-black" data-sd-id="121"></div><div class="w-1 bg-black" data-sd-id="122"></div><div class="w-3 bg-black" data-sd-id="123"></div><div class="w-1 bg-black" data-sd-id="124"></div><div class="w-2 bg-black" data-sd-id="125"></div><div class="w-1 bg-black" data-sd-id="126"></div><div class="w-1 bg-black" data-sd-id="127"></div><div class="w-2 bg-black" data-sd-id="128"></div>
+               </div>
+            </div>
+            <p class="text-[14px] mt-1 tracking-[0.2em] font-mono" data-sd-id="129">6977475331479</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal/Credit -->
+    <div class="absolute bottom-[30px] w-full text-center" data-sd-id="130">
+      <div class="flex items-center justify-center space-x-4 opacity-40 text-[14px] tracking-widest" data-sd-id="131">
+        <div class="h-[1px] w-24 bg-[#214C3C]" data-sd-id="132"></div>
+        <span data-sd-id="133">同一配方 · 四款花期画面｜包装概念效果图</span>
+        <div class="h-[1px] w-24 bg-[#214C3C]" data-sd-id="134"></div>
+      </div>
+    </div>
+  </div>
+
+</body></html>
+~~~

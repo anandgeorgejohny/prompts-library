@@ -1,0 +1,14 @@
+ROUNDED EDGE SYSTEM
+
+Primary radius: 16px–20px  
+Secondary radius: 10px–12px  
+Large panels: 20px–24px  
+
+Apply to ALL:
+- Cards
+- Images
+- Sections
+- Panels
+- Accordions
+
+No sharp corners

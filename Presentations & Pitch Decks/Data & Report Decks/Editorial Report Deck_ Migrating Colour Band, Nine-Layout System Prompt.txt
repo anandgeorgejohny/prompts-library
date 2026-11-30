@@ -1,0 +1,47 @@
+# Summary
+
+An editorial report deck in two flat inks, where a single colour band relocates to a different edge of the frame on every slide and the ink inverts with it. Cover and closer are bookended by a condensed poster word cut clean off by the frame edge. Nine named layouts so a deck of any length has somewhere to put every slide.
+
+# Style
+
+Printed civic survey: a harbour authority annual return or a small-press field journal, set in two inks.
+
+## Spec
+
+Exactly three values, all used as INK, never as a decorative tint: putty #E5DCC8, deep pine #27412F, and one mid-sage #8b9484 for recessive ghost layers only. No white, no black, no fourth colour. Every colour field is FLAT: no gradient, no radial wash, no film grain, no box-shadow, no glow. Emphasis comes from scale and from inverting the ink across a field boundary, never from an accent spike on a neutral ground. Two typefaces with strictly separate jobs: Bebas Neue (condensed) for all display and all figures, Instrument Sans for every piece of functional text (labels, body, captions). Constant furniture on all slides: an 18px uppercase label at 0.2em tracking in each of the four corners, hairline rules at 1px and 30% opacity, and a page counter bottom-right. Left margin 86px and right margin 86px on every slide with no exceptions.
+
+# Layout & Structure
+
+One flat pine band per slide, relocated each time. Nine layouts; a deck uses cover, closer, and whichever middles the content needs.
+
+# Special Components
+
+## Migrating colour band (the deck's signature)
+
+The deck's signature.
+
+The deck's signature. One flat pine rectangle that moves to a different edge on every slide (top 60%, left column, thin top rule, right half, bottom strip, absent, full bleed) with the ink inverting wherever it lands. FAILURE MODE: if the band stays in one place the deck reads as a template. If it moves without the ink inverting, the corner labels vanish into it. Any label sitting on pine must be putty.
+
+## Frame-cut poster word (cover/closer bookends)
+
+Cover and closer only, as bookends: one condensed word pushed past the frame edge so it is physically cut, downward on the cover and upward on the closer.
+
+Cover and closer only, as bookends: one condensed word pushed past the frame edge so it is physically cut, downward on the cover and upward on the closer. FAILURE MODE: sizing it from a fixed number instead of from its character count will overflow BOTH side edges. A near-miss crop, a word cut by only a thin sliver, reads as an accident rather than a decision. Commit or do not crop.
+
+## Sage ghost layer (recessive depth cue)
+
+The mid-sage is reserved for recessive layers only: list ordinals, an oversized date stamp, a second headline line.
+
+The mid-sage is reserved for recessive layers only: list ordinals, an oversized date stamp, a second headline line. FAILURE MODE: using it for a foreground element makes it read as a third brand colour rather than as a depth cue.
+
+## Hairline rules (the only ornament)
+
+The only ornament.
+
+The only ornament. 1px at 30% opacity, always terminating on a real edge, either the text block or the page margin. FAILURE MODE: a rule of arbitrary length ending in open space is the most visible sloppiness in a deck this bare. Pick two lengths and reuse them.
+
+## Two-ink inline SVG illustration
+
+Any imagery is pure inline SVG in the two inks, never a stock photo and never a linked URL.
+
+Any imagery is pure inline SVG in the two inks, never a stock photo and never a linked URL. FAILURE MODE: this is the one element that can do a mood job rather than an organising job, which is what gets a deck rejected. Keep it to one slide, build it on a system (one tone step, one repeated form), and make sure it survives being deleted.

@@ -1,0 +1,62 @@
+# Summary
+
+Create a high-fidelity 'Cybersecurity Dashboard' style interface featuring an obsidian-dark background (#0a0e14), vibrant cyan/teal glowing accents, and an interactive network simulation canvas. The layout is structured with a header containing high-level status capsules, a main central canvas for node visualization, a right-hand sidebar for live logs, and a footer populated with pill-shaped control buttons. Typography should be modern and geometric, using uppercase tracking for labels and bold sans-serifs for headings.
+
+# Style
+
+Futuristic dark-mode style utilizing high-contrast neon accents against obsidian surfaces. Typography uses 'General Sans' with specific roles for all-caps tracking on labels. Animation is central, featuring 'marching ants' line flows and subtle pulse effects for active nodes.
+
+## Spec
+
+### Visual Theme
+- **Base Background**: `#0a0e14` (Deep Obsidian)
+- **Panel Backgrounds**: `#141b24` with 1px border of `rgba(255, 255, 255, 0.05)`
+- **Accent Colors**: 
+  - Cyan: `#06b6d4` (Primary action, active nodes)
+  - Teal: `#14b8a6` (Success states, status indicators)
+  - Red: Node error/warning indicators
+- **Typography**: 
+  - Font: 'General Sans' (sans-serif)
+  - Headings: Bold, tracking-tight, with text-shadow `0 0 10px rgba(6, 182, 212, 0.5)`
+  - Labels: Font-size 10px-12px, Uppercase, Tracking `0.2em`, Font-weight 700
+  - Body: Font-size 14px, Line-height 1.6, color: `#94a3b8` (Muted Slate)
+- **Effects**: 
+  - Glassmorphism: `backdrop-blur: 12px` with semi-transparent background `rgba(20, 27, 36, 0.7)`
+  - Shadows: Soft glows `0 0 20px rgba(0, 0, 0, 0.5)` and inner glows for depth
+- **Animations**: 
+  - Line Flow: `stroke-dasharray: 10 10` with keyframe animation `to { stroke-dashoffset: -20 }` over 1.5s
+  - Pulse: Scale and shadow expansion using `cubic-bezier(0.4, 0, 0.2, 1)`
+
+# Layout & Structure
+
+A structured app-like layout with a fixed header, a flexible three-column main body (Sidebar-Canvas-Sidebar), and a bottom-aligned control bar.
+
+## Header
+
+Design a header with two main zones. Left side: A large 4xl title with glow effect and a subtext description in slate-400. Right side: A status capsule built with `#141b24`, featuring a teal pulse indicator (10px circle) and two vertical data points (Network Status, Last Response) separated by a 1px vertical divider.
+
+## Network Canvas
+
+Central workspace area with background `#0c1219` and 40px rounded corners. Include a subtle inner border `rgba(6, 182, 212, 0.15)`. Nodes are 112px circles (`#1a2430`) with cyan borders and iconify icons. Connections are SVG lines with marching-ant animations. At the bottom-center of the canvas, place an instructional overlay box using glassmorphism (blur-md) and cyan highlights for keywords.
+
+## Sidebar (Live Log)
+
+A 320px wide right sidebar. Top section: A 'Live Traffic Log' container with a custom scrollbar and timestamped events. Bottom section: A high-contrast CTA card using a gradient from `#0891b2` (cyan-600) to `#0f766e` (teal-700), containing an icon and a 'System Insight' tip.
+
+## Control Footer
+
+Horizontal layout of interactive buttons. Far left: A mode-switch group (Pill-shaped, containing multiple buttons). Center: Action buttons like 'Run Discovery' (Teal-600 with scale-on-hover) and secondary 'Reset Matrix' buttons (White/5 background with red-hover state). All buttons must be 3xl rounded (30px+) and use uppercase bold tracking.
+
+# Special Components
+
+## Network Node
+
+A circular interactive node representing a device in the network.
+
+Build a node component: 112px x 112px circle with background `#1a2430`, 2px stroke of `rgba(6, 182, 212, 0.3)`. Center an iconify icon. On hover, apply `transform: scale(1.08)` and increase stroke to primary Cyan with a `drop-shadow(0 0 15px rgba(6, 182, 212, 0.4))`. Below the circle, place a pill label with device name and a monospace IP address.
+
+## Animated Packet
+
+A visual representation of data moving along network paths.
+
+Create a 7px radius SVG circle that follows a defined path. Apply a cyan fill `#06b6d4` and a Gaussian blur filter (stdDeviation 2.5) to create a 'photon' glow. Set animation to `flow 2.5s linear infinite` using `offset-path` syntax.

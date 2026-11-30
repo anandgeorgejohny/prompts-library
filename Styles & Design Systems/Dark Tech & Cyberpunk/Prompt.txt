@@ -1,0 +1,1 @@
+Give me the spec of a part or the whole of the page the i'll describe as a spec. It should be a prompt I can use to enter into another LLM model that will generate the code for me based on this.

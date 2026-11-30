@@ -1,0 +1,1 @@
+As the user scrolls, gradually change the font-weight of the text from Light (300) to Extra Bold (800) based on their scroll progress through the section.

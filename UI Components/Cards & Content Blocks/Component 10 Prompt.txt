@@ -1,0 +1,196 @@
+You are given a task to integrate an existing React component in the codebase
+
+~~~/README.md
+# Cart Checkout Panel
+
+A responsive cart summary and checkout panel featuring a shipping calculator form with inputs, and a detailed order subtotal table. It includes interactive states for forms and buttons, maintaining a clean e-commerce aesthetic.
+
+## Dependencies
+- `react`: ^18.2.0
+- `lucide-react`: ^0.292.0
+
+## Props
+This component does not currently accept any props.
+
+## Example Usage
+```tsx
+import { CartCheckoutPanel } from '@/sd-components/cart-checkout-panel';
+
+export default function Page() {
+  return (
+    <div className="w-full">
+      <CartCheckoutPanel />
+    </div>
+  );
+}
+```
+~~~
+
+~~~/src/App.tsx
+import React from 'react';
+import CartCheckoutPanel from './CartCheckoutPanel';
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="w-full">
+        <CartCheckoutPanel />
+      </div>
+    </div>
+  );
+}
+~~~
+
+~~~/src/CartCheckoutPanel.tsx
+import React from 'react';
+import { ChevronDown } from 'lucide-react';
+
+export default function CartCheckoutPanel() {
+  return (
+    <div className="font-sans text-[#6f6f6f] bg-white py-12 md:py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Top Header Section */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
+          <div className="text-base text-[#232323]">
+            Your cart is empty
+          </div>
+          <a
+            href="#"
+            className="inline-flex items-center justify-center bg-[#ff5e14] text-white font-semibold text-[13px] px-[30px] py-3 rounded-[3px] transition-colors hover:bg-[#e05312] focus:outline-none focus:ring-2 focus:ring-[#ff5e14] focus:ring-offset-2"
+          >
+            Shop Now
+          </a>
+        </div>
+
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Left Column: Calculate Shipping Form */}
+          <div>
+            <h5 className="text-[#232323] font-semibold text-lg mb-6">
+              Calculate Shipping
+            </h5>
+            <form 
+              className="space-y-6" 
+              onSubmit={(e) => e.preventDefault()}
+            >
+              {/* Select Input */}
+              <div className="relative">
+                <select
+                  aria-label="Credit Card Type"
+                  className="w-full h-11 bg-white border border-[#e1e1e1] rounded-[3px] pl-4 pr-10 py-2 text-[13px] text-[#212529] appearance-none transition-all outline-none focus:border-[#86b7fe] focus:ring-[4px] focus:ring-[#0d6efd]/25 hover:border-gray-300 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Credit Card Type
+                  </option>
+                  <option value="visa">Visa</option>
+                  <option value="mastercard">Mastercard</option>
+                  <option value="amex">American Express</option>
+                </select>
+                <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">
+                  <ChevronDown className="w-4 h-4" />
+                </div>
+              </div>
+
+              {/* Credit Card Inputs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <input
+                  placeholder="Credit Card Number"
+                  type="text"
+                  className="w-full h-11 bg-white border border-[#e1e1e1] rounded-[3px] px-4 py-2 text-[13px] text-[#212529] transition-all outline-none placeholder:text-gray-400 focus:border-[#86b7fe] focus:ring-[4px] focus:ring-[#0d6efd]/25 hover:border-gray-300"
+                />
+                <input
+                  placeholder="Card Verification Number"
+                  type="text"
+                  className="w-full h-11 bg-white border border-[#e1e1e1] rounded-[3px] px-4 py-2 text-[13px] text-[#212529] transition-all outline-none placeholder:text-gray-400 focus:border-[#86b7fe] focus:ring-[4px] focus:ring-[#0d6efd]/25 hover:border-gray-300"
+                />
+              </div>
+
+              {/* Coupon Input */}
+              <div>
+                <input
+                  placeholder="Coupon Code"
+                  type="text"
+                  className="w-full h-11 bg-white border border-[#e1e1e1] rounded-[3px] px-4 py-2 text-[13px] text-[#212529] transition-all outline-none placeholder:text-gray-400 focus:border-[#86b7fe] focus:ring-[4px] focus:ring-[#0d6efd]/25 hover:border-gray-300"
+                />
+              </div>
+
+              {/* Submit Button */}
+              <div>
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center bg-[#ff5e14] text-white font-semibold text-[13px] px-[30px] py-3 rounded-[3px] transition-colors hover:bg-[#e05312] focus:outline-none focus:ring-2 focus:ring-[#ff5e14] focus:ring-offset-2"
+                >
+                  Apply Coupon
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {/* Right Column: Cart Subtotal */}
+          <div>
+            <h5 className="text-[#232323] font-semibold text-lg mb-6">
+              Cart Subtotal
+            </h5>
+            
+            <table className="w-full text-left border-collapse mb-8 border border-[#dee2e6] rounded-[3px] bg-white">
+              <tbody>
+                <tr className="border-b border-[#dee2e6]">
+                  <td className="p-3.5 border-r border-[#dee2e6] font-semibold text-[#232323] w-1/2 align-middle">
+                    Order Subtotal
+                  </td>
+                  <td className="p-3.5 font-semibold text-[#6f6f6f] align-middle">
+                    $0.00
+                  </td>
+                </tr>
+                <tr className="border-b border-[#dee2e6]">
+                  <td className="p-3.5 border-r border-[#dee2e6] font-semibold text-[#232323] align-middle">
+                    Shipping
+                  </td>
+                  <td className="p-3.5 font-semibold text-[#6f6f6f] align-middle">
+                    Free Shipping
+                  </td>
+                </tr>
+                <tr className="border-b border-[#dee2e6]">
+                  <td className="p-3.5 border-r border-[#dee2e6] font-semibold text-[#232323] align-middle">
+                    Coupon
+                  </td>
+                  <td className="p-3.5 font-semibold text-[#6f6f6f] align-middle">
+                    $28.00
+                  </td>
+                </tr>
+                <tr className="border-b-2 border-b-[#6f6f6f]">
+                  <td className="p-3.5 border-r border-[#dee2e6] font-semibold text-[#232323] align-middle">
+                    Total
+                  </td>
+                  <td className="p-3.5 font-bold text-[#232323] align-middle">
+                    $0.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div>
+              <button
+                type="button"
+                className="inline-flex items-center justify-center bg-[#ff5e14] text-white font-semibold text-[13px] px-[30px] py-3 rounded-[3px] transition-colors hover:bg-[#e05312] focus:outline-none focus:ring-2 focus:ring-[#ff5e14] focus:ring-offset-2"
+              >
+                Proceed to Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+~~~
+
+Implementation Guidelines
+
+1. Analyze the component structure, styling, animation implementations
+2. Review the component's arguments and state
+3. Think through what is the best place to adopt this component/style into the design we are doing
+4. Then adopt the component/design to our current system
+
+Help me integrate this into my design

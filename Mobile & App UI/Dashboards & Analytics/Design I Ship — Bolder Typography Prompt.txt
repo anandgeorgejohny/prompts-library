@@ -1,0 +1,64 @@
+# Summary
+
+An industrial, engineering-focused design system characterized by heavy-weight typography (800-900), a rigid 72px background grid, and a fixed-position scroll progress ruler. The theme uses a deep dark palette with electric blue highlights and meticulous mono-spaced labeling for a high-tech, architectural feel.
+
+# Style
+
+The style essence is 'Technical Brutalism'. It pairs the massive visual weight of Archivo (800-900) for headlines with the functional precision of Geist Mono for metadata. Colors are strictly controlled: a deep charcoal background (#101014), off-white primary text (#F2F1EE), and a signature 'Ship Blue' (#6B9EFF) for interactive elements and accents. Borders are thin (1px) and use low-opacity white (#F2F1EE at 16%) to create a blueprint-like appearance.
+
+## Spec
+
+### Typography System
+- **Display Headlines (Archivo):** Use font-weight: 900 for Hero H1s (text-9xl, tracking: -0.075em) and 800 for Section H2s. Line-height should be tight (0.9 to 0.94).
+- **Body Copy (Inter):** Increase presence with font-weight: 500 or 600. Use text-lg for lead paragraphs and text-base for cards.
+- **Technical Labels (Geist Mono):** Use font-weight: 600-700, font-size: 11px, and uppercase with wide tracking (0.16em to 0.2em) for all tags, section numbers, and small UI labels.
+
+### Color Palette
+- **Background:** #101014 (Deep Onyx)
+- **Primary Text:** #F2F1EE (Warm Off-white)
+- **Accent/Blue:** #6B9EFF (System Blue)
+- **Muted Text:** #85858D
+- **Borders/Lines:** rgba(242, 241, 238, 0.16)
+
+### Visual Elements
+- **Background Grid:** 72px x 72px linear-gradient grid with 1px lines at 4.5% opacity.
+- **Borders:** 1px solid white/15 for containers and grid dividers.
+- **Animations:** Transitions for color and border-color should be 0.2s to 0.3s ease. Scroll-triggered transitions for section labels in the sidebar should include a subtle Y-axis slide (6px).
+
+# Layout & Structure
+
+The layout follows a modular bento-grid approach with a right-aligned fixed sidebar (The Ruler) and a fixed top navigation. Content is bounded by a 60px right margin to accommodate the sidebar.
+
+## Top Navigation
+
+Fixed header (height: 74px) with #101014 background and 1px bottom border. Left side: Branding (Logo with #6B9EFF slash). Center: Nav items in Geist Mono, 11px, uppercase, 0.16em tracking. Hover state: text color changes from #929298 to #F2F1EE. Right side: High-contrast button (background: #F2F1EE, text: #101014, font-weight: 700).
+
+## Hero Section
+
+Full-screen (min-h-screen) centered layout on a 72px background grid. Features absolute-positioned mono labels in the corners for section numbering (01 / [Name]). Large H1 (900 weight) with blue accent words. Primary CTA: Bold blue button with arrow-down-right icon. Secondary CTAs: Outlined buttons with 35% opacity white borders.
+
+## Grid Sections (Bento)
+
+Standardized grid with 1px borders dividing cells. Card components have padding of 2rem (32px). Hover state: card border turns #6B9EFF, background gets a 4% blue tint, and the card translates -3px on the Y-axis. Every card starts with a mono-spaced badge/index number.
+
+## The Ruler (Sidebar)
+
+Fixed 60px wide sidebar on the right edge. Features vertical 'ticks' (small 14px, major 28px) at 5% intervals. Includes a vertical blue progress bar (#6B9EFF) with a 10px outer glow that fills based on scroll position. Section labels appear at 42% and 58% viewport height, rotating or fading as the user scrolls.
+
+## Mega Footer
+
+Divided into a 4-column grid by 1px borders. Top-level content uses massive display typography for branding. Links are Geist Mono, 11px, uppercase. Bottom bar features copyright and contact info spread across the width with 1px top border.
+
+# Special Components
+
+## Interactive Ruler Tick
+
+A measurement-style sidebar component that tracks scroll progress.
+
+A container with width 60px and a 1px left border. Ticks are generated every 5% of height. Major ticks (every 10%) are 28px wide; minor ticks are 14px. A 2px wide vertical 'fill' element in #6B9EFF moves from top to bottom based on scroll percentage. Numbers (Geist Mono, 10px) are placed to the left of the major ticks.
+
+## Mono Badge
+
+Industrial style numbering for list items or card headers.
+
+Background color #6B9EFF with text #101014. Font: Geist Mono, 12px, weight 700. Padding: 0.5rem (8px) horizontally, 0.75rem (12px) vertically. No border-radius (sharp corners).

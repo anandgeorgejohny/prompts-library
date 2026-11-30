@@ -1,0 +1,67 @@
+# Summary
+
+A high-fidelity data migration and management dashboard featuring a dark-themed UI, technical monospaced data displays, and a multi-step configuration wizard. The interface prioritizes density and status visibility through glowing indicators and glass-like surfaces.
+
+# Style
+
+The style is 'Industrial Cyberpunk' meets 'Modern Enterprise'. It uses a primary dark background (#0f172a) with panel surfaces (#1e293b). Typography combines Satoshi (400-700 weights) for UI text and JetBrains Mono for data strings. Accent colors are highly saturated: Blue (#3b82f6), Emerald (#10b981), Amber (#f59e0b), and Rose (#f43f5e). Interactions include subtle 3D transforms (translate-y on hover), scale-down on click, and persistent glowing animations for active processes.
+
+## Spec
+
+Create a design system with a background color of #0f172a. UI Panels should use #1e293b or 50% opacity slate-900 with a 1px border of #334155. 
+
+### Typography
+- **Primary Font**: 'Satoshi' (Sans-serif) for headers and labels.
+- **Technical Font**: 'JetBrains Mono' (Monospace) for IDs, timestamps, and file paths. 
+- **Weights**: 700 (Bold), 600 (Semibold), 400 (Regular).
+
+### Color Palette
+- **Background**: #0f172a
+- **Surface**: #1e293b
+- **Border**: #334155 / #475569
+- **Primary Blue**: #3b82f6 (Main actions, processing)
+- **Success Green**: #10b981 (Completed, online)
+- **Warning Yellow**: #f59e0b (Validation, idle)
+- **Error Red**: #f43f5e (Alerts, stop)
+
+### Global Effects
+- **Corner Radius**: 24px for cards, 12px for buttons/inputs.
+- **Glassmorphism**: 12px backdrop blur for headers and modals.
+- **Glow Effect**: Apply `box-shadow: 0 0 15px rgba(59, 130, 246, 0.5)` to active progress bars and status indicators.
+- **Animations**: 
+  - `status-pulse`: 2s infinite ease-in-out (opacity 1 to 0.5, scale 1 to 0.9).
+  - `progress-glow`: 3s infinite (alternating shadow intensity).
+
+# Layout & Structure
+
+Full-width dashboard layout with a sticky blurred header, high-level KPI section, action/filter bar, and a dense data table.
+
+## Sticky Header
+
+Height: 80px. Background: #0f172a at 90% opacity with backdrop-blur. 1px bottom border (#1e293b). Left: Logo and sub-title. Center: Navigation links with 40px spacing. Right: Notification bell with red dot and a user profile section showing an avatar and name/role stack.
+
+## KPI Section
+
+Grid layout (3 columns). Each card: Background #1e293b (50% opacity), 24px padding, 24px border-radius. Features: Top icon in a tinted square, secondary status pill (e.g., '+2 NEW'), large 4xl bold value, and a 6px height progress bar at the bottom with process-specific glow (Blue, Green, or Amber).
+
+## Search & Filter Bar
+
+Horizontal container. Elements: Left-aligned search input with internal icon, technical name input, and status dropdown. Right-aligned 'Search' button and a high-contrast 'Primary Action' button (Black background/White text or vice-versa). All inputs: 12px border-radius, background #020617, border #334155.
+
+## Data Management Table
+
+Container: 1px border (#334155), 24px border-radius, overflow hidden. Header: Darker background (#020617), all caps text, 11px font size, tracking 0.1em. Rows: Hover state changes background to #1e293b/30. Columns include: Multi-element Title (Icon + Bold Text), Monospaced ID, Status Pill with pulsing dot, and a 'Management Actions' column containing 4 distinct icon-only buttons for Edit, Play, Pause, and Delete.
+
+# Special Components
+
+## Three-Step Wizard Modal
+
+A split-view configuration modal with progress tracking.
+
+Width: 896px. Left Side (Content): Padded scrollable area with title and form fields. Buttons at the bottom (Prev, Cancel, Next/Submit). Right Side (Indicator): 256px width, background #0f172a. Features a vertical timeline. Steps are circles connected by 2px vertical lines. Active step: Blue border and glow. Completed step: Green background with checkmark icon.
+
+## Glow-Pulse Status Indicator
+
+Real-time status dot for live processes.
+
+A 8px circular dot. CSS: `animation: status-pulse 2s infinite`. Blue version uses `background: #3b82f6; box-shadow: 0 0 8px rgba(59, 130, 246, 0.6)`. Green version uses `background: #10b981; shadow: emerald-400`. Must be paired with uppercase 11px bold text.

@@ -1,0 +1,69 @@
+# Summary
+
+A futuristic, professional AI studio OS design with deep dark backgrounds, vibrant accent glows, and massive editorial typography. The interface feels premium and 'cinematic' through the use of noise textures, glassmorphism, and subtle 3D transforms.
+
+# Style
+
+Cinematic dark theme with a layered background strategy (noise, grid, and mesh). Typography pairs the high-impact 'Cabinet Grotesk' for displays with the clean 'Satoshi' for body text. Motion is characterized by 'reveal-up' animations using custom cubic-beziers and floating micro-interactions.
+
+## Spec
+
+### Visual Style Guide
+- **Color Palette**: 
+  - Background: Primary Deep Navy `#0a0a0f`, Card Surface `#14141d` (60% opacity with 12px blur).
+  - Accents: Sky Blue `#0ea5e9`, Violet Accent `#8B5CF6`.
+  - Borders: Semi-transparent white `rgba(255, 255, 255, 0.08)`.
+- **Typography**:
+  - Headings: 'Cabinet Grotesk', weights 800-900. Tracking: `-0.05em` (tight). Line height: `0.9` for hero text.
+  - Body: 'Satoshi', weights 400-700. Tracking: `normal`.
+  - Mono: System Mono for technical metadata (size: 10px, uppercase, tracking: 0.2em).
+- **Background Effects**:
+  - Base: Grainy SVG noise texture (opacity 0.03).
+  - Middle: Moving grid (40px squares, stroke `rgba(255,255,255,0.05)`).
+  - Top: Radial mesh gradients in corners (#8B5CF6/10% and #0ea5e9/10% with 120px blur).
+- **Animations**:
+  - Text Shimmer: 5-color linear gradient moving at 6s duration.
+  - Reveal Up: `opacity: 0` to `1`, `translateY(40px)` to `0`, using `cubic-bezier(0.16, 1, 0.3, 1)`.
+  - Hover: `scale(1.05)` for buttons with a drop shadow glow of `0 0 25px rgba(139,92,246,0.5)`.
+
+# Layout & Structure
+
+A vertical landing page structure with fixed navigation, high-impact hero, 3D feature preview, bento-style feature grid, and a large-scale CTA section.
+
+## Navigation
+
+Sticky header (height 80px) with 90% opacity background and blur. Contains a logo group (icon + bold text), centered text links (gray-400), and two right-aligned CTAs (one text-link, one pill-shaped gradient button).
+
+## Hero Section
+
+Padding-top 160px. Centered layout. Features an uppercase 'Beta' badge with a pulsing indicator. Main headline uses font-size 9rem (mobile 6rem) with a shimmering gradient on the second line. Followed by a max-width 3xl paragraph. Two large action buttons: one high-glow gradient, one glass-outline with a play icon.
+
+## Stats Grid
+
+A 4-column row separated from the hero by a thin border-top. Each cell contains a large bold stat (e.g., '10x') and a small uppercase technical description in primary blue with high letter spacing (0.2em).
+
+## Dashboard Preview
+
+A 1400px wide container featuring a 'Perspective' 3D transform (rotateX: 6deg, scale: 0.98). The card is a glass-panel with 2rem border-radius. Inner content mimics a software interface: title bar with window controls (red/yellow/green), a sidebar with active states, and a main stage showing a generation progress bar.
+
+## Features Grid
+
+3-column grid of 'Glass Panels'. Each card has a 2.5rem radius, a custom icon in a 16x16 rounded box with a 20% border, and a 'glow-border' hover effect that changes border color and adds a soft purple outer shadow.
+
+# Special Components
+
+## Shimmer Headline
+
+Animated gradient text that looks like light passing over chrome.
+
+Apply a `linear-gradient(90deg, #fff 0%, #0ea5e9 25%, #8b5cf6 50%, #0ea5e9 75%, #fff 100%)` background to text. Set `background-size: 200% auto`. Animate `background-position` from -200% to 200% over 6 seconds linearly and infinitely. Use `-webkit-background-clip: text`.
+
+## Glow-Border Card
+
+Glassmorphic card that reacts to mouse hover with a neon border effect.
+
+Background: `rgba(20, 20, 29, 0.6)`. Border: `1px solid rgba(255, 255, 255, 0.08)`. On hover: `border-color: rgba(139, 92, 246, 0.5)` and `box-shadow: 0 0 20px rgba(139, 92, 246, 0.2)`. Transition duration: 700ms.
+
+# Special Notes
+
+Must-do: Use the SVG noise filter as a fixed overlay on the entire site to prevent 'flat' digital looks. Must-do: Ensure all gradient buttons use a background-size of 200% and transition background-position for the hover effect. Must-not: Use solid colors for buttons; every call-to-action must have a subtle or vibrant gradient to maintain the 'cinematic' energy.

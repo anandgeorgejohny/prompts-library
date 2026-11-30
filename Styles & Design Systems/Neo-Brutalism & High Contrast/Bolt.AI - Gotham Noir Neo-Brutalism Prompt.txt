@@ -1,0 +1,84 @@
+# Summary
+
+Gotham Noir Neo-Brutalism: A nocturnal, high-stakes design system featuring deep navy-black backgrounds, tactical yellow accents, and brutalist geometric constraints. It balances atmospheric textures (rain, scanlines) with rigid, high-contrast layouts and aggressive typography.
+
+# Style
+
+A dark, brooding aesthetic combining the raw edges of Neo-Brutalism with noir atmosphere. Uses a hierarchy of dark blues and grays punctuated by a single beacon yellow. Typography pairs the bold, tight-tracking Cabinet Grotesk for headings with the clean Satoshi for body text. Interactive elements feature hard shadows and yellow glow effects.
+
+## Spec
+
+### Color Palette
+- **Primary Dark (Noir)**: `#0a0e27` (Main background)
+- **Secondary Dark (Charcoal)**: `#1a1f3a` (Surface level 1)
+- **Surface (Gunmetal)**: `#2d2e44` (Cards and containers)
+- **Accent (Beacon Yellow)**: `#ffe17c` (Buttons, icons, highlights)
+- **Text**: `#ffffff` (Primary), `#404554` (Muted/Secondary)
+- **Terminal Accent**: `#0ffe00` at 20% opacity (Scanlines only)
+
+### Typography
+- **Headings**: 'Cabinet Grotesk', sans-serif. Extra Bold (800). Letter-spacing: `-0.04em`. Line-height: `0.85` for H1.
+- **Body**: 'Satoshi', sans-serif. Weights: 400, 500, 700.
+- **Mono/Technical**: 'Space Grotesk' or monospace for terminal text.
+
+### Border & Shadow
+- **Borders**: Constant `2px solid #000000` for all cards and buttons.
+- **Hard Shadows**: No blur. `4px 4px 0px 0px #000000` (Small), `8px 8px 0px 0px #000000` (Medium), `12px 12px 0px 0px #000000` (Large).
+- **Interactive Glow**: `box-shadow: 0 0 15px rgba(255, 225, 124, 0.4)` on hover or active states.
+
+### Textures & Effects
+- **Rain Overlay**: `repeating-linear-gradient(45deg, transparent, transparent 1px, rgba(255,255,255,0.05) 1px, rgba(255,255,255,0.05) 2px)`.
+- **Scanlines**: Vertical/Horizontal gradient overlay using `#0ffe00` at 5% opacity with 4px intervals.
+- **Asymmetric Rounding**: `border-top-right-radius: 1.5rem; border-bottom-left-radius: 1.5rem; border-top-left-radius: 2px; border-bottom-right-radius: 2px;`.
+
+# Layout & Structure
+
+A modular vertical stack of high-contrast sections, utilizing bento-style grids, terminal-inspired lists, and atmospheric hero sections with silhouette masks.
+
+## Navigation
+
+Fixed 80px height. Background `#1a1f3a`, bottom border `2px solid #000000`. Logo: Black square box containing a yellow `#ffe17c` bolt/signal icon. Links in Bold White, hovering to Yellow. Right side: Brutalist CTA button with hard shadow.
+
+## Hero Section
+
+Background `#0a0e27`. Center-aligned typography. Include a bottom-aligned silhouette of a city skyline at 15% opacity. Layer a subtle rain texture overlay. Floating 'Bat-Signal' element: a `#ffe17c` square rotated 20 degrees with a yellow glow effect in the top-right. Main H1 uses a mix of solid white text and 'Text Stroke' (transparent fill, white or yellow outline).
+
+## Feature Grid
+
+3-column grid. Cards: Background `#2d2e44`, `2px black border`. Icons: `#ffe17c` background, black icon, rotated 1-2 degrees. Hover state: Card translates -8px on Y-axis and gains a `yellow-glow` box shadow.
+
+## How It Works (Terminal)
+
+Full width background `#0a0e27`. Overlay with green `#0ffe00` scanline texture. Step indicators: Large yellow `#ffe17c` circles with black bold numbers. Connector lines: 2px dashed Gunmetal gray. Text font: Monospaced/Space Grotesk to mimic a command center interface.
+
+## Problem vs Solution
+
+Split 50/50 section. Problem side: `#2d2e44` background, dashed 2px black border, muted gray text. Solution side: `#ffe17c` bright yellow background, 2px black border, 8px hard black shadow, rotated 3 degrees (chaos rotation), black text.
+
+## Testimonials
+
+Two-column grid. Background `#0a0e27`. Cards use the Asymmetric Rounding (TR/BL large radius). Key phrases in quotes must be highlighted in `#ffe17c` yellow. Cards are slightly offset (one lower than the other) to maintain the brutalist 'chaos' feel.
+
+## Footer
+
+Background `#0a0e27`. Dividers: 1px solid white at 5% opacity. Headers: Uppercase yellow `#ffe17c` text with wide tracking. Social icons: Square boxes with 2px borders, invert colors on hover (yellow background, black icon).
+
+# Special Components
+
+## Brutalist Action Button
+
+A high-impact button with a physical 'press' animation.
+
+Background: `#ffe17c`; Text: `#000000`; Border: `2px solid #000000`; Shadow: `4px 4px 0px 0px #000000`; Font: Cabinet Grotesk Extra Bold. Animation: On hover, `transform: translate(4px, 4px)` and `box-shadow: 0px 0px 0px 0px #000000`. This creates the effect of the button being pressed into the page.
+
+## Chaos Marquee
+
+An atmospheric scrolling brand bar with irregular text rotations.
+
+Container background: `#0a0e27`. Text items: Uppercase, Cabinet Grotesk, 4xl. Alternate colors between Gray-Light (`#404554`) at 60% opacity and Yellow (`#ffe17c`) at 80% opacity. Apply random rotations of `rotate(1deg)` and `rotate(-2deg)` to individual words to break the linear flow.
+
+## Status Indicator
+
+A subtle terminal-style status light found in the footer.
+
+A 8px circle with background `#22c55e`. Apply a glow: `box-shadow: 0 0 8px rgba(34,197,94,0.6)`. Pair with 10px uppercase text tracking `0.4em` for a high-tech secure feel.

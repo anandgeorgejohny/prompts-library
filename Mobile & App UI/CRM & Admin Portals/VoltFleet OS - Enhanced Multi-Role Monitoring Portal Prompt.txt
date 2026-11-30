@@ -1,0 +1,59 @@
+# Summary
+
+A sophisticated dark-themed fleet management portal with role-based views, featuring real-time telemetry cards, interactive mapping, and smoothed transitions using the View Transition API.
+
+# Style
+
+The style is 'Industrial Dark' with glassmorphism elements. It uses a base background of #09090B with panel backgrounds at #18181B (90% opacity) and borders using rgba(63, 63, 70, 0.4). Typography pairs 'Plus Jakarta Sans' for primary UI labels with 'JetBrains Mono' for all numerical and telemetry data to emphasize precision. Animations include smooth fade-ins (0.25s), toast slide-ins from the right (cubic-bezier 0.4, 0, 0.2, 1), and status pulse effects for critical units.
+
+## Spec
+
+Create a high-tech dark mode dashboard using the following specs: Background: #09090B. Surface Panels: glass-panel style with background: rgba(24, 24, 27, 0.9), backdrop-filter: blur(12px), border: 1px solid rgba(63, 63, 70, 0.4). Primary Typography: 'Plus Jakarta Sans' (Weights 400, 600, 700). Data/Monospace Typography: 'JetBrains Mono'. Colors: Primary Blue (#3b82f6), Success Emerald (#10b981), Warning Orange (#f97316), Critical Red (#ef4444). Border Radius: 24px (3xl) for main containers, 16px (2xl) for cards. Scrollbars: 4px width, track: #18181B, thumb: #3F3F46. Animation: Use 'view-transition-name' for persistent elements (main-nav, toolbar, main-content) and a 0.25s ease-in/out fade for content transitions.
+
+# Layout & Structure
+
+A three-column layout featuring a thin persistent sidebar, a central flexible workspace for mapping and analytics, and a right-aligned utility column for alerts and specific unit inspections.
+
+## Navigation Sidebar
+
+Persistent vertical sidebar, 280px wide. Dark zinc background. Includes a brand logo area, a role-based navigation list with active states (blue glow/indicator), and a bottom-aligned user profile/settings section. Features a badge for 'Incident Count' in red/orange.
+
+## Header / Top Bar
+
+Height: 64px (h-16). Flex layout, items-center, justify-between. Left side: Hamburger menu (mobile), search input (384px wide, #18181B bg, rounded-lg), and a Role Switcher (pill-shaped container with toggles for 'Ops' and 'Maint'). Right side: Live stream connectivity status (green text, mono font) and a notification bell with a blue pulse dot.
+
+## KPI Grid
+
+A 4-column responsive grid (sm:grid-cols-2, xl:grid-cols-4). Each card features a 2-column layout: Left contains a small icon in a colored background (10% opacity) and the metric label; Right contains a 'trend' badge (e.g., '+2.4%' or 'OPTIMAL'). The main value is large, bold JetBrains Mono text.
+
+## Map Workspace
+
+Central focus area. A container (540px height) with rounded-3xl corners. Inside: An SVG-based abstract map layout with a radial gradient mask (map-gradient). Includes HUD overlays: Left-top 'Layer Control' glass-panel checkboxes, Right-top 'View Controls' (maximize, layers). Floating dots representing assets with pulsing 'scooter-dot-pulse' animation for critical status.
+
+## Analytics Bento Grid
+
+A 2-column grid below the map. Left: 'Maintenance Forecast' with status items (Unit ID, Time to Failure) and a small bar chart for 'Battery Health Cohorts'. Right: 'Energy Load Dynamics' featuring a vertical bar chart and a bottom summary row with two metric cards (Total Drawn vs Avg Load).
+
+## Alert & Inspector Column
+
+Right utility column. Top: 'Incident Pipeline' feed with a scrollable list of AlertItems. Each AlertItem has a severity color bar (left), title, timestamp, and short description. Bottom: 'Unit Inspector Card'—a high-detail telemetry display with live gauges for Speed, Charge, and Range, plus 'Lock/Unlock' action buttons.
+
+# Special Components
+
+## Role Switcher
+
+A high-contrast toggle for changing global view states.
+
+Design a pill-shaped container: background #18181B, border 1px zinc-800. Contains two buttons. Active state: background #2563eb (blue), color #ffffff, rounded-full. Inactive state: text #71717a, hover text #ffffff. Scale 90% on mobile, 100% on desktop.
+
+## Unit Inspector Card
+
+Advanced telemetry widget for specific asset tracking.
+
+Dark panel (zinc-900) with 24px padding. Header: Unit ID in mono font with 'LIVE' status badge. Body: Three-column stats (Speed, Charge, Range) with bold values and small labels. Footer: Secondary action buttons (Lock, Unlock, Diagnostics) using ghost button styles (border zinc-800) and a primary 'View History' blue link.
+
+## Toast Notification System
+
+Fixed notification stack in the top-right corner.
+
+Container fixed top-6 right-6, width 320px. Toasts have 16px rounding, border-left (4px) matching severity color (emerald for success, red for critical). Animation: slide-in from right (0.4s). Includes a 10px subtitle for detailed logs.
